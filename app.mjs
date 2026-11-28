@@ -1,4 +1,5 @@
 import { events, gallery, blessings } from './content.mjs';
+import { initScrollStory } from './scroll-story.mjs';
 
 const asset = name => `assets/images/${name}.webp`;
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -22,6 +23,8 @@ document.querySelector('#gallery-grid').innerHTML = gallery.map((image, index) =
 
 document.querySelector('#blessing-grid').innerHTML = blessings.map(blessing => `
   <article class="blessing-card reveal"><span class="quote" aria-hidden="true">“</span><blockquote>${escapeHTML(blessing.text)}</blockquote><div class="blessing-author"><span class="blessing-initial" aria-hidden="true">${escapeHTML(blessing.initial)}</span><span>${escapeHTML(blessing.name)}</span></div></article>`).join('');
+
+initScrollStory();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window) {

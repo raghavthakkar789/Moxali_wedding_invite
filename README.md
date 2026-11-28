@@ -34,7 +34,11 @@ No year, exact times, venue addresses or map destinations have been guessed. Jai
 ## Working demo interactions
 
 - Ribbon and invitation-card opening animation, then a transition into the couple's story.
-- Scroll-triggered reveals, petals and gentle ambient movement; reduced-motion preferences are respected.
+- Scroll-driven 2.5D chapters: separate transparent character layers, clean background scenery, foreground foliage, lighting and petals move at different depths as the visitor scrolls.
+- Spacious desktop screens pin the illustrated chapters briefly while the camera and characters move. Phones and shorter screens retain natural scrolling with a smaller movement range.
+- Scroll positions are reversible: scrolling upwards retraces the scene. No wheel/touch interception or animation library is used.
+- Background and character images load near their chapter; original artwork remains visible until both layers decode and is retained if loading fails.
+- Reduced-motion preferences restore the original static artwork and natural section heights, including changes made while the page is open.
 - Locally hosted instrumental audio with explicit play/pause, no autoplay.
 - Expandable dress guidance for each of the four functions.
 - Pre-wedding illustration gallery with a modal viewer, next/previous controls, keyboard arrow navigation and Escape to close.
@@ -52,10 +56,17 @@ The blessings form never submits a request, writes browser storage or changes th
 - `index.html` — Gujarati story, accessible dialogs and fixed content.
 - `content.mjs` — four functions, dress guidance, gallery and sample blessings.
 - `app.mjs` — static rendering and local interactions.
-- `styles.css` — visual system, responsive layouts and motion.
+- `styles.css` — original visual system and responsive layouts.
+- `scroll-story.css` — pinned stages, independent depth layers and reduced-motion layout.
+- `scroll-story.mjs` — lazy scene composition and event-driven scroll choreography.
+- `motion-math.mjs` — pure progress and bounded layer-motion calculations.
 - `assets/` — WebP illustrations, local Noto fonts, original music and monogram.
 - `scripts/` — dependency-free preview and static build scripts.
 - `tests/` — content/scope regression checks.
 - `ARTWORK.md` — illustration provenance, new event prompts, audio and font details.
 
 See `assets/fonts/OFL.txt` for the font license. Images use the approved fictional character references. The first-meeting, travel and commitment illustrations form the pre-wedding demo gallery.
+
+## Motion verification
+
+`npm test` includes forward/reverse sticky progress, natural mobile progress, independent depth movement, bounded values, smaller mobile motion and reduced-motion neutral frames. Browser verification should also cover image-load fallback, live reduced-motion changes, keyboard gallery navigation, blessings simulation and horizontal overflow.

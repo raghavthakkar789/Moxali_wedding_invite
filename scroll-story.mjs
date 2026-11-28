@@ -1,0 +1,175 @@
+import { sceneProgress, motionFrame } from './motion-math.mjs';
+
+const layers = {
+  couple: ['characters-wedding', 'background-day'],
+  'first-meeting': ['characters-meeting', 'background-day'],
+  journeys: ['characters-journey', 'background-journey'],
+  forever: ['characters-forever', 'background-sunset'],
+  mandva: ['characters-mandva', 'background-day'],
+  sangeet: ['characters-sangeet', 'background-evening'],
+  carnival: ['characters-carnival', 'background-day'],
+  wedding: ['characters-wedding', 'background-day'],
+  closing: ['characters-closing', 'background-evening']
+};
+
+const imageCache = new Map();
+function loadImage(name) {
+  if (!imageCache.has(name)) {
+    imageCache.set(name, new Promise((resolve, reject) => {
+      const image = new Image();
+      image.decoding = 'async';
+      image.onload = () => image.decode().then(() => resolve(image)).catch(reject);
+      image.onerror = reject;
+      image.src = `assets/layers/${name}.webp`;
+    }));
+  }
+  return imageCache.get(name);
+}
+
+function makePetals(container, isEvening) {
+  const field = document.createElement('div');
+  field.className = `scene-atmosphere${isEvening ? ' is-evening' : ''}`;
+  field.setAttribute('aria-hidden', 'true');
+  for (let index = 0; index < 8; index++) {
+    const petal = document.createElement('i');
+    petal.className = 'scene-petal';
+    petal.style.cssText = `--petal-x:${12 + (index * 31) % 83}%;--petal-y:${8 + (index * 23) % 80}%;--petal-angle:${index * 47}deg;--petal-delay:${-index * 1.7}s;--petal-size:${7 + index % 4 * 2}px`;
+    field.append(petal);
+  }
+  container.append(field);
+}
+
+async function prepareLayers(scene) {
+  if (scene.loading || scene.ready || !scene.art || !layers[scene.element.id]) return;
+  scene.loading = true;
+  const [characters, background] = layers[scene.element.id];
+  try {
+    const images = await Promise.all([loadImage(background), loadImage(characters)]);
+    const backgroundImage = images[0].cloneNode();
+    const characterImage = images[1].cloneNode();
+    for (const image of [backgroundImage, characterImage]) {
+      image.alt = ''; image.draggable = false;
+      image.removeAttribute('loading');
+    }
+    backgroundImage.className = 'depth-background';
+    characterImage.className = 'depth-characters';
+    const light = document.createElement('div'); light.className = 'scene-light';
+    const shadow = document.createElement('div'); shadow.className = 'character-shadow';
+    const sprig = document.createElement('div'); sprig.className = 'depth-foreground';
+    sprig.innerHTML = '<span class="painted-sprig sprig-left"></span><span class="painted-sprig sprig-right"></span>';
+    scene.art.append(backgroundImage, light, shadow, characterImage, sprig);
+    // Preserve the approved flat picture until BOTH replacement layers have decoded.
+    await Promise.all([backgroundImage.decode(), characterImage.decode()]);
+    scene.art.classList.add('is-layered');
+    scene.element.dataset.layers = 'ready';
+    scene.ready = true;
+  } catch {
+    // A failed image request must never make the original invitation disappear.
+    scene.art.querySelectorAll('.depth-background,.depth-characters,.scene-light,.character-shadow,.depth-foreground').forEach(node => node.remove());
+    scene.element.dataset.layers = 'fallback';
+  } finally { scene.loading = false; }
+}
+
+export function initScrollStory(root = document) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 760px)');
+  const cinematic = matchMedia('(min-width: 1000px) and (min-height: 780px)');
+  const scenes = [...root.querySelectorAll('[data-scene]')].map((element, index) => {
+    element.classList.add('scroll-scene');
+    const art = element.querySelector('.scene-art');
+    if (art) {
+      art.querySelector('img')?.classList.add('flat-scene-image');
+      const stage = document.createElement('div');
+      stage.className = 'scene-stage';
+      while (element.firstChild) stage.append(element.firstChild);
+      element.append(stage);
+      element.classList.add('has-scene-stage');
+      if (layers[element.id]) element.classList.add('has-character-layers');
+      if (['forever', 'mandva'].includes(element.id)) element.classList.add('seated-scene');
+      makePetals(stage, ['sangeet','closing'].includes(element.id));
+    }
+    const items = [...element.querySelectorAll('.memory-card,.gallery-card,.blessing-card,.schedule-item,.venue-card,.family-frame')];
+    items.forEach((item, itemIndex) => {
+      item.classList.add('scroll-item');
+      item.style.setProperty('--item-factor', String(0.65 + itemIndex % 3 * 0.35));
+    });
+    return { element, art, index, items, active: false, loading: false, ready: false, lastProgress: -1 };
+  });
+
+  let animationFrame = 0;
+  let destroyed = false;
+  const active = new Set();
+  const properties = {
+    backgroundX: ['--background-x','px'], backgroundY: ['--background-y','px'], backgroundScale: ['--background-scale',''],
+    characterX: ['--character-x','px'], characterY: ['--character-y','px'], characterScale: ['--character-scale',''], characterRotate: ['--character-rotate','deg'],
+    foregroundX: ['--foreground-x','px'], foregroundY: ['--foreground-y','px'], copyY: ['--copy-y','px'], itemY: ['--item-y','px'], lightX: ['--light-x','%']
+  };
+
+  function render() {
+    animationFrame = 0;
+    if (destroyed || document.hidden || reduced.matches) return;
+    const viewport = innerHeight;
+    // Complete all geometry reads before style writes to avoid layout thrashing.
+    const frames = [...active].map(scene => {
+      const rect = scene.element.getBoundingClientRect();
+      const pinned = cinematic.matches && scene.element.classList.contains('has-scene-stage');
+      const progress = sceneProgress({ top: rect.top, height: rect.height, viewport, pinned });
+      return { scene, progress, frame: motionFrame(progress, { mobile: mobile.matches, direction: scene.index % 2 ? 1 : -1, dance: scene.element.id === 'sangeet' }) };
+    });
+    for (const { scene, progress, frame } of frames) {
+      if (Math.abs(progress - scene.lastProgress) < 0.0002) continue;
+      scene.lastProgress = progress;
+      for (const [key, [property, unit]] of Object.entries(properties)) scene.element.style.setProperty(property, `${frame[key].toFixed(3)}${unit}`);
+      scene.element.style.setProperty('--scene-progress', progress.toFixed(4));
+      scene.element.dataset.scrollProgress = progress.toFixed(3);
+    }
+  }
+  function schedule() {
+    if (!animationFrame && !reduced.matches && !document.hidden) animationFrame = requestAnimationFrame(render);
+  }
+  function updatePreference() {
+    const enabled = !reduced.matches;
+    document.documentElement.classList.toggle('motion-on', enabled);
+    document.documentElement.classList.toggle('motion-reduced', !enabled);
+    if (!enabled && animationFrame) { cancelAnimationFrame(animationFrame); animationFrame = 0; }
+    for (const scene of scenes) {
+      scene.lastProgress = -1;
+      if (enabled && scene.active) prepareLayers(scene);
+    }
+    schedule();
+  }
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const scene = scenes.find(item => item.element === entry.target);
+      scene.active = entry.isIntersecting;
+      scene.element.classList.toggle('scene-active', scene.active);
+      if (scene.active) {
+        active.add(scene);
+        if (!reduced.matches) prepareLayers(scene);
+      } else active.delete(scene);
+    }
+    schedule();
+  }, { rootMargin: '100% 0px 100% 0px', threshold: 0 }) : null;
+  if (observer) scenes.forEach(scene => observer.observe(scene.element));
+  else scenes.forEach(scene => { scene.active = true; active.add(scene); prepareLayers(scene); });
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', updatePreference, { passive: true });
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener('change', updatePreference);
+  cinematic.addEventListener('change', updatePreference);
+  mobile.addEventListener('change', updatePreference);
+  updatePreference();
+
+  return () => {
+    destroyed = true;
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    observer?.disconnect();
+    window.removeEventListener('scroll', schedule);
+    window.removeEventListener('resize', updatePreference);
+    document.removeEventListener('visibilitychange', schedule);
+    reduced.removeEventListener('change', updatePreference);
+    cinematic.removeEventListener('change', updatePreference);
+    mobile.removeEventListener('change', updatePreference);
+  };
+}

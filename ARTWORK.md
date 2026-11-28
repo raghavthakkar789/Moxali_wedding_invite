@@ -23,3 +23,103 @@ Use case: illustration-story. Create a NEW full-bleed landscape 3:2 artwork for 
 ### carnival
 
 Use case: illustration-story. Create a NEW full-bleed landscape 3:2 artwork for a Gujarati Indian wedding invitation website. Reference1 is the exact SAME fair-skinned Indian ADULT couple Moxali age25 and Hardik26, preserve their facial identity, natural adult proportions, Moxali's dark wavy hair and Hardik's tousled short dark hair and light stubble. Reference2 style/costume craftsmanship only. Reference3 architectural mood, soft light Jaipur haveli backgrounds and painterly style. Soft Ghibli-inspired hand-painted 2D animation illustration with delicate lines, lush watercolor/gouache texture and elegant adult faces. Pastel Haldi / Carnival morning celebration in a lush Indian resort garden with pale flowers, muted pastel bunting and soft light pavilion. Moxali in easy breezy pastel peach and powder-blue ombre lehenga with subtle botanical prints, light flowing dupatta, jasmine floral jewellery, hair half tied. Hardik in light sage and cream pastel botanical printed kurta with ivory trousers, relaxed elegant stance. Couple laughing naturally together beside small floral setup, no dramatic splatters. Background bright warm ivory, soft green, powder blue. Composition couple primarily right 60 percent, left has loosely painted pale garden space, full or three-quarter bodies, beautiful textile details. IMPORTANT NO TEXT, NO LETTERING, no labels, no website UI, no dates, no watermarks or logos. This is an original text-free scene used behind real HTML typography. Premium refined Indian wedding aesthetic, soft pastel background and richer outfit colours.
+
+## Scroll-animation layers
+
+Eight transparent character layers and four clean background plates were generated from the approved scene images with the built-in image tool. They preserve the fictional couple, outfits and hand-painted art style. Transparent WebP encoding preserves the alpha channel. The runtime composes foreground, characters, scenery and light independently; full original scene images remain as loading/error and reduced-motion fallbacks.
+
+### characters-wedding
+
+Output: `assets/layers/characters-wedding.webp`
+
+Source: `assets/images/couple.webp`
+
+Use case: background-extraction. Edit target: the attached approved illustrated wedding scene. Create a production-ready TRANSPARENT PNG character foreground layer for independent parallax animation. Keep the exact wedding couple and all their crimson/gold and ivory/gold outfits, veil, turban, jewellery and hands. Full length, include their shoes and all skirt edges. Preserve the EXACT adult identities, fair Indian skin tones, expressions, fine hand-painted Ghibli-inspired style, outfit embroidery, proportions and relative poses from the image. Remove EVERY background element, sky, architecture, tree, garden, lettering and interface. Keep only the couple and the essential support prop explicitly requested. Genuinely transparent alpha outside the subjects, including between arms and bodies; no checkerboard painted into image, no opaque white rectangle, no halo, no text. Crop composition to the complete isolated couple with modest even transparent padding, minimal blank space, full hems and feet; portrait 4:5 or square canvas appropriate to their natural silhouette. No added scenery, no new people, no redesign of faces or clothing.
+
+### characters-forever
+
+Output: `assets/layers/characters-forever.webp`
+
+Source: `assets/images/forever.webp`
+
+Use case: background-extraction. Edit target: the attached approved illustrated wedding scene. Create a production-ready TRANSPARENT PNG character foreground layer for independent parallax animation. Keep the exact ruby/gold sari woman and ivory/emerald man holding hands, including the simple stone seat supporting their seated pose. Complete the lower garments and feet naturally, preserving their faces and intimate gesture. Preserve the EXACT adult identities, fair Indian skin tones, expressions, fine hand-painted Ghibli-inspired style, outfit embroidery, proportions and relative poses from the image. Remove EVERY background element, sky, architecture, tree, garden, lettering and interface. Keep only the couple and the essential support prop explicitly requested. Genuinely transparent alpha outside the subjects, including between arms and bodies; no checkerboard painted into image, no opaque white rectangle, no halo, no text. Crop composition to the complete isolated couple with modest even transparent padding, minimal blank space, full hems and feet; portrait 4:5 or square canvas appropriate to their natural silhouette. No added scenery, no new people, no redesign of faces or clothing.
+
+### characters-journey
+
+Output: `assets/layers/characters-journey.webp`
+
+Source: `assets/images/journey.webp`
+
+Use case: background-extraction. Edit target: the attached approved illustrated wedding scene. Create a production-ready TRANSPARENT PNG character foreground layer for independent parallax animation. Keep the exact coral/indigo woman and indigo/beige man, their sketchbook, camera and brown luggage. Full length, same identities, gestures and outfits. Preserve the EXACT adult identities, fair Indian skin tones, expressions, fine hand-painted Ghibli-inspired style, outfit embroidery, proportions and relative poses from the image. Remove EVERY background element, sky, architecture, tree, garden, lettering and interface. Keep only the couple and the essential support prop explicitly requested. Genuinely transparent alpha outside the subjects, including between arms and bodies; no checkerboard painted into image, no opaque white rectangle, no halo, no text. Crop composition to the complete isolated couple with modest even transparent padding, minimal blank space, full hems and feet; portrait 4:5 or square canvas appropriate to their natural silhouette. No added scenery, no new people, no redesign of faces or clothing.
+
+### characters-meeting
+
+Output: `assets/layers/characters-meeting.webp`
+
+Source: `assets/images/first-meeting.webp`
+
+Use case: background-extraction. Edit target: the attached approved illustrated wedding scene. Create a production-ready TRANSPARENT PNG character foreground layer for independent parallax animation. Keep the exact teal/magenta woman with sketchbook, aubergine/cream man with camera, and the small stone bench supporting her. Preserve their relative positions and gestures. Complete the lower hem and shoes naturally if needed. Preserve the EXACT adult identities, fair Indian skin tones, expressions, fine hand-painted Ghibli-inspired style, outfit embroidery, proportions and relative poses from the image. Remove EVERY background element, sky, architecture, tree, garden, lettering and interface. Keep only the couple and the essential support prop explicitly requested. Genuinely transparent alpha outside the subjects, including between arms and bodies; no checkerboard painted into image, no opaque white rectangle, no halo, no text. Crop composition to the complete isolated couple with modest even transparent padding, minimal blank space, full hems and feet; portrait 4:5 or square canvas appropriate to their natural silhouette. No added scenery, no new people, no redesign of faces or clothing.
+
+### characters-mandva
+
+Output: `assets/layers/characters-mandva.webp`
+
+Source: `assets/images/mandva.webp`
+
+Use case: background-extraction. Edit target: the attached approved illustrated wedding scene. Create a production-ready TRANSPARENT PNG character foreground layer for independent parallax animation. Keep the exact Patola ruby/emerald sari woman and ivory kurta/green koti man seated on the rug with cushions. Include their seat cushions and the small rug immediately beneath them, not the other ritual bowls or surrounding garden. Preserve their full garments and expressions. Preserve the EXACT adult identities, fair Indian skin tones, expressions, fine hand-painted Ghibli-inspired style, outfit embroidery, proportions and relative poses from the image. Remove EVERY background element, sky, architecture, tree, garden, lettering and interface. Keep only the couple and the essential support prop explicitly requested. Genuinely transparent alpha outside the subjects, including between arms and bodies; no checkerboard painted into image, no opaque white rectangle, no halo, no text. Crop composition to the complete isolated couple with modest even transparent padding, minimal blank space, full hems and feet; portrait 4:5 or square canvas appropriate to their natural silhouette. No added scenery, no new people, no redesign of faces or clothing.
+
+### characters-closing
+
+Output: `assets/layers/characters-closing.webp`
+
+Source: `assets/images/closing.webp`
+
+Use case: background-extraction. Edit target: the attached approved illustrated wedding scene. Create a production-ready TRANSPARENT PNG character foreground layer for independent parallax animation. Keep the exact amethyst/plum lehenga woman and midnight-teal achkan man walking together holding hands. Full length, complete garments and shoes. Preserve their adult identities and natural smile. Preserve the EXACT adult identities, fair Indian skin tones, expressions, fine hand-painted Ghibli-inspired style, outfit embroidery, proportions and relative poses from the image. Remove EVERY background element, sky, architecture, tree, garden, lettering and interface. Keep only the couple and the essential support prop explicitly requested. Genuinely transparent alpha outside the subjects, including between arms and bodies; no checkerboard painted into image, no opaque white rectangle, no halo, no text. Crop composition to the complete isolated couple with modest even transparent padding, minimal blank space, full hems and feet; portrait 4:5 or square canvas appropriate to their natural silhouette. No added scenery, no new people, no redesign of faces or clothing.
+
+### background-day
+
+Output: `assets/layers/background-day.webp`
+
+Source: `assets/images/mandva.webp`
+
+Use case: precise-object-edit. Edit target: the attached approved illustrated wedding scene. Create a production background plate for independent scroll parallax. Remove ALL people, ALL foreground ritual bowls, carpet and seat cushions, producing a clean empty garden-veranda background plate. Preserve the light Jaipur sandstone arches, flowering tree, distant pavilion, pale garden and high-key morning light. Fill the former subject area with natural pale sandstone courtyard floor and garden. No shadows shaped like people. Preserve original Ghibli-inspired soft hand-painted watercolor/gouache style, warm ivory and pastel palette, architectural detail and delicate light. Landscape 3:2, image fills entire canvas edge to edge, no transparency. NO humans, NO lettering, NO UI, NO watermarks. This should look like the same illustrated location after the couple stepped out of frame.
+
+### characters-sangeet
+
+Output: `assets/layers/characters-sangeet.webp`
+
+Source: `assets/images/sangeet.webp`
+
+Use case: background-extraction. Edit target: the attached approved illustrated wedding scene. Create a production-ready TRANSPARENT PNG character foreground layer for independent parallax animation. Keep the exact sapphire/silver lehenga woman and BLACK TUXEDO man dancing with joined hands raised. Full length, include full skirt, both shoes, natural hands. Preserve all faces, jewellery, anatomy and pose. Preserve the EXACT adult identities, fair Indian skin tones, expressions, fine hand-painted Ghibli-inspired style, outfit embroidery, proportions and relative poses from the image. Remove EVERY background element, sky, architecture, tree, garden, lettering and interface. Keep only the couple and the essential support prop explicitly requested. Genuinely transparent alpha outside the subjects, including between arms and bodies; no checkerboard painted into image, no opaque white rectangle, no halo, no text. Crop composition to the complete isolated couple with modest even transparent padding, minimal blank space, full hems and feet; portrait 4:5 or square canvas appropriate to their natural silhouette. No added scenery, no new people, no redesign of faces or clothing.
+
+### background-sunset
+
+Output: `assets/layers/background-sunset.webp`
+
+Source: `assets/images/forever.webp`
+
+Use case: precise-object-edit. Edit target: the attached approved illustrated wedding scene. Create a production background plate for independent scroll parallax. Remove ALL people and ALL lettering/UI, yielding a clean empty Jaipur garden background plate with the flowering tree on the right, distant haveli pavilion, pale warm apricot sunset and simple stone seating. Preserve the hand-painted style. Natural empty courtyard and garden across full width. No text or person-shaped shadows. Preserve original Ghibli-inspired soft hand-painted watercolor/gouache style, warm ivory and pastel palette, architectural detail and delicate light. Landscape 3:2, image fills entire canvas edge to edge, no transparency. NO humans, NO lettering, NO UI, NO watermarks. This should look like the same illustrated location after the couple stepped out of frame.
+
+### characters-carnival
+
+Output: `assets/layers/characters-carnival.webp`
+
+Source: `assets/images/carnival.webp`
+
+Use case: background-extraction. Edit target: the attached approved illustrated wedding scene. Create a production-ready TRANSPARENT PNG character foreground layer for independent parallax animation. Keep the exact pastel peach/blue ombre woman and sage printed kurta man smiling together. Full length, include complete hems and shoes. Preserve outfits, faces, jewellery and pose. Preserve the EXACT adult identities, fair Indian skin tones, expressions, fine hand-painted Ghibli-inspired style, outfit embroidery, proportions and relative poses from the image. Remove EVERY background element, sky, architecture, tree, garden, lettering and interface. Keep only the couple and the essential support prop explicitly requested. Genuinely transparent alpha outside the subjects, including between arms and bodies; no checkerboard painted into image, no opaque white rectangle, no halo, no text. Crop composition to the complete isolated couple with modest even transparent padding, minimal blank space, full hems and feet; portrait 4:5 or square canvas appropriate to their natural silhouette. No added scenery, no new people, no redesign of faces or clothing.
+
+### background-evening
+
+Output: `assets/layers/background-evening.webp`
+
+Source: `assets/images/sangeet.webp`
+
+Use case: precise-object-edit. Edit target: the attached approved illustrated wedding scene. Create a production background plate for independent scroll parallax. Remove ALL people, producing a clean empty garden courtyard background plate. Keep the pale haveli arches, warm lantern strings, flowers and luminous soft powder-blue/lavender dusk. Replace subject area with matching garden and pale paving. Keep this light and airy, not near-black. No shadows shaped like people. Preserve original Ghibli-inspired soft hand-painted watercolor/gouache style, warm ivory and pastel palette, architectural detail and delicate light. Landscape 3:2, image fills entire canvas edge to edge, no transparency. NO humans, NO lettering, NO UI, NO watermarks. This should look like the same illustrated location after the couple stepped out of frame.
+
+### background-journey
+
+Output: `assets/layers/background-journey.webp`
+
+Source: `assets/images/journey.webp`
+
+Use case: precise-object-edit. Edit target: the attached approved illustrated wedding scene. Create a production background plate for independent scroll parallax. Remove ALL people, ALL lettering/UI, postcard/ticket overlays and luggage. Keep the pale blue/cream Indian train, empty platform, pale sandstone arches, green landscape and soft morning light. Replace subject area seamlessly with platform floor and train. Full-bleed text-free scene; no person-shaped shadows. Preserve original Ghibli-inspired soft hand-painted watercolor/gouache style, warm ivory and pastel palette, architectural detail and delicate light. Landscape 3:2, image fills entire canvas edge to edge, no transparency. NO humans, NO lettering, NO UI, NO watermarks. This should look like the same illustrated location after the couple stepped out of frame.
