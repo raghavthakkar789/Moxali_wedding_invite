@@ -128,7 +128,7 @@ export function initScrollStory(root = document) {
     const actors=[];
     if(spriteSheets[element.id]) {
       const cast=document.createElement('div');cast.className='story-cast';cast.setAttribute('aria-hidden','true');
-      for(let row=0;row<2;row++) {const actor=document.createElement('div');actor.className='story-actor';actor.dataset.character=row===0?'Moxali':'Hardik';cast.append(actor);actors.push(actor);}
+      for(let row=0;row<2;row++) {const actor=document.createElement('div');actor.className='story-actor';actor.dataset.character=row===0?'Moxali':'Meet';cast.append(actor);actors.push(actor);}
       stage.append(cast);
     }
     return { element, stage, art, index, items, actors, castReady:false, active: false, loading: false, ready: false, lastProgress: -1 };

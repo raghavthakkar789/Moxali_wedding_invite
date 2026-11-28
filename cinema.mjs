@@ -11,7 +11,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
   viewport.id='film-viewport';
   viewport.className='film-viewport';
   viewport.setAttribute('role','main');
-  viewport.setAttribute('aria-label','Moxali અને Hardikની લગ્નકથા');
+  viewport.setAttribute('aria-label','Moxali અને Meetની લગ્નકથા');
   main.before(viewport);
   const controls=document.createElement('div');
   controls.className='film-controls';

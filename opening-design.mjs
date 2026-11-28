@@ -5,12 +5,12 @@ export function createOpeningDesign(stage) {
  const marker=document.createComment('invitation opening button');button.before(marker);
  const original=button.innerHTML;
  const design=document.createElement('div');design.className='gate-design';
- design.innerHTML=`<div class="gate-heading" aria-hidden="true"><span>સ્નેહથી મોકલેલું આમંત્રણ</span><strong lang="en">Moxali <em>&</em> Hardik</strong><i></i></div>
- <div class="gate-cabinet"><div class="gate-interior" aria-hidden="true"><span class="gate-flower">❧</span><span>પ્રેમથી લખાયેલી એક વાર્તા</span><strong lang="en">M & H</strong><span>આપનું હાર્દિક સ્વાગત છે</span></div><div class="gate-door gate-door-left" aria-hidden="true"></div><div class="gate-door gate-door-right" aria-hidden="true"></div><div class="gate-ribbon" aria-hidden="true"><i></i><i></i></div><div class="gate-seal-place"></div><div class="gate-sparkles" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--spark:${i}"></i>`).join('')}</div></div>
+ design.innerHTML=`<div class="gate-heading" aria-hidden="true"><span>સ્નેહથી મોકલેલું આમંત્રણ</span><strong lang="en">Moxali <em>&</em> Meet</strong><i></i></div>
+ <div class="gate-cabinet"><div class="gate-interior" aria-hidden="true"><span class="gate-flower">❧</span><span>પ્રેમથી લખાયેલી એક વાર્તા</span><strong lang="en">M & M</strong><span>આપનું હાર્દિક સ્વાગત છે</span></div><div class="gate-door gate-door-left" aria-hidden="true"></div><div class="gate-door gate-door-right" aria-hidden="true"></div><div class="gate-ribbon" aria-hidden="true"><i></i><i></i></div><div class="gate-seal-place"></div><div class="gate-sparkles" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--spark:${i}"></i>`).join('')}</div></div>
  <p class="gate-touch-hint" id="gate-touch-hint">મુદ્રાને સ્પર્શ કરો અથવા રિબન પર સરકાવો<span>અને અમારી વાર્તામાં પધારો.</span></p>`;
  stage.append(design);stage.classList.add('gate-mode');
  button.classList.add('gate-seal');
- button.innerHTML='<span class="seal-monogram" lang="en">M<span>&</span>H</span><span class="seal-action">આમંત્રણ ખોલો</span>';
+ button.innerHTML='<span class="seal-monogram" lang="en">M<span>&</span>M</span><span class="seal-action">આમંત્રણ ખોલો</span>';
  button.setAttribute('aria-label','મુદ્રા ખોલીને આમંત્રણ જુઓ');button.setAttribute('aria-describedby','gate-touch-hint');
  design.querySelector('.gate-seal-place').append(button);
  let drag=null,pending=0,lastPointer=null;

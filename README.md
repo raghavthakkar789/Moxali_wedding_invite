@@ -1,4 +1,4 @@
-# Moxali & Hardik — Gujarati storybook invitation
+# Moxali & Meet — Gujarati storybook invitation
 
 A self-contained, hand-painted wedding invitation **portfolio demo**. English names and date/venue details are paired with Gujarati storytelling and interface text. Designed for phones and desktop, with 16 story sections and the approved fictional couple.
 

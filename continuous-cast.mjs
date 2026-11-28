@@ -6,7 +6,7 @@ export function createContinuousCast(viewport,{mobile,requestRender}) {
  root.setAttribute('aria-hidden','true');root.inert=true;
  const slots=Array.from({length:2},()=>{
   const layer=document.createElement('div');layer.className='journey-costume';
-  const actors=[0,1].map(row=>{const actor=document.createElement('div');actor.className='story-actor';actor.dataset.character=row===0?'Moxali':'Hardik';layer.append(actor);return actor;});
+  const actors=[0,1].map(row=>{const actor=document.createElement('div');actor.className='story-actor';actor.dataset.character=row===0?'Moxali':'Meet';layer.append(actor);return actor;});
   const pair=document.createElement('img');pair.className='journey-pair';pair.alt='';pair.draggable=false;layer.append(pair);root.append(layer);
   return{layer,actors,pair,asset:null};
  });
