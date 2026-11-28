@@ -1,0 +1,15 @@
+{
+  "name": "moxali-hardik-wedding-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Gujarati storybook wedding invitation portfolio demo",
+  "scripts": {
+    "dev": "node scripts/server.mjs",
+    "start": "node scripts/server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/content.test.mjs",
+    "check": "node --check app.mjs && node --check content.mjs && node --check scripts/server.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
