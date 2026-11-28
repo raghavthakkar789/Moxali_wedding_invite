@@ -33,8 +33,10 @@ No year, exact times, venue addresses or map destinations have been guessed. Jai
 
 ## Working demo interactions
 
-- A mandatory interactive ribbon/card opening. Scrolling by wheel, touch and keyboard stays locked until its 3.2-second reveal finishes; reduced motion opens immediately.
-- Scroll-driven 2.5D chapters: separate transparent character layers, clean background scenery, foreground foliage, lighting and petals move at different depths as the visitor scrolls.
+- A sealed double-door invitation with a raised monogram, pointer tilt and a draggable ribbon seal. Tap, drag or use the keyboard to open it. Scrolling stays locked through the 4.6-second reveal; reduced motion opens immediately.
+- After opening, a brief 1.8-second character welcome hands over to scrolling. Wheel, touch, pointer or keyboard input immediately cancels that automatic arrival so the guest takes control.
+- Scroll-driven character choreography: separate walking/greeting poses for the royal welcome and first meeting, a platform walk with luggage, independent Sangeet dance poses, a wedding procession and a retreat into the garden. Other scenes use their approved seated/couple artwork with individual arrival, depth and farewell paths.
+- Background scenery, foreground foliage, lighting and petals move independently. Four transparent pose atlases supplement the approved still illustrations; a failed atlas keeps the original artwork visible.
 - Presentation inspired by The Garba Experience: a centered invitation card, ceremonial chapter headings, full-bleed scenery, floating narrative panels and outlined keepsake frames. The invitation keeps its approved soft palette, original artwork, chapter order and opening behavior.
 - A full-screen film viewport on phones and desktop, with all 16 chapters spread across a long native scroll timeline (about 57 viewport heights). Slow camera pushes, independent character/background movement and chapter crossfades follow scroll position.
 - On phones, memory, gallery, venue and blessing cards appear sequentially as the visitor scrolls. A Gujarati progress indicator and next control provide another way forward.
@@ -64,6 +66,9 @@ The blessings form never submits a request, writes browser storage or changes th
 - `cinema.mjs` — opening gate, full-screen chapter director, mobile card sequences and dress dialogs.
 - `cinema.css` — film viewport, camera composition and responsive chapter layouts.
 - `presentation.css` — Garba-inspired visual composition using the existing color variables.
+- `choreography.mjs` / `character-motion.css` — world-space character routes, scroll-scrubbed walking/dance poses and pose-atlas display.
+- `opening-design.mjs` / `opening-design.css` — interactive seal, double doors, ribbon release and opening camera sequence.
+- `assets/motion/` — four transparent 4×2 atlases, with fixed 512×640 cells and aligned feet.
 - `cinema-math.mjs` — pure chapter, crossfade and card-sequence calculations.
 - `motion-math.mjs` — pure progress and bounded layer-motion calculations.
 - `assets/` — WebP illustrations, local Noto fonts, original music and monogram.
@@ -75,4 +80,4 @@ See `assets/fonts/OFL.txt` for the font license. Images use the approved fiction
 
 ## Motion verification
 
-`npm test` covers chapter entrances/holds/crossfades, reverse camera positions, the final readable frame, mobile card order, chapter lengths, independent depth movement and reduced-motion neutral frames. Browser verification covers the opening lock, four dress dialogs, gallery keyboard navigation, modal scroll locking, blessings simulation, live reduced-motion changes and layouts from 320px phones to desktop.
+`npm test` covers chapter entrances/holds/crossfades, reverse camera positions, the final readable frame, mobile card order, chapter lengths, independent depth movement and reduced-motion neutral frames. Browser verification covers pose changes and reverse paths, tap/drag/keyboard opening, automatic arrival/manual takeover, atlas-load fallback, the opening lock, four dress dialogs, gallery keyboard navigation, modal scroll locking, blessings simulation, live reduced-motion changes and layouts from 320px phones to desktop.

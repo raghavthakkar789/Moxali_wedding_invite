@@ -1,0 +1,9 @@
+/* Actual pose sprites and floor-space routes; no timed walking loop. */
+.story-cast{display:none;position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.cinema-on.motion-on .cast-ready .story-cast{display:block}
+.story-actor{position:absolute;inset:0 auto auto 0;width:calc(var(--actor-height,500px) * .8);height:var(--actor-height,500px);background-repeat:no-repeat;background-size:400% 200%;opacity:var(--actor-opacity,0);transform:translate3d(var(--actor-x,0px),var(--actor-y,0px),0) rotate(var(--actor-turn,0deg)) scale(var(--actor-scale,1));transform-origin:50% 95%;filter:drop-shadow(0 7px 3px color-mix(in srgb,var(--ink) 10%,transparent));will-change:transform}
+.cinema-on.motion-on .has-world-path .scene-art.is-layered>.depth-characters{opacity:var(--pair-opacity,1);transform:translate3d(calc(var(--character-x,0px) + var(--route-x,0px)),calc(var(--character-y,0px) + var(--route-y,0px)),0) rotate(calc(var(--character-rotate,0deg) + var(--route-turn,0deg))) scale(calc(var(--character-scale,1) * var(--route-scale,1)))}
+.cinema-on.motion-on .has-world-path .character-shadow{opacity:calc(var(--pair-opacity,1) * .6);transform:translate3d(var(--route-x,0px),var(--route-y,0px),0) scale(var(--route-scale,1))}
+.cinema-on .film-frame[data-frame-id=journeys] .depth-background{translate:calc(var(--scene-progress,.5) * -70px) 0}
+.cinema-on .film-frame[data-frame-id=carnival] .scene-petal{translate:calc((var(--petal-x) - 50%) * var(--petal-burst,0)) calc(var(--petal-burst,0) * 180px);rotate:calc(var(--petal-angle) + var(--petal-burst,0) * 160deg)}
+@media(prefers-reduced-motion:reduce){.story-cast{display:none!important}.story-actor{will-change:auto}}

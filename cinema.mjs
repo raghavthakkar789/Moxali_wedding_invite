@@ -1,4 +1,5 @@
-import { chapterFrame, cardFrame, chapterDuration } from './cinema-math.mjs';
+import { chapterFrame, cardFrame, chapterDuration, chapterProgress } from './cinema-math.mjs';
+import { createOpeningDesign } from './opening-design.mjs';
 
 /** One fixed film viewport; the original sections are its native scroll timeline. */
 export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}) {
@@ -32,6 +33,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
   let openingTimer=0;
   let finishOpening=null;
   let lastAnnounced=-1;
+  let arrivalCancel=null;
 
   for(const scene of scenes) {
     originalClasses.set(scene,scene.stage.className);
@@ -47,6 +49,9 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
       sceneTitles.set(scene,{copy,title,nodes});
     }
   }
+
+  const openingDesign=createOpeningDesign(scenes[0].stage);
+  originalClasses.set(scenes[0],scenes[0].stage.className);
 
   const blockedKeys=new Set(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ']);
   function blockWheel(event) { if(!opened) event.preventDefault(); }
@@ -83,6 +88,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     stage.classList.toggle('is-preview',visible&&!interactive);
   }
   function syncMode() {
+    if(reduced.matches) arrivalCancel?.();
     const desired=!reduced.matches || !opened;
     if(desired===enabled) {
       if(reduced.matches && opening) finishOpening?.();
@@ -101,6 +107,8 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
         const classes=[...source.classList].filter(name=>!['scroll-scene','has-scene-stage','has-character-layers','scene-active'].includes(name));
         const colour=originalColours.get(scene);
         scene.stage.className=`${originalClasses.get(scene)} film-frame ${classes.join(' ')}`;
+        scene.stage.classList.toggle('has-world-path',scene.ready);
+        scene.stage.classList.toggle('cast-ready',scene.castReady);
         scene.stage.style.setProperty('--film-paper',colour==='rgba(0, 0, 0, 0)'?'#fbf7ee':colour);
         scene.stage.setAttribute('role','group');
         const label=source.getAttribute('aria-labelledby');
@@ -136,7 +144,8 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     if(reduced.matches && opening) finishOpening?.();
   }
 
-  function goTo(index,progress=.18,{instant=false,focus=false}={}) {
+  function goTo(index,progress=.18,{instant=false,focus=false,arrival=false}={}) {
+    if(!arrival)arrivalCancel?.();
     if(!opened) return;
     const target=scenes[Math.max(0,Math.min(scenes.length-1,index))];
     const top=target.element.getBoundingClientRect().top+scrollY;
@@ -147,6 +156,32 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
       heading?.focus({preventScroll:true});
     });
     requestRender();
+  }
+
+  function playArrival() {
+    if(reduced.matches)return;
+    let raf=0,start=null,stopped=false;
+    const events=['wheel','touchstart','pointerdown','keydown'];
+    function stop() {
+      if(stopped)return;stopped=true;cancelAnimationFrame(raf);
+      html.classList.remove('arrival-playing');
+      events.forEach(name=>window.removeEventListener(name,stop,true));
+      reduced.removeEventListener('change',stop);
+      document.removeEventListener('visibilitychange',stop);
+      arrivalCancel=null;
+    }
+    arrivalCancel=stop;html.classList.add('arrival-playing');
+    events.forEach(name=>window.addEventListener(name,stop,{capture:true,passive:true}));
+    reduced.addEventListener('change',stop);
+    document.addEventListener('visibilitychange',stop);
+    function advance(time) {
+      if(stopped)return;
+      start??=time;
+      const t=Math.min(1,(time-start)/1800),ease=t*t*(3-2*t);
+      goTo(1,.015+ease*.345,{instant:true,arrival:true});
+      if(t<1)raf=requestAnimationFrame(advance);else stop();
+    }
+    raf=requestAnimationFrame(advance);
   }
 
   function sequenceCards(scene,p) {
@@ -176,7 +211,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     }
     const current=scenes[index];
     const rect=current.element.getBoundingClientRect();
-    const p=opened?Math.max(0,Math.min(1,-rect.top/Math.max(1,rect.height))):0;
+    const p=opened?chapterProgress({top:rect.top,height:rect.height,viewport:innerHeight,last:index===scenes.length-1}):0;
     const frame=chapterFrame(p,{last:index===scenes.length-1});
     const next=opened&&frame.nextOpacity>0?scenes[index+1]:null;
     currentIndex=index;currentProgress=p;
@@ -254,6 +289,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     if(opened) {goTo(1,.18,{focus:true});return Promise.resolve();}
     if(openingPromise) return openingPromise;
     opening=true;
+    openingDesign.begin();
     scenes[0].stage.classList.add('is-opening');
     html.classList.add('invitation-opening');
     openingPromise=new Promise(resolve=>{
@@ -263,16 +299,18 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
         opened=true;opening=false;
         html.classList.add('invitation-opened');
         html.classList.remove('invitation-opening');
+        openingDesign.finish();
         releaseGate();
         scenes[0].stage.classList.remove('is-opening');
         controls.hidden=reduced.matches;
         syncMode();
         requestAnimationFrame(()=>{
-          goTo(1,.18,{instant:true,focus:true});
+          goTo(1,.015,{instant:true,focus:true});
+          playArrival();
           resolve();
         });
       };
-      openingTimer=setTimeout(finishOpening,reduced.matches?0:3200);
+      openingTimer=setTimeout(finishOpening,reduced.matches?0:4600);
     });
     return openingPromise;
   }

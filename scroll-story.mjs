@@ -1,5 +1,6 @@
 import { sceneProgress, motionFrame } from './motion-math.mjs';
 import { createCinema } from './cinema.mjs';
+import { characterScene, spriteSheets } from './choreography.mjs';
 
 const layers = {
   couple: ['characters-wedding', 'background-day'],
@@ -40,6 +41,33 @@ function makePetals(container, isEvening) {
   container.append(field);
 }
 
+async function prepareCast(scene) {
+  const sheet=spriteSheets[scene.element.id];
+  if(!sheet || scene.castReady || scene.castLoading) return;
+  scene.castLoading=true;
+  try {
+    const image=new Image();image.src=`assets/motion/${sheet}.webp`;
+    await image.decode();
+    for(const actor of scene.actors) actor.style.backgroundImage=`url("${image.src}")`;
+    scene.castReady=true;scene.stage.classList.add('cast-ready');
+  } catch { scene.stage.dataset.cast='fallback'; }
+  scene.lastProgress=-1;scene.invalidate?.();
+}
+
+function renderCast(scene,progress,mobile) {
+  const frame=characterScene(scene.element.id,progress,{width:innerWidth,height:innerHeight,mobile});
+  const pair=frame.pair;
+  const props={'--route-x':pair.x+'px','--route-y':pair.y+'px','--route-scale':pair.scale,'--route-turn':pair.turn+'deg','--pair-opacity':spriteSheets[scene.element.id]&&!scene.castReady?1:pair.opacity,'--petal-burst':frame.petals};
+  for(const [name,value] of Object.entries(props))scene.stage.style.setProperty(name,String(value));
+  frame.actors.forEach((data,index)=>{
+    const actor=scene.actors[index];if(!actor)return;
+    const vars={'--actor-x':data.x-data.size*.4+'px','--actor-y':data.feet-data.size+'px','--actor-height':data.size+'px','--actor-scale':data.scale,'--actor-turn':data.turn+'deg','--actor-opacity':data.opacity};
+    for(const [name,value] of Object.entries(vars))actor.style.setProperty(name,String(value));
+    actor.style.backgroundPosition=`${data.pose*100/3}% ${data.row*100}%`;
+    actor.dataset.pose=String(data.pose);
+  });
+}
+
 async function prepareLayers(scene) {
   if (scene.loading || scene.ready || !scene.art || !layers[scene.element.id]) return;
   scene.loading = true;
@@ -64,6 +92,8 @@ async function prepareLayers(scene) {
     scene.art.classList.add('is-layered');
     scene.element.dataset.layers = 'ready';
     scene.ready = true;
+    scene.stage.classList.add('has-world-path');
+    prepareCast(scene);
   } catch {
     // A failed image request must never make the original invitation disappear.
     scene.art.querySelectorAll('.depth-background,.depth-characters,.scene-light,.character-shadow,.depth-foreground').forEach(node => node.remove());
@@ -94,7 +124,13 @@ export function initScrollStory(root = document) {
       item.classList.add('scroll-item');
       item.style.setProperty('--item-factor', String(0.65 + itemIndex % 3 * 0.35));
     });
-    return { element, stage, art, index, items, active: false, loading: false, ready: false, lastProgress: -1 };
+    const actors=[];
+    if(spriteSheets[element.id]) {
+      const cast=document.createElement('div');cast.className='story-cast';cast.setAttribute('aria-hidden','true');
+      for(let row=0;row<2;row++) {const actor=document.createElement('div');actor.className='story-actor';actor.dataset.character=row===0?'Moxali':'Hardik';cast.append(actor);actors.push(actor);}
+      stage.append(cast);
+    }
+    return { element, stage, art, index, items, actors, castReady:false, active: false, loading: false, ready: false, lastProgress: -1 };
   });
 
   let film = null;
@@ -123,6 +159,7 @@ export function initScrollStory(root = document) {
     for (const { scene, progress, frame } of frames) {
       if (Math.abs(progress - scene.lastProgress) < 0.0002) continue;
       scene.lastProgress = progress;
+      if(film?.enabled)renderCast(scene,progress,mobile.matches);
       for (const [key, [property, unit]] of Object.entries(properties)) {
         for (const node of [scene.element, scene.stage]) node.style.setProperty(property, `${frame[key].toFixed(3)}${unit}`);
       }
@@ -161,6 +198,7 @@ export function initScrollStory(root = document) {
   if (observer) scenes.forEach(scene => observer.observe(scene.element));
   else scenes.forEach(scene => { scene.active = true; active.add(scene); prepareLayers(scene); });
 
+  scenes.forEach(scene=>{scene.invalidate=schedule;});
   film = createCinema(scenes, { reduced, mobile, requestRender: schedule, prepareLayers });
 
   window.addEventListener('scroll', schedule, { passive: true });

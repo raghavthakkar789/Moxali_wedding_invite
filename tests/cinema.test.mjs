@@ -33,3 +33,9 @@ test('the full story has longer chapters than the first parallax draft', () => {
   assert.ok(chapterDuration('sangeet')>=350);
   assert.ok(chapterDuration('gallery')>chapterDuration('couple'));
 });
+
+test('the closing animation reaches its last frame at the bottom of the page', async()=>{
+ const {chapterProgress}=await import('../cinema-math.mjs');
+ assert.equal(chapterProgress({top:-2200,height:3200,viewport:1000,last:true}),1);
+ assert.equal(chapterProgress({top:-1600,height:3200,viewport:1000,last:false}),.5);
+});

@@ -1,0 +1,79 @@
+.gate-design{display:none}
+.cinema-on .gate-design{display:block;position:absolute;inset:0;z-index:15;perspective:1600px}
+.cinema-on .gate-design[hidden]{display:none!important}
+.cinema-on .gate-mode .opening-stage{display:none!important}
+.cinema-on .gate-mode .hero-copy{opacity:0!important;pointer-events:none;visibility:hidden}
+.invitation-opened.cinema-on .gate-mode .hero-copy{opacity:var(--film-copy-opacity,1)!important;pointer-events:auto;visibility:visible}
+.invitation-opening.cinema-on .gate-mode .hero-copy{opacity:1!important;visibility:visible;transition:opacity 1.3s 2.8s}
+.cinema-on .gate-mode .hero-footer{pointer-events:none}
+.invitation-locked .gate-mode .hero-footer .scroll-hint{display:none}
+.gate-heading{position:absolute;left:20px;right:20px;top:108px;text-align:center;color:var(--gold)}
+.gate-heading>span{display:block;font:10px/1.8 var(--sans);letter-spacing:.08em;margin-bottom:13px}
+.gate-heading strong{font:400 37px/1.1 EnglishSerif,serif;color:var(--ink);letter-spacing:-.02em}
+.gate-heading strong em{font-size:.85em;color:var(--gold);margin:0 4px}
+.gate-heading>i{display:block;width:120px;height:1px;margin:17px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.gate-cabinet{position:absolute;left:50%;top:55%;height:min(58svh,540px);aspect-ratio:.8;translate:-50% -50%;transform:rotateX(var(--gate-tilt-x,0deg)) rotateY(var(--gate-tilt-y,0deg));transform-style:preserve-3d;transition:transform .18s ease-out;box-shadow:0 25px 80px color-mix(in srgb,var(--gold) 17%,transparent);border:1px solid color-mix(in srgb,var(--gold) 65%,transparent);outline:1px solid color-mix(in srgb,var(--gold) 34%,transparent);outline-offset:8px;border-radius:4px}
+.gate-interior{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:var(--gold);font:12px/1.8 var(--sans);border:10px double color-mix(in srgb,var(--gold) 25%,transparent);overflow:hidden}
+.gate-interior strong{font:400 65px/1 EnglishSerif,serif;letter-spacing:-.04em;color:var(--ink)}
+.gate-flower{font:60px Georgia,serif}
+.gate-door{position:absolute;top:0;bottom:0;width:50%;background:var(--paper) url('assets/gate-ornament.svg') 0 0/200% 100% no-repeat;backface-visibility:hidden;transform-style:preserve-3d;border:1px solid color-mix(in srgb,var(--gold) 20%,transparent)}
+.gate-door-left{left:0;transform-origin:left center;z-index:2}
+.gate-door-right{right:0;transform-origin:right center;background-position:100% 0;z-index:2}
+.gate-ribbon{position:absolute;inset:52% 0 auto;height:24px;z-index:3;pointer-events:none;display:flex;filter:drop-shadow(0 3px 3px color-mix(in srgb,var(--gold) 9%,transparent))}
+.gate-ribbon i{width:50%;background:var(--peach);border-block:1px solid color-mix(in srgb,var(--gold) 25%,transparent);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--paper) 30%,transparent)}
+.cinema-on .gate-mode .gate-seal-place{position:absolute;left:50%;top:calc(52% + 12px);z-index:5;translate:-50% -50%;transform:translateX(var(--seal-pull,0px));transition:transform .1s}
+.cinema-on .gate-mode .gate-seal{width:114px;height:114px;min-height:0;padding:10px;border-radius:50%;display:flex;flex-direction:column;gap:8px;justify-content:center;border:1px solid var(--gold);outline:1px solid color-mix(in srgb,var(--gold) 45%,transparent);outline-offset:5px;background:var(--peach);color:var(--ink);box-shadow:0 8px 25px color-mix(in srgb,var(--gold) 19%,transparent),inset 0 0 0 6px color-mix(in srgb,var(--paper) 38%,transparent);touch-action:pinch-zoom;cursor:pointer;transition:scale .3s,box-shadow .3s;transform:none}
+.cinema-on .gate-mode .gate-seal:hover{scale:1.06;box-shadow:0 10px 35px color-mix(in srgb,var(--gold) 26%,transparent),inset 0 0 0 6px color-mix(in srgb,var(--paper) 45%,transparent)}
+.cinema-on .gate-mode .gate-seal:active{scale:.95}
+.cinema-on .gate-mode .gate-seal .seal-monogram{font:400 35px/1 EnglishSerif,serif;letter-spacing:-.08em;display:block}
+.cinema-on .gate-mode .gate-seal .seal-monogram>span{font:italic 27px EnglishSerif,serif;color:var(--gold);margin:0 3px}
+.cinema-on .gate-mode .gate-seal .seal-action{font:9px/1.5 var(--sans)}
+.gate-touch-hint{position:absolute;left:24px;right:24px;top:calc(55% + min(29svh,270px) + 28px);text-align:center;color:var(--gold);font:11px/1.7 var(--sans)}
+.gate-touch-hint>span{display:block;margin-top:5px;font-size:9px;color:var(--muted)}
+.gate-sparkles{position:absolute;inset:0;pointer-events:none;z-index:6}
+.gate-sparkles i{position:absolute;left:50%;top:54%;width:8px;height:11px;background:var(--peach);border-radius:70% 0 70% 0;opacity:0;rotate:calc(var(--spark) * 28deg)}
+.gate-sparkles i:nth-child(3n){background:var(--sage)}
+.invitation-opening .gate-cabinet{animation:gate-camera 4.6s cubic-bezier(.25,.1,.25,1) both;transition:none}
+.invitation-opening .gate-door-left{animation:gate-left 4.6s ease-in-out both}
+.invitation-opening .gate-door-right{animation:gate-right 4.6s ease-in-out both}
+.invitation-opening .gate-seal-place{animation:gate-seal-release 4.6s ease both}
+.invitation-opening .gate-ribbon i:first-child{animation:gate-ribbon-left 4.6s ease both}
+.invitation-opening .gate-ribbon i:last-child{animation:gate-ribbon-right 4.6s ease both}
+.invitation-opening .gate-touch-hint,.invitation-opening .gate-heading{animation:gate-heading-away 4.6s ease both}
+.invitation-opening .gate-sparkles i{animation:gate-petal 1.6s calc(.25s + var(--spark) * .025s) ease-out both}
+.invitation-opening .gate-mode .hero-art{animation:gate-haveli 4.6s ease-in-out both!important}
+@keyframes gate-left{0%,19%{transform:rotateY(0)}64%,100%{transform:rotateY(-116deg)}}
+@keyframes gate-right{0%,19%{transform:rotateY(0)}64%,100%{transform:rotateY(116deg)}}
+@keyframes gate-camera{0%,48%{transform:scale(1)}73%{transform:scale(1.12);opacity:1}100%{transform:scale(2.15);opacity:0}}
+@keyframes gate-seal-release{0%,7%{scale:1;opacity:1}18%{scale:1.18;opacity:1;translate:-50% -50%}32%,100%{scale:.7;opacity:0;translate:-50% -125%}}
+@keyframes gate-ribbon-left{0%,8%{translate:0 0;rotate:0deg;opacity:1}31%,100%{translate:-120% 50px;rotate:-17deg;opacity:0}}
+@keyframes gate-ribbon-right{0%,8%{translate:0 0;rotate:0deg;opacity:1}31%,100%{translate:120% 65px;rotate:17deg;opacity:0}}
+@keyframes gate-heading-away{0%,15%{opacity:1}38%,100%{opacity:0;translate:0 -8px}}
+@keyframes gate-petal{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:.8}100%{opacity:0;transform:rotate(calc(var(--spark) * 28deg)) translateY(-170px) scale(1)}}
+@keyframes gate-haveli{0%,45%{transform:scale(1)}100%{transform:scale(1.13)}}
+@media(max-width:760px){
+ .gate-heading{top:95px}.gate-heading>span{font-size:9px;margin-bottom:10px}.gate-heading strong{font-size:30px}.gate-heading>i{margin-top:13px;width:90px}
+ .gate-cabinet{height:min(58svh,485px);max-width:calc(100% - 65px);top:55%}
+ .gate-touch-hint{font-size:10px;top:calc(55% + min(29svh,242px) + 24px)}
+ .cinema-on .gate-mode .gate-seal{width:99px;height:99px;gap:6px}.cinema-on .gate-mode .gate-seal .seal-monogram{font-size:30px}.cinema-on .gate-mode .gate-seal .seal-action{font-size:8px}
+ .gate-interior{font-size:10px;gap:19px}.gate-interior strong{font-size:50px}
+}
+@media(max-width:760px) and (max-height:720px){
+ .gate-heading{top:84px}.gate-heading>span{font-size:8px;margin-bottom:7px}.gate-heading strong{font-size:25px}.gate-heading>i{margin-top:10px}
+ .gate-cabinet{height:55svh;top:55.5%}
+ .gate-touch-hint{top:calc(55.5% + 27.5svh + 20px);font-size:9px}.gate-touch-hint>span{font-size:8px;margin-top:3px}
+ .cinema-on .gate-mode .gate-seal{width:86px;height:86px;outline-offset:4px}.cinema-on .gate-mode .gate-seal .seal-monogram{font-size:27px}.cinema-on .gate-mode .gate-seal .seal-action{font-size:7px}
+}
+@media(min-width:761px) and (max-height:650px){
+ .gate-heading{left:5vw;right:auto;top:40%;width:240px}.gate-heading strong{font-size:28px}.gate-heading>span{font-size:9px}
+ .gate-cabinet{height:69svh;left:63%;top:53%}
+ .gate-touch-hint{left:5vw;right:auto;width:240px;top:65%;font-size:10px}.gate-touch-hint>span{font-size:9px}
+ .cinema-on .gate-mode .gate-seal{width:90px;height:90px}.cinema-on .gate-mode .gate-seal .seal-monogram{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){.gate-cabinet{transition:none;transform:none!important}.gate-sparkles{display:none}}
+.gate-door{pointer-events:none}
+.cinema-on .gate-mode .gate-seal-place{transform:translate3d(var(--seal-pull,0px),0,2px)}
+@media(min-width:761px) and (min-height:651px) and (max-height:800px){
+ .gate-heading{top:95px}.gate-heading>span{font-size:9px;margin-bottom:8px}.gate-heading strong{font-size:30px}.gate-heading>i{margin:12px auto}
+}
+@media(max-width:760px) and (max-height:720px){.gate-heading>i{display:none}}

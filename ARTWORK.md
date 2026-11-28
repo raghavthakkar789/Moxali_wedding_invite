@@ -123,3 +123,27 @@ Output: `assets/layers/background-journey.webp`
 Source: `assets/images/journey.webp`
 
 Use case: precise-object-edit. Edit target: the attached approved illustrated wedding scene. Create a production background plate for independent scroll parallax. Remove ALL people, ALL lettering/UI, postcard/ticket overlays and luggage. Keep the pale blue/cream Indian train, empty platform, pale sandstone arches, green landscape and soft morning light. Replace subject area seamlessly with platform floor and train. Full-bleed text-free scene; no person-shaped shadows. Preserve original Ghibli-inspired soft hand-painted watercolor/gouache style, warm ivory and pastel palette, architectural detail and delicate light. Landscape 3:2, image fills entire canvas edge to edge, no transparency. NO humans, NO lettering, NO UI, NO watermarks. This should look like the same illustrated location after the couple stepped out of frame.
+
+
+## Character motion revision
+
+Four new pose sheets were generated with the built-in image-generation tool using the approved local transparent character artwork as identity and wardrobe references. Only cell extraction, foot-baseline alignment, padding and WebP encoding were used for runtime asset preparation. Each output is 2048×1280 RGBA, with four 512×640 cells per row; Moxali is on the top row and Hardik on the bottom. The first three cells form a stride/gesture sequence; the fourth is a standing or greeting pose. Generated source PNGs remain in the local generated-images folder. No Garba Experience artwork, characters or music was copied.
+
+- `assets/motion/meeting.webp`: teal/gold lehenga with magenta dupatta and sketchbook; burgundy/ivory kurta-koti with camera.
+- `assets/motion/wedding.webp`: original ruby/gold royal lehenga and ivory/gold sherwani, red turban; final poses greet with namaste.
+- `assets/motion/dance.webp`: sapphire/silver Sangeet lehenga and black tuxedo; three independent dance gestures plus a relaxed pose.
+- `assets/motion/travel.webp`: orange/blue travel outfit with sketchbook and navy kurta with camera and travel bag.
+
+The gate ornament is a small native SVG using the existing paper, sage, peach and gold palette, drawn as arch lines and botanical motifs. It has no third-party imagery or type. All displayed invitation lettering remains live HTML.
+
+### Pose-sheet prompt set
+
+Shared production specification: use the exact referenced adult fictional couple, Moxali25 and Hardik26, preserving fair Indian skin, faces, hair, natural adult proportions, detailed soft hand-painted anime rendering and approved costumes. Four equal columns by two equal rows on genuine transparent alpha; top row only Moxali, bottom only Hardik. Full body, complete hems and feet, consistent head scale and foot baseline, generous gaps between cells, no overlapping figures. No background, floor, shadows, gridlines, labels, lettering or extra people. Landscape3:2.
+
+**Meeting reference:** `assets/layers/characters-meeting.webp`. Moxali in the exact deep teal/gold embroidered lehenga, magenta dupatta, jasmine in long wavy hair, holding a sketchbook. Three walking poses facing three-quarter right (left foot, passing, right foot), then standing greeting. Hardik in burgundy/gold embroidered koti over ivory kurta, cream trousers, brown shoes and chest camera. Three walking poses facing three-quarter left, then standing greeting.
+
+**Wedding reference:** `assets/layers/characters-wedding.webp`. Moxali in ruby/antique-gold embroidered lehenga, gold dupatta, red veil, emerald/gold jewellery and jasmine. Hardik in ivory/gold sherwani, red/gold stole, red turban with emerald brooch, cream trousers and gold shoes. Each has three gentle regal walking strides facing three-quarter right and one standing namaste. No comical running or exaggerated anatomy.
+
+**Dance reference:** `assets/layers/characters-sangeet.webp`. Moxali in sapphire/silver embroidered lehenga and sheer blue dupatta, wavy hair, jasmine and silver jewellery. Three poses: left dance step and skirt swish; upright half-turn with one arm raised; right step and opposite skirt swish; final relaxed standing smile. Hardik in fitted black tuxedo, white shirt, black bowtie, black trousers and shoes. Three corresponding dance steps/leading gestures, then relaxed smile. Do not connect the people.
+
+**Travel reference:** `assets/layers/characters-journey.webp`. Moxali in coral-orange embroidered kurta, blue/gold dupatta, cream skirt with blue floral hem, gold flats and green sketchbook. Hardik in navy kurta, cream trousers, brown shoes, camera strap and brown leather bag. Each has three walking strides facing three-quarter right (left foot, passing, right foot), then standing smile. All bag/dupatta/hem silhouettes remain inside their own cells.
