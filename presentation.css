@@ -1,0 +1,208 @@
+/* The Garba Experience's staged composition, in the invitation's existing palette. */
+.header-occasion{display:none}
+.cinema-on .site-header{height:82px;padding:12px 5vw;border-bottom:1px solid color-mix(in srgb,var(--gold) 23%,transparent);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px)}
+.cinema-on .site-header .monogram{width:52px;height:52px;justify-content:center;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);outline:1px solid color-mix(in srgb,var(--gold) 17%,transparent);outline-offset:4px;border-radius:50%;font-size:24px}
+.cinema-on .header-occasion{display:block;position:absolute;left:50%;translate:-50% 0;font:11px/1.5 var(--sans);letter-spacing:.14em;color:var(--gold);white-space:nowrap}
+.cinema-on .header-occasion span{margin-inline:9px}
+.cinema-on .music-toggle{border-radius:5px;background:transparent;font-size:12px;padding:10px 17px}
+.cinema-on .film-frame:not(.plain-stage):before{background:linear-gradient(180deg,var(--film-paper) 0%,color-mix(in srgb,var(--film-paper) 88%,transparent) 15%,transparent 39%,transparent 80%,var(--film-paper) 100%)}
+.cinema-on .film-frame .scene-art{transform-origin:center 60%}
+.cinema-on .film-frame .scene-art>.depth-characters{width:68%;height:65%;right:0;bottom:8%;object-position:center bottom}
+.cinema-on .film-frame.seated-scene .scene-art>.depth-characters{width:69%;height:59%;right:0;bottom:8%}
+.cinema-on .film-frame[data-frame-id=sangeet] .depth-characters{width:65%;height:64%;right:0;bottom:8%}
+.cinema-on .film-frame[data-frame-id=closing] .depth-characters{width:64%;height:62%;right:0;bottom:8%}
+.cinema-on .film-frame .character-shadow{right:9%;width:49%}
+.cinema-on .film-title{position:absolute;left:7%;right:7%;top:108px;z-index:12;text-align:center;pointer-events:none;opacity:var(--film-copy-opacity,1);transform:translate3d(0,calc(var(--film-copy-x,0) * .4),0)}
+.cinema-on .film-title .eyebrow{display:block;font-size:10px;letter-spacing:.1em;margin-bottom:12px}
+.cinema-on .film-title h2{display:table;position:relative;margin:0 auto;padding:0 24px 17px;font-size:clamp(28px,3vw,46px);line-height:1.5;text-wrap:balance;font-weight:400;color:var(--ink);background:radial-gradient(ellipse,color-mix(in srgb,var(--film-paper) 85%,transparent),transparent 73%)}
+.cinema-on .film-title h2 br{display:none}
+.cinema-on .film-title h2:after,.cinema-on .plain-stage .section-heading h2:after{content:"";display:block;position:absolute;left:20%;right:20%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.cinema-on .film-title h2:before{content:"";position:absolute;bottom:-2px;left:calc(50% - 2px);width:5px;height:5px;background:var(--gold);rotate:45deg}
+.cinema-on .film-frame:not(.hero) .scene-copy,.cinema-on .film-frame:not(.hero) .scene-copy.reveal{left:6vw;top:52%;width:310px;max-width:29%;max-height:none;padding:25px 27px 24px!important;border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);border-radius:19px 19px 19px 4px;background:color-mix(in srgb,var(--film-paper) 94%,transparent);box-shadow:0 15px 45px color-mix(in srgb,var(--ink) 9%,transparent);backdrop-filter:blur(6px)}
+.cinema-on .film-frame:not(.hero) .scene-copy:after{content:"";position:absolute;right:29px;bottom:-15px;width:23px;height:15px;background:var(--film-paper);clip-path:polygon(0 0,100% 0,100% 100%)}
+.cinema-on .film-frame:not(.hero) .scene-copy>p{font-size:14px;line-height:1.95;margin-top:14px;color:var(--muted);max-width:none}
+.cinema-on .film-frame:not(.hero) .scene-copy>p:first-of-type{margin-top:0}
+.cinema-on .film-frame:not(.hero) .scene-copy .signature{font-size:30px;line-height:1.2;color:var(--ink);margin-top:18px}
+.cinema-on .film-frame:not(.hero) .scene-copy .little-flourish,.cinema-on .film-frame .postmark{display:none}
+.cinema-on .film-frame.event-section .scene-copy{width:345px;max-width:31%;top:57%;padding:22px 25px!important;border-radius:6px;outline:1px solid color-mix(in srgb,var(--gold) 19%,transparent);outline-offset:5px}
+.cinema-on .film-frame.event-section .scene-copy:after{display:none}
+.cinema-on .film-frame.event-section .scene-copy .event-subtitle{font-size:17px;line-height:1.8;color:var(--gold)}
+.cinema-on .film-frame.event-section .scene-copy .event-description{font-size:12px;line-height:1.8;margin-top:9px}
+.cinema-on .film-frame.event-section .event-meta{margin:17px 0 9px;padding:12px 0;gap:25px}
+.cinema-on .film-frame.event-section .event-meta strong{font-size:21px}
+.cinema-on .film-frame.event-section .event-actions{gap:8px;margin-top:15px;flex-wrap:wrap}
+.cinema-on .film-frame.event-section .event-actions .button{font-size:11px;min-height:43px;padding:9px 13px 7px;gap:12px}
+.cinema-on .button{border-radius:5px;border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
+.cinema-on .button.primary{outline:1px solid color-mix(in srgb,var(--gold) 25%,transparent);outline-offset:3px}
+/* A centered invitation is the first object in the story, surrounded by the haveli. */
+.cinema-on .film-frame.hero:before{background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--paper) 55%,transparent) 45%,color-mix(in srgb,var(--paper) 55%,transparent) 75%,var(--paper))}
+.cinema-on .film-frame.hero .hero-art{inset:0;width:100%;height:100%;mask-image:none;filter:blur(1px);transform-origin:center}
+.cinema-on .film-frame.hero .hero-art>.flat-scene-image{width:100%;object-position:center;object-fit:cover;opacity:.72}
+.cinema-on .film-frame.hero .hero-copy{top:calc(50% + 15px);left:50%;width:420px;max-width:calc(100% - 64px);max-height:none;translate:-50% -50%!important;transform:none!important;padding:38px 35px 30px!important;text-align:center;background:color-mix(in srgb,var(--paper) 96%,transparent);border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);outline:1px solid color-mix(in srgb,var(--gold) 30%,transparent);outline-offset:9px;border-radius:150px 150px 4px 4px / 38px 38px 4px 4px;box-shadow:0 25px 90px color-mix(in srgb,var(--gold) 16%,transparent)}
+.cinema-on .film-frame.hero .hero-copy>.eyebrow{font-size:10px;margin-bottom:23px;letter-spacing:.06em}
+.cinema-on .film-frame.hero .hero-copy h1{font-size:77px;line-height:.99;letter-spacing:-.04em}
+.cinema-on .film-frame.hero .hero-copy h1 br{display:block}
+.cinema-on .film-frame.hero .hero-copy .fine-rule{width:110px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.cinema-on .film-frame.hero .hero-description{font-size:13px!important;line-height:1.9;margin:0 auto}
+.cinema-on .film-frame.hero .hero-description br{display:none}
+.cinema-on .film-frame.hero .hero-date{justify-content:center;font-size:15px!important;margin:18px 0 23px!important}
+.cinema-on .film-frame.hero .hero-copy .button{font-size:13px;min-height:47px;padding:12px 23px 9px;border-radius:40px}
+.cinema-on .film-frame.hero .hero-copy .gate-instruction{font-size:10px!important;margin:17px 0 0!important}
+.cinema-on .film-frame.hero .quiet-link{margin:20px auto 0;font-size:11px}
+/* Ceremonial titles and outlined keepsake frames extend through the existing chapters. */
+.cinema-on .film-frame.plain-stage .section-heading h2{position:relative;display:table;margin-inline:auto;padding-bottom:18px}
+.cinema-on .film-frame.plain-stage .memory-card{border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);outline:1px solid color-mix(in srgb,var(--gold) 14%,transparent);outline-offset:4px;box-shadow:none;transform:none}
+.cinema-on .film-frame.plain-stage .gallery-picture{border-radius:160px 160px 4px 4px / 50px 50px 4px 4px;outline:1px solid color-mix(in srgb,var(--gold) 36%,transparent);outline-offset:5px}
+.cinema-on .film-frame.plain-stage .venue-card{border-radius:80px 80px 4px 4px / 25px 25px 4px 4px;outline:1px solid color-mix(in srgb,var(--gold) 25%,transparent);outline-offset:5px}
+.cinema-on .film-frame.plain-stage .blessing-card{border-radius:17px 17px 17px 3px;border-color:color-mix(in srgb,var(--gold) 30%,transparent)}
+.cinema-on .film-controls{left:5vw;right:5vw;bottom:19px;padding:13px 0 0;border-top:1px solid color-mix(in srgb,var(--gold) 22%,transparent);background:none}
+.cinema-on .film-next{border-radius:4px;min-height:42px;background:color-mix(in srgb,var(--paper) 90%,transparent)}
+@media(min-width:761px) and (max-height:750px){
+  .cinema-on .film-title{top:96px}.cinema-on .film-title h2{font-size:32px;padding-bottom:12px}.cinema-on .film-title .eyebrow{margin-bottom:7px}
+  .cinema-on .film-frame.hero .hero-copy{padding:25px 30px 22px!important;width:390px}
+  .cinema-on .film-frame.hero .hero-copy h1{font-size:61px}
+  .cinema-on .film-frame.hero .hero-copy>.eyebrow{margin-bottom:17px}
+  .cinema-on .film-frame.hero .hero-copy .fine-rule{margin:16px auto}
+  .cinema-on .film-frame.event-section .scene-copy{padding:17px 21px!important}
+}
+@media(max-width:1000px) and (min-width:761px){
+  .cinema-on .film-frame:not(.hero) .scene-copy{left:4vw;max-width:34%;padding:21px!important}
+  .cinema-on .film-frame.event-section .scene-copy{max-width:36%}
+  .cinema-on .film-frame .scene-art>.depth-characters{width:70%;right:-6%;height:59%}
+}
+@media(max-width:760px){
+  .cinema-on .site-header{height:72px;padding:12px 23px}
+  .cinema-on .site-header .monogram{width:39px;height:39px;font-size:20px;outline-offset:3px}
+  .cinema-on .site-header .monogram>span{font-size:15px}
+  .cinema-on .header-occasion{font-size:8px;letter-spacing:.04em}
+  .cinema-on .header-occasion span{margin-inline:4px}
+  .cinema-on .music-toggle{min-height:38px;padding:8px 10px;font-size:10px;gap:7px}
+  .cinema-on .film-title{top:91px;left:20px;right:20px}
+  .cinema-on .film-title .eyebrow{font-size:9px;margin-bottom:9px}
+  .cinema-on .film-title h2{font-size:27px;line-height:1.5;padding:0 2px 13px}
+  .cinema-on .film-frame:not(.plain-stage):before{background:linear-gradient(180deg,var(--film-paper),color-mix(in srgb,var(--film-paper) 88%,transparent) 17%,transparent 46%,transparent 80%,var(--film-paper))}
+  .cinema-on .film-frame:not(.hero) .scene-copy,.cinema-on .film-frame:not(.hero) .scene-copy.reveal{left:24px;top:210px;width:calc(100% - 48px);max-width:none;padding:15px 19px!important;translate:0 0!important;border-radius:15px 15px 15px 3px}
+  .cinema-on .film-frame:not(.hero) .scene-copy>p{font-size:12px;line-height:1.8;margin-top:8px}
+  .cinema-on .film-frame:not(.hero) .scene-copy .signature{font-size:25px;margin-top:12px}
+  .cinema-on .film-frame .scene-art>.depth-characters,.cinema-on .film-frame.seated-scene .scene-art>.depth-characters,.cinema-on .film-frame[data-frame-id=sangeet] .depth-characters,.cinema-on .film-frame[data-frame-id=closing] .depth-characters{width:105%;height:43%;right:-2.5%;bottom:8%}
+  .cinema-on .film-frame.seated-scene .scene-art>.depth-characters{height:39%;width:112%;right:-6%}
+  .cinema-on .film-frame.event-section .scene-copy,.cinema-on .film-frame.event-section .scene-copy.reveal{top:192px;left:28px;width:calc(100% - 56px);max-width:none;padding:12px 18px!important;border-radius:4px;outline-offset:4px}
+  .cinema-on .film-frame.event-section .scene-copy .event-subtitle{font-size:13px;line-height:1.7}
+  .cinema-on .film-frame.event-section .scene-copy .event-description{display:none}
+  .cinema-on .film-frame.event-section .event-meta{margin:9px 0 4px;padding:7px 0;gap:25px}
+  .cinema-on .film-frame.event-section .event-meta strong{font-size:18px}
+  .cinema-on .film-frame.event-section .dress-code summary{font-size:10px;padding:5px 0}
+  .cinema-on .film-frame.event-section .event-actions{margin-top:8px}
+  .cinema-on .film-frame.event-section .event-actions .button{font-size:10px;min-height:39px;padding:8px 12px 6px}
+  .cinema-on .film-frame.event-section .scene-art>.depth-characters{height:38%;bottom:7%}
+  .cinema-on .film-frame.event-section.seated-scene .scene-art>.depth-characters{height:35%}
+  .cinema-on .film-frame.hero .hero-copy{top:calc(50% + 15px);width:340px;max-width:calc(100% - 62px);padding:29px 23px 24px!important;translate:-50% -50%!important;left:50%;border-radius:110px 110px 4px 4px / 30px 30px 4px 4px}
+  .cinema-on .film-frame.hero .hero-copy h1{font-size:67px}
+  .cinema-on .film-frame.hero .hero-copy>.eyebrow{font-size:9px;margin-bottom:21px}
+  .cinema-on .film-frame.hero .hero-description{font-size:12px!important}
+  .cinema-on .film-frame.hero .hero-date{font-size:13px!important;margin:16px 0 20px!important}
+  .cinema-on .film-frame.hero .hero-art{inset:0;height:100%;width:100%;mask-image:none}
+  .cinema-on .film-frame.hero .hero-art>.flat-scene-image{width:170%;object-position:center}
+  .cinema-on .film-frame.hero .hero-footer{left:24px;right:24px;bottom:17px}
+  .cinema-on .film-frame.plain-stage .section-heading h2{padding-bottom:14px}
+  .cinema-on .film-controls{left:23px;right:23px;bottom:13px;padding-top:10px}
+  .cinema-on .film-next{min-height:38px}
+}
+@media(max-width:760px) and (max-height:720px){
+  .cinema-on .film-title{top:83px}
+  .cinema-on .film-title .eyebrow{font-size:8px;margin-bottom:6px}
+  .cinema-on .film-title h2{font-size:24px;line-height:1.4;padding-bottom:11px}
+  .cinema-on .film-frame:not(.hero) .scene-copy,.cinema-on .film-frame:not(.hero) .scene-copy.reveal{top:184px;padding:12px 15px!important}
+  .cinema-on .film-frame:not(.hero) .scene-copy>p{font-size:11px;line-height:1.75;margin-top:7px}
+  .cinema-on .film-frame:not(.hero) .scene-copy .signature{font-size:23px;margin-top:9px}
+  .cinema-on .film-frame.event-section .scene-copy,.cinema-on .film-frame.event-section .scene-copy.reveal{top:165px;padding:10px 15px!important}
+  .cinema-on .film-frame.event-section .event-meta{padding:5px 0;margin-top:7px}
+  .cinema-on .film-frame.event-section .event-meta strong{font-size:17px}
+  .cinema-on .film-frame.event-section .scene-art>.depth-characters{height:32%;bottom:8%}
+  .cinema-on .film-frame.event-section.seated-scene .scene-art>.depth-characters{height:29%}
+  .cinema-on .film-frame.hero .hero-copy{padding:23px 20px 19px!important;top:calc(50% + 20px)}
+  .cinema-on .film-frame.hero .hero-copy h1{font-size:53px}
+  .cinema-on .film-frame.hero .hero-copy>.eyebrow{font-size:8px;margin-bottom:16px}
+  .cinema-on .film-frame.hero .hero-copy .fine-rule{margin:14px auto}
+  .cinema-on .film-frame.hero .hero-description{font-size:11px!important;line-height:1.8}
+  .cinema-on .film-frame.hero .hero-date{font-size:12px!important;margin:12px 0 16px!important}
+  .cinema-on .film-frame.hero .hero-copy .button{min-height:43px;font-size:11px;padding:10px 19px 8px}
+  .cinema-on .film-frame.hero .hero-copy .gate-instruction{font-size:9px!important;margin-top:13px!important}
+}
+/* Use the clean haveli layer behind the card; the draft poster contains baked-in text. */
+.cinema-on .film-frame.hero .hero-art{background:url('assets/layers/background-day.webp') center/cover no-repeat;filter:none}
+.cinema-on .film-frame.hero .hero-art>.flat-scene-image{opacity:0}
+.cinema-on .film-title h2 em{margin-inline-start:.18em}
+.cinema-on .film-frame.event-section .scene-copy.reveal{border-radius:6px}
+@media(max-width:760px){.cinema-on .film-frame.event-section .scene-copy.reveal{border-radius:4px}}
+@media(min-width:761px) and (max-height:540px){
+  .cinema-on .site-header{height:66px;padding-block:8px}
+  .cinema-on .site-header .monogram{width:42px;height:42px;font-size:21px}
+  .cinema-on .film-frame.hero .hero-copy{width:520px;max-width:calc(100% - 180px);top:calc(50% + 20px);padding:20px 30px 17px!important}
+  .cinema-on .film-frame.hero .hero-copy h1{font-size:44px;line-height:1.05}
+  .cinema-on .film-frame.hero .hero-copy h1 br{display:none}
+  .cinema-on .film-frame.hero .hero-copy>.eyebrow{font-size:8px;margin-bottom:11px}
+  .cinema-on .film-frame.hero .hero-copy .fine-rule{margin:11px auto}
+  .cinema-on .film-frame.hero .hero-description{font-size:11px!important;line-height:1.7}
+  .cinema-on .film-frame.hero .hero-date{font-size:12px!important;margin:10px 0 13px!important}
+  .cinema-on .film-frame.hero .hero-copy .button{min-height:39px;font-size:11px;padding:8px 20px 6px}
+  .cinema-on .film-frame.hero .hero-copy .gate-instruction{font-size:8px!important;margin-top:11px!important}
+  .cinema-on .film-frame.hero .hero-footer{bottom:12px;font-size:8px;pointer-events:none}
+  .cinema-on .film-frame.hero .hero-footer .scroll-hint{display:none}
+  .cinema-on .film-title{top:79px}.cinema-on .film-title .eyebrow{font-size:8px;margin-bottom:4px}.cinema-on .film-title h2{font-size:25px;padding-bottom:10px}
+  .cinema-on .film-frame:not(.hero) .scene-copy,.cinema-on .film-frame:not(.hero) .scene-copy.reveal{top:58%;width:280px;max-width:33%;padding:14px 18px!important}
+  .cinema-on .film-frame:not(.hero) .scene-copy>p{font-size:11px;line-height:1.7;margin-top:8px}
+  .cinema-on .film-frame:not(.hero) .scene-copy .signature{font-size:24px;margin-top:10px}
+  .cinema-on .film-frame .scene-art>.depth-characters,.cinema-on .film-frame[data-frame-id=sangeet] .depth-characters,.cinema-on .film-frame[data-frame-id=closing] .depth-characters{height:57%;bottom:10%;width:64%;right:0}
+  .cinema-on .film-frame.seated-scene .scene-art>.depth-characters{height:52%;bottom:10%}
+  .cinema-on .film-frame.event-section .scene-copy .event-description{display:none}
+  .cinema-on .film-frame.event-section .scene-copy .event-subtitle{font-size:12px}
+  .cinema-on .film-frame.event-section .event-meta{margin:7px 0 4px;padding:6px 0;gap:20px}
+  .cinema-on .film-frame.event-section .event-meta strong{font-size:17px}
+  .cinema-on .film-frame.event-section .event-meta small{font-size:9px}
+  .cinema-on .film-frame.event-section .dress-code summary{font-size:10px;padding:4px 0}
+  .cinema-on .film-frame.event-section .event-actions{margin-top:7px}
+  .cinema-on .film-frame.event-section .event-actions .button{min-height:36px;font-size:9px;padding:7px 9px 5px;gap:8px}
+  .cinema-on .film-frame.plain-stage:not(.family-section){display:grid;grid-template-columns:30% 1fr;column-gap:28px;padding:90px 5vw 65px!important;align-content:center;align-items:center}
+  .cinema-on .film-frame.plain-stage .section-heading{grid-column:1;grid-row:1 / 4;margin:0}
+  .cinema-on .film-frame.plain-stage .section-heading .eyebrow{font-size:8px}
+  .cinema-on .film-frame.plain-stage .section-heading h2{font-size:24px;line-height:1.4;margin-block:7px}
+  .cinema-on .film-frame.plain-stage .section-heading p{font-size:10px}
+  .cinema-on .film-frame.plain-stage .memory-grid,.cinema-on .film-frame.plain-stage .gallery-grid,.cinema-on .film-frame.plain-stage .blessing-grid,.cinema-on .film-frame.plain-stage .venue-grid,.cinema-on .film-frame.plain-stage .schedule{grid-column:2;grid-row:1;gap:13px;margin:0}
+  .cinema-on .film-frame.plain-stage .memory-picture{max-height:24svh}
+  .cinema-on .film-frame.plain-stage .memory-note{padding:6px 3px}
+  .cinema-on .film-frame.plain-stage .memory-note h3{font-size:14px}
+  .cinema-on .film-frame.plain-stage .memory-note p{font-size:9px}
+  .cinema-on .film-frame.plain-stage .gallery-picture{height:28svh}
+  .cinema-on .film-frame.plain-stage .gallery-title{font-size:15px;margin-top:9px}
+  .cinema-on .film-frame.plain-stage .gallery-caption{font-size:9px}
+  .cinema-on .film-frame.plain-stage .blessing-card{padding:12px}
+  .cinema-on .film-frame.plain-stage .blessing-card .quote{font-size:28px}
+  .cinema-on .film-frame.plain-stage .blessing-card blockquote{font-size:10px;line-height:1.8;min-height:0;margin:8px 0 12px}
+  .cinema-on .film-frame.plain-stage .blessing-author{font-size:9px;gap:7px}
+  .cinema-on .film-frame.plain-stage .blessing-initial{width:25px;height:25px}
+  .cinema-on .film-frame.plain-stage #write-blessing{grid-column:2;grid-row:2;justify-self:center;margin-top:12px;min-height:38px;font-size:11px;padding:8px 18px 6px}
+  .cinema-on .film-frame.plain-stage .small-note{grid-column:2;grid-row:3;margin-top:9px;font-size:9px}
+  .cinema-on .film-frame.plain-stage .venue-card{padding:15px;min-height:0}
+  .cinema-on .film-frame.plain-stage .venue-arch{font-size:24px;margin-bottom:4px}
+  .cinema-on .film-frame.plain-stage .venue-card h3{font-size:27px}
+  .cinema-on .film-frame.plain-stage .venue-card p{font-size:10px;margin-top:6px}
+  .cinema-on .film-frame.plain-stage .venue-card .venue-date{font-size:17px}
+  .cinema-on .film-frame.plain-stage .venue-card .button{min-height:36px;font-size:10px;padding:6px 12px}
+  .cinema-on .film-frame.plain-stage .schedule-flower{width:35px;height:35px;font-size:22px;margin-bottom:12px}
+  .cinema-on .film-frame.plain-stage .schedule:before{top:17px}
+  .cinema-on .film-frame.plain-stage .schedule-item{padding:0 4px}
+  .cinema-on .film-frame.plain-stage .schedule-item h3{font-size:14px}
+  .cinema-on .film-frame.plain-stage .schedule-item .schedule-date{font-size:13px;margin-top:9px}
+  .cinema-on .film-frame.plain-stage .schedule-item .schedule-meta{font-size:9px}
+  .cinema-on .film-frame.plain-stage .schedule-flourish{grid-column:2;font-size:25px;margin-top:14px}
+  .cinema-on .film-frame.family-section{padding:90px 8vw 65px!important}
+  .cinema-on .film-frame.family-section .family-frame{padding:12px 50px;max-width:640px}
+  .cinema-on .film-frame.family-section .family-frame h2{font-size:22px;margin:7px 0 10px}
+  .cinema-on .film-frame.family-section .family-frame p{font-size:11px;line-height:1.75}
+  .cinema-on .film-frame.family-section .family-frame .little-flourish{display:none}
+  .cinema-on .film-frame.family-section .family-frame .signature{font-size:23px;margin:5px 0}
+  .cinema-on .film-controls{bottom:10px;padding-top:8px}
+  .cinema-on .film-next{min-height:34px;font-size:10px;padding:6px 12px}
+  .cinema-on .opening-stage .opening-card{width:200px;height:275px}
+}

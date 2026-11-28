@@ -22,6 +22,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
   const originalClasses=new Map();
   const originalColours=new Map();
   const originalDetails=new Map();
+  const sceneTitles=new Map();
   let enabled=false;
   let opened=false;
   let opening=false;
@@ -38,6 +39,13 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     scene.stage.dataset.frameId=scene.element.id;
     scene.element.style.setProperty('--chapter-length',chapterDuration(scene.element.id)+'svh');
     scene.stage.querySelectorAll('details').forEach(details=>originalDetails.set(details,details.open));
+    const copy=scene.stage.querySelector('.scene-copy');
+    if(copy && !scene.element.classList.contains('hero')) {
+      const title=document.createElement('div');
+      title.className='film-title';
+      const nodes=[...copy.children].filter(node=>node.matches('.eyebrow,h2'));
+      sceneTitles.set(scene,{copy,title,nodes});
+    }
   }
 
   const blockedKeys=new Set(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ']);
@@ -97,6 +105,8 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
         scene.stage.setAttribute('role','group');
         const label=source.getAttribute('aria-labelledby');
         if(label) scene.stage.setAttribute('aria-labelledby',label);
+        const heading=sceneTitles.get(scene);
+        if(heading) {heading.title.append(...heading.nodes);scene.stage.append(heading.title);}
         viewport.append(scene.stage);
         scene.stage.querySelectorAll('details').forEach(details=>{details.open=false;});
         setSceneVisibility(scene,scene.index===currentIndex,scene.index===currentIndex);
@@ -114,6 +124,8 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
         scene.stage.style.removeProperty('--film-opacity');
         scene.stage.style.removeProperty('--film-copy-opacity');
         scene.stage.querySelectorAll('[data-film-card]').forEach(item=>{item.inert=false;item.removeAttribute('aria-hidden');});
+        const heading=sceneTitles.get(scene);
+        if(heading) {heading.copy.prepend(...heading.nodes);heading.title.remove();}
         scene.element.append(scene.stage);
       }
       for(const [details,open] of originalDetails) details.open=open;

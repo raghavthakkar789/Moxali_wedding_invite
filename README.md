@@ -35,6 +35,7 @@ No year, exact times, venue addresses or map destinations have been guessed. Jai
 
 - A mandatory interactive ribbon/card opening. Scrolling by wheel, touch and keyboard stays locked until its 3.2-second reveal finishes; reduced motion opens immediately.
 - Scroll-driven 2.5D chapters: separate transparent character layers, clean background scenery, foreground foliage, lighting and petals move at different depths as the visitor scrolls.
+- Presentation inspired by The Garba Experience: a centered invitation card, ceremonial chapter headings, full-bleed scenery, floating narrative panels and outlined keepsake frames. The invitation keeps its approved soft palette, original artwork, chapter order and opening behavior.
 - A full-screen film viewport on phones and desktop, with all 16 chapters spread across a long native scroll timeline (about 57 viewport heights). Slow camera pushes, independent character/background movement and chapter crossfades follow scroll position.
 - On phones, memory, gallery, venue and blessing cards appear sequentially as the visitor scrolls. A Gujarati progress indicator and next control provide another way forward.
 - Scroll positions are reversible: scrolling upwards retraces the scene. After the opening, the story uses native scrolling without wheel/touch interception or an animation library.
@@ -62,6 +63,7 @@ The blessings form never submits a request, writes browser storage or changes th
 - `scroll-story.mjs` — lazy scene composition and independent layer choreography.
 - `cinema.mjs` — opening gate, full-screen chapter director, mobile card sequences and dress dialogs.
 - `cinema.css` — film viewport, camera composition and responsive chapter layouts.
+- `presentation.css` — Garba-inspired visual composition using the existing color variables.
 - `cinema-math.mjs` — pure chapter, crossfade and card-sequence calculations.
 - `motion-math.mjs` — pure progress and bounded layer-motion calculations.
 - `assets/` — WebP illustrations, local Noto fonts, original music and monogram.
