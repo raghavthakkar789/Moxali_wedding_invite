@@ -7,3 +7,34 @@
 .cinema-on .film-frame[data-frame-id=journeys] .depth-background{translate:calc(var(--scene-progress,.5) * -70px) 0}
 .cinema-on .film-frame[data-frame-id=carnival] .scene-petal{translate:calc((var(--petal-x) - 50%) * var(--petal-burst,0)) calc(var(--petal-burst,0) * 180px);rotate:calc(var(--petal-angle) + var(--petal-burst,0) * 160deg)}
 @media(prefers-reduced-motion:reduce){.story-cast{display:none!important}.story-actor{will-change:auto}}
+/* The shared cast survives every background dissolve, including the reading chapters. */
+.journey-cast{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.journey-cast[hidden],.journey-costume[hidden]{display:none!important}
+.journey-costume{position:absolute;inset:0;pointer-events:none}
+.journey-costume .story-actor{display:block}
+.journey-pair{display:none;position:absolute;left:0;top:0;max-width:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 4px color-mix(in srgb,var(--ink) 8%,transparent));will-change:transform}
+.journey-costume.is-paired .story-actor{display:none}
+.journey-costume.is-paired .journey-pair{display:block}
+.cinema-on.motion-on .continuous-cast-ready .film-frame .story-cast{display:none!important}
+.cinema-on.motion-on .continuous-cast-ready .film-frame .depth-characters,.cinema-on.motion-on .continuous-cast-ready .film-frame .character-shadow{opacity:0!important}
+.cinema-on .continuous-cast-ready .film-frame.plain-stage{padding-bottom:145px!important}
+.cinema-on .continuous-cast-ready .film-frame.plain-stage .memory-picture{max-height:25svh}
+.cinema-on .continuous-cast-ready .film-frame.plain-stage .gallery-picture{height:30svh}
+@media(max-width:760px){
+ .cinema-on .continuous-cast-ready .film-frame.plain-stage{padding-bottom:115px!important}
+ .cinema-on .continuous-cast-ready .film-frame.plain-stage .memory-picture{max-height:32svh}
+ .cinema-on .continuous-cast-ready .film-frame.plain-stage .gallery-picture{height:34svh}
+}
+@media(max-width:760px) and (max-height:720px){
+ .cinema-on .continuous-cast-ready .film-frame.plain-stage .memory-picture{max-height:25svh}
+ .cinema-on .continuous-cast-ready .film-frame.plain-stage .gallery-picture{height:28svh}
+}
+@media(min-width:761px) and (max-height:540px){
+ .cinema-on .continuous-cast-ready .film-frame.plain-stage{padding-bottom:75px!important}
+ .cinema-on .continuous-cast-ready .film-frame.plain-stage .memory-picture{max-height:21svh}
+ .cinema-on .continuous-cast-ready .film-frame.plain-stage .gallery-picture{height:24svh}
+}
+@media(prefers-reduced-motion:reduce){.journey-cast{display:none!important}.journey-pair{will-change:auto}}
+.cinema-on .continuous-cast-ready .family-wash{background-image:url('assets/layers/background-day.webp')}
+.cinema-on .continuous-cast-ready .gallery-picture img{object-position:right top}
+.journey-cast .story-actor{transform:translate3d(var(--actor-x,0px),var(--actor-y,0px),0) rotate(var(--actor-turn,0deg)) scale(var(--actor-facing,1),1)}

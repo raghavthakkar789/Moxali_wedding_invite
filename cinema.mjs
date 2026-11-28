@@ -1,5 +1,6 @@
 import { chapterFrame, cardFrame, chapterDuration, chapterProgress } from './cinema-math.mjs';
 import { createOpeningDesign } from './opening-design.mjs';
+import { createContinuousCast } from './continuous-cast.mjs';
 
 /** One fixed film viewport; the original sections are its native scroll timeline. */
 export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}) {
@@ -50,6 +51,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     }
   }
 
+  const continuousCast=createContinuousCast(viewport,{mobile,requestRender});
   const openingDesign=createOpeningDesign(scenes[0].stage);
   originalClasses.set(scenes[0],scenes[0].stage.className);
 
@@ -94,9 +96,11 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
       if(reduced.matches && opening) finishOpening?.();
       return;
     }
+    const restoreIndex=currentIndex;
     enabled=desired;
     html.classList.toggle('cinema-on',enabled);
     viewport.hidden=!enabled;
+    if(!enabled)continuousCast.hide();
     controls.hidden=!enabled || !opened;
     footer.hidden=enabled;
     if(enabled) {
@@ -140,7 +144,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     }
     scenes.forEach(scene=>{scene.lastProgress=-1;});
     requestRender();
-    if(opened) requestAnimationFrame(()=>goTo(currentIndex,.18,{instant:true}));
+    if(opened) requestAnimationFrame(()=>goTo(restoreIndex,.18,{instant:true}));
     if(reduced.matches && opening) finishOpening?.();
   }
 
@@ -240,6 +244,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
       sequenceCards(next,0);
       samples.push({scene:next,progress:0});
     }
+    continuousCast.render(index+p,{enabled:opened&&!reduced.matches,scene:current,next});
     const full=Math.max(1,document.documentElement.scrollHeight-innerHeight);
     progressBar.style.scale=`${Math.min(1,scrollY/full)} 1`;
     if(lastAnnounced!==index) {

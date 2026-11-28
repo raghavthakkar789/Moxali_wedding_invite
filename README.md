@@ -35,6 +35,7 @@ No year, exact times, venue addresses or map destinations have been guessed. Jai
 
 - A sealed double-door invitation with a raised monogram, pointer tilt and a draggable ribbon seal. Tap, drag or use the keyboard to open it. Scrolling stays locked through the 4.6-second reveal; reduced motion opens immediately.
 - After opening, a brief 1.8-second character welcome hands over to scrolling. Wheel, touch, pointer or keyboard input immediately cancels that automatic arrival so the guest takes control.
+- One persistent cast travels along a continuous path across all 16 chapters. Only the first welcome enters from outside the stage. Scenery and outfit dissolves share the same global cursor, so chapter changes never restart character positions or the walking phase. Characters move to smaller edge positions around reading cards, then continue back into the illustrated scenery.
 - Scroll-driven character choreography: separate walking/greeting poses for the royal welcome and first meeting, a platform walk with luggage, independent Sangeet dance poses, a wedding procession and a retreat into the garden. Other scenes use their approved seated/couple artwork with individual arrival, depth and farewell paths.
 - Background scenery, foreground foliage, lighting and petals move independently. Four transparent pose atlases supplement the approved still illustrations; a failed atlas keeps the original artwork visible.
 - Presentation inspired by The Garba Experience: a centered invitation card, ceremonial chapter headings, full-bleed scenery, floating narrative panels and outlined keepsake frames. The invitation keeps its approved soft palette, original artwork, chapter order and opening behavior.
@@ -66,7 +67,9 @@ The blessings form never submits a request, writes browser storage or changes th
 - `cinema.mjs` — opening gate, full-screen chapter director, mobile card sequences and dress dialogs.
 - `cinema.css` — film viewport, camera composition and responsive chapter layouts.
 - `presentation.css` — Garba-inspired visual composition using the existing color variables.
-- `choreography.mjs` / `character-motion.css` — world-space character routes, scroll-scrubbed walking/dance poses and pose-atlas display.
+- `continuous-journey.mjs` — shared world path, continuous walking phase and wardrobe cues.
+- `continuous-cast.mjs` — persistent two-slot cast renderer above chapter scenery.
+- `choreography.mjs` / `character-motion.css` — fallback scene routes, walking/dance poses and shared cast layouts.
 - `opening-design.mjs` / `opening-design.css` — interactive seal, double doors, ribbon release and opening camera sequence.
 - `assets/motion/` — four transparent 4×2 atlases, with fixed 512×640 cells and aligned feet.
 - `cinema-math.mjs` — pure chapter, crossfade and card-sequence calculations.
@@ -80,4 +83,4 @@ See `assets/fonts/OFL.txt` for the font license. Images use the approved fiction
 
 ## Motion verification
 
-`npm test` covers chapter entrances/holds/crossfades, reverse camera positions, the final readable frame, mobile card order, chapter lengths, independent depth movement and reduced-motion neutral frames. Browser verification covers pose changes and reverse paths, tap/drag/keyboard opening, automatic arrival/manual takeover, atlas-load fallback, the opening lock, four dress dialogs, gallery keyboard navigation, modal scroll locking, blessings simulation, live reduced-motion changes and layouts from 320px phones to desktop.
+`npm test` covers chapter entrances/holds/crossfades, reverse camera positions, the final readable frame, mobile card order, chapter lengths, independent depth movement and reduced-motion neutral frames. Browser verification covers persistent cast nodes, every chapter boundary, exact reverse paths, pose changes, tap/drag/keyboard opening, automatic arrival/manual takeover, atlas-load fallback, the opening lock, four dress dialogs, gallery keyboard navigation, modal scroll locking, blessings simulation, live reduced-motion changes and layouts from 320px phones to desktop.

@@ -93,6 +93,7 @@ async function prepareLayers(scene) {
     scene.element.dataset.layers = 'ready';
     scene.ready = true;
     scene.stage.classList.add('has-world-path');
+    scene.lastProgress=-1;scene.invalidate?.();
     prepareCast(scene);
   } catch {
     // A failed image request must never make the original invitation disappear.
