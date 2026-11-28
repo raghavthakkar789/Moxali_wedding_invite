@@ -24,7 +24,7 @@ document.querySelector('#gallery-grid').innerHTML = gallery.map((image, index) =
 document.querySelector('#blessing-grid').innerHTML = blessings.map(blessing => `
   <article class="blessing-card reveal"><span class="quote" aria-hidden="true">“</span><blockquote>${escapeHTML(blessing.text)}</blockquote><div class="blessing-author"><span class="blessing-initial" aria-hidden="true">${escapeHTML(blessing.initial)}</span><span>${escapeHTML(blessing.name)}</span></div></article>`).join('');
 
-initScrollStory();
+const invitationExperience = initScrollStory();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window) {
@@ -39,17 +39,10 @@ if ('IntersectionObserver' in window) {
 }
 
 const openButton = document.querySelector('#open-invitation');
-openButton.addEventListener('click', () => {
+openButton.addEventListener('click', async () => {
   openButton.disabled = true;
-  document.querySelector('#invitation').classList.add('is-opening');
-  window.setTimeout(() => {
-    const destination = document.querySelector('#couple');
-    destination.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
-    destination.setAttribute('tabindex', '-1');
-    destination.focus({ preventScroll: true });
-    document.querySelector('#invitation').classList.remove('is-opening');
-    openButton.disabled = false;
-  }, reducedMotion.matches ? 0 : 1450);
+  try { await invitationExperience.openInvitation(); }
+  finally { openButton.disabled = false; }
 });
 
 let toastTimer;

@@ -33,14 +33,15 @@ No year, exact times, venue addresses or map destinations have been guessed. Jai
 
 ## Working demo interactions
 
-- Ribbon and invitation-card opening animation, then a transition into the couple's story.
+- A mandatory interactive ribbon/card opening. Scrolling by wheel, touch and keyboard stays locked until its 3.2-second reveal finishes; reduced motion opens immediately.
 - Scroll-driven 2.5D chapters: separate transparent character layers, clean background scenery, foreground foliage, lighting and petals move at different depths as the visitor scrolls.
-- Spacious desktop screens pin the illustrated chapters briefly while the camera and characters move. Phones and shorter screens retain natural scrolling with a smaller movement range.
-- Scroll positions are reversible: scrolling upwards retraces the scene. No wheel/touch interception or animation library is used.
+- A full-screen film viewport on phones and desktop, with all 16 chapters spread across a long native scroll timeline (about 57 viewport heights). Slow camera pushes, independent character/background movement and chapter crossfades follow scroll position.
+- On phones, memory, gallery, venue and blessing cards appear sequentially as the visitor scrolls. A Gujarati progress indicator and next control provide another way forward.
+- Scroll positions are reversible: scrolling upwards retraces the scene. After the opening, the story uses native scrolling without wheel/touch interception or an animation library.
 - Background and character images load near their chapter; original artwork remains visible until both layers decode and is retained if loading fails.
 - Reduced-motion preferences restore the original static artwork and natural section heights, including changes made while the page is open.
 - Locally hosted instrumental audio with explicit play/pause, no autoplay.
-- Expandable dress guidance for each of the four functions.
+- Dress guidance for all four functions opens in a readable modal during the film experience, or as inline details in the reduced-motion layout.
 - Pre-wedding illustration gallery with a modal viewer, next/previous controls, keyboard arrow navigation and Escape to close.
 - Dummy Gujarati blessings guestbook and form with a demonstration confirmation.
 - Map/calendar buttons display Gujarati demo notices, with no navigation or calendar downloads.
@@ -58,7 +59,10 @@ The blessings form never submits a request, writes browser storage or changes th
 - `app.mjs` — static rendering and local interactions.
 - `styles.css` — original visual system and responsive layouts.
 - `scroll-story.css` — pinned stages, independent depth layers and reduced-motion layout.
-- `scroll-story.mjs` — lazy scene composition and event-driven scroll choreography.
+- `scroll-story.mjs` — lazy scene composition and independent layer choreography.
+- `cinema.mjs` — opening gate, full-screen chapter director, mobile card sequences and dress dialogs.
+- `cinema.css` — film viewport, camera composition and responsive chapter layouts.
+- `cinema-math.mjs` — pure chapter, crossfade and card-sequence calculations.
 - `motion-math.mjs` — pure progress and bounded layer-motion calculations.
 - `assets/` — WebP illustrations, local Noto fonts, original music and monogram.
 - `scripts/` — dependency-free preview and static build scripts.
@@ -69,4 +73,4 @@ See `assets/fonts/OFL.txt` for the font license. Images use the approved fiction
 
 ## Motion verification
 
-`npm test` includes forward/reverse sticky progress, natural mobile progress, independent depth movement, bounded values, smaller mobile motion and reduced-motion neutral frames. Browser verification should also cover image-load fallback, live reduced-motion changes, keyboard gallery navigation, blessings simulation and horizontal overflow.
+`npm test` covers chapter entrances/holds/crossfades, reverse camera positions, the final readable frame, mobile card order, chapter lengths, independent depth movement and reduced-motion neutral frames. Browser verification covers the opening lock, four dress dialogs, gallery keyboard navigation, modal scroll locking, blessings simulation, live reduced-motion changes and layouts from 320px phones to desktop.

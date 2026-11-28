@@ -1,4 +1,5 @@
 import { sceneProgress, motionFrame } from './motion-math.mjs';
+import { createCinema } from './cinema.mjs';
 
 const layers = {
   couple: ['characters-wedding', 'background-day'],
@@ -77,12 +78,12 @@ export function initScrollStory(root = document) {
   const scenes = [...root.querySelectorAll('[data-scene]')].map((element, index) => {
     element.classList.add('scroll-scene');
     const art = element.querySelector('.scene-art');
+    const stage = document.createElement('div');
+    stage.className = art ? 'scene-stage' : 'scene-stage plain-stage';
+    while (element.firstChild) stage.append(element.firstChild);
+    element.append(stage);
     if (art) {
       art.querySelector('img')?.classList.add('flat-scene-image');
-      const stage = document.createElement('div');
-      stage.className = 'scene-stage';
-      while (element.firstChild) stage.append(element.firstChild);
-      element.append(stage);
       element.classList.add('has-scene-stage');
       if (layers[element.id]) element.classList.add('has-character-layers');
       if (['forever', 'mandva'].includes(element.id)) element.classList.add('seated-scene');
@@ -93,9 +94,10 @@ export function initScrollStory(root = document) {
       item.classList.add('scroll-item');
       item.style.setProperty('--item-factor', String(0.65 + itemIndex % 3 * 0.35));
     });
-    return { element, art, index, items, active: false, loading: false, ready: false, lastProgress: -1 };
+    return { element, stage, art, index, items, active: false, loading: false, ready: false, lastProgress: -1 };
   });
 
+  let film = null;
   let animationFrame = 0;
   let destroyed = false;
   const active = new Set();
@@ -107,25 +109,30 @@ export function initScrollStory(root = document) {
 
   function render() {
     animationFrame = 0;
-    if (destroyed || document.hidden || reduced.matches) return;
+    if (destroyed || document.hidden || (reduced.matches && !film?.enabled)) return;
     const viewport = innerHeight;
     // Complete all geometry reads before style writes to avoid layout thrashing.
-    const frames = [...active].map(scene => {
+    const samples = film?.enabled ? film.sample() : [...active].map(scene => {
       const rect = scene.element.getBoundingClientRect();
       const pinned = cinematic.matches && scene.element.classList.contains('has-scene-stage');
-      const progress = sceneProgress({ top: rect.top, height: rect.height, viewport, pinned });
+      return { scene, progress: sceneProgress({ top: rect.top, height: rect.height, viewport, pinned }) };
+    });
+    const frames = samples.map(({ scene, progress }) => {
       return { scene, progress, frame: motionFrame(progress, { mobile: mobile.matches, direction: scene.index % 2 ? 1 : -1, dance: scene.element.id === 'sangeet' }) };
     });
     for (const { scene, progress, frame } of frames) {
       if (Math.abs(progress - scene.lastProgress) < 0.0002) continue;
       scene.lastProgress = progress;
-      for (const [key, [property, unit]] of Object.entries(properties)) scene.element.style.setProperty(property, `${frame[key].toFixed(3)}${unit}`);
+      for (const [key, [property, unit]] of Object.entries(properties)) {
+        for (const node of [scene.element, scene.stage]) node.style.setProperty(property, `${frame[key].toFixed(3)}${unit}`);
+      }
       scene.element.style.setProperty('--scene-progress', progress.toFixed(4));
+      scene.stage.style.setProperty('--scene-progress', progress.toFixed(4));
       scene.element.dataset.scrollProgress = progress.toFixed(3);
     }
   }
   function schedule() {
-    if (!animationFrame && !reduced.matches && !document.hidden) animationFrame = requestAnimationFrame(render);
+    if (!animationFrame && (!reduced.matches || film?.enabled) && !document.hidden) animationFrame = requestAnimationFrame(render);
   }
   function updatePreference() {
     const enabled = !reduced.matches;
@@ -136,6 +143,7 @@ export function initScrollStory(root = document) {
       scene.lastProgress = -1;
       if (enabled && scene.active) prepareLayers(scene);
     }
+    film?.syncMode();
     schedule();
   }
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
@@ -153,6 +161,8 @@ export function initScrollStory(root = document) {
   if (observer) scenes.forEach(scene => observer.observe(scene.element));
   else scenes.forEach(scene => { scene.active = true; active.add(scene); prepareLayers(scene); });
 
+  film = createCinema(scenes, { reduced, mobile, requestRender: schedule, prepareLayers });
+
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', updatePreference, { passive: true });
   document.addEventListener('visibilitychange', schedule);
@@ -161,7 +171,7 @@ export function initScrollStory(root = document) {
   mobile.addEventListener('change', updatePreference);
   updatePreference();
 
-  return () => {
+  return { openInvitation: film.openInvitation, destroy: () => {
     destroyed = true;
     if (animationFrame) cancelAnimationFrame(animationFrame);
     observer?.disconnect();
@@ -171,5 +181,5 @@ export function initScrollStory(root = document) {
     reduced.removeEventListener('change', updatePreference);
     cinematic.removeEventListener('change', updatePreference);
     mobile.removeEventListener('change', updatePreference);
-  };
+  } };
 }
