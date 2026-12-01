@@ -1,7 +1,8 @@
 import { events, gallery, blessings } from './content.mjs';
 import { initScrollStory } from './scroll-story.mjs';
+import { posterFor } from './film-manifest.mjs';
 
-const asset = name => `assets/images/${name}.webp`;
+const asset = name => posterFor(name);
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 // These fixed details deliberately contain no guessed year, time or map destination.

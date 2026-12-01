@@ -1,0 +1,79 @@
+[
+  {
+    "name": "welcome",
+    "prompt": "Create a NEW photorealistic cinematic wedding-film keyframe of the fictional adult Indian couple in the reference, translating their recognizable hair, complexion and refined wedding clothes into believable REAL HUMAN adults, NOT illustration or animation. Moxali age25 fair Indian skin, natural dark brown wavy hair with jasmine, elegant ruby red antique gold embroidered lehenga and dupatta emerald gold jewellery. Meet age26 fair Indian skin, thick tousled dark hair, light real stubble, ivory gold sherwani and red turban. Natural realistic eye sizes, pores, realistic hands, subtle candid smiles, no waxy skin or synthetic beauty filters. They stand together in a luxurious Jaipur garden haveli at blue hour, looking at each other. Deep emerald shadows, contrasting burgundy and rich warm gold accents, beautiful clean polished glass candelabras and crystal reflections in blurred foreground, real architectural depth and warm practical lighting, jewel-toned but tasteful color grading. Premium wedding cinematography with anamorphic 50mm lens feel, f/2.8 depth, realistic lens reflections, crisp faces and textile detail, no excessive bloom, no fake glow. Wide LANDSCAPE16:9, couple in right60%, left space is softly darkened real courtyard depth for live invitation typography. NO TEXT, no logos, no borders, no watermarks. Realistic film still, not a painting, not cartoon, not a 3D render.",
+    "tool": "built-in image generation",
+    "source": "exec-bc83eddf-bb1a-4c02-8033-410011605c15.png",
+    "output": "assets/film/welcome.webp"
+  },
+  {
+    "name": "mandva",
+    "prompt": "Photorealistic premium Indian wedding-film keyframe, wide landscape16:9. Exact SAME fictional adult Indian couple as reference, Moxali25 and Meet26, preserve their natural realistic faces, fair complexion, dark hair, adult proportions. REAL photography, natural pores, believable hands and body language, not illustration or 3D. Candid emotional family celebration rather than posed portrait; distinct naturally dressed adult relatives, no identical faces. Rich contrasting jewel colors, natural skin tones, clean polished glass candleholders, crystal reflections and refined decor, real foreground depth, elegant cinematic practical light, crisp faces and textile detail, controlled depth of field, no artificial glow or overprocessed beauty filters. Scene action: Mandvo and Ganesh Sthapna morning at a Jaipur garden haveli. Moxali in ruby and emerald Patola silk sari with gold border and jasmine low bun, Meet ivory silk kurta with emerald embroidered koti. Couple seated on a low ceremonial platform smiling with their mothers and fathers around them, one mother offers a small marigold garland, other relatives share warm smiles; small respectfully placed Ganesha idol with flowers on a side altar. Beautiful marigold and emerald decor, realistic sunlight through carved stone arches. A large polished BRASS DIYA with flame is in right foreground around x75% y65%, sharp enough to become an object-zoom transition later. Couple and family mainly center/right, left quarter dark shaded architecture available for HTML text. No letters anywhere. No text, no watermark, no border. The reference supplies the couple identity only; change outfits and environment as specified.",
+    "tool": "built-in image generation",
+    "source": "exec-63a67352-9812-4fa7-bd04-40299edda116.png",
+    "output": "assets/film/mandva.webp"
+  },
+  {
+    "name": "sangeet",
+    "prompt": "Photorealistic premium Indian wedding-film keyframe, wide landscape16:9. Exact SAME fictional adult Indian couple as reference, Moxali25 and Meet26, preserve their natural realistic faces, fair complexion, dark hair, adult proportions. REAL photography, natural pores, believable hands and body language, not illustration or 3D. Candid emotional family celebration rather than posed portrait; distinct naturally dressed adult relatives, no identical faces. Rich contrasting jewel colors, natural skin tones, clean polished glass candleholders, crystal reflections and refined decor, real foreground depth, elegant cinematic practical light, crisp faces and textile detail, controlled depth of field, no artificial glow or overprocessed beauty filters. Scene action: Sangeet Sandhya at the Jaipur resort after dark. Moxali in sapphire-blue silver embroidered lehenga and sheer dupatta, Meet BLACK fitted tuxedo white shirt black bowtie. Couple mid dance turn naturally smiling, parents and two adult cousins dancing and clapping around them, believable hands not tangled. Deep midnight blue and magenta stage accents, warm gold suspended lights, polished black reflective dance floor, crystal chandelier and tasteful glass decor. Foreground soft out-of-focus champagne-gold light orbs create visual connection to a diya flame. Dynamic but candid real wedding film composition, couple atcenter/right, leftquarter moody clean space. No text or logos. No text, no watermark, no border. The reference supplies the couple identity only; change outfits and environment as specified.",
+    "tool": "built-in image generation",
+    "source": "exec-101fe5f8-8cfb-40c7-b247-ba209bc496a5.png",
+    "output": "assets/film/sangeet.webp"
+  },
+  {
+    "name": "haldi",
+    "prompt": "Photorealistic premium Indian wedding-film keyframe, wide landscape16:9. Exact SAME fictional adult Indian couple as reference, Moxali25 and Meet26, preserve their natural realistic faces, fair complexion, dark hair, adult proportions. REAL photography, natural pores, believable hands and body language, not illustration or 3D. Candid emotional family celebration rather than posed portrait; distinct naturally dressed adult relatives, no identical faces. Rich contrasting jewel colors, natural skin tones, clean polished glass candleholders, crystal reflections and refined decor, real foreground depth, elegant cinematic practical light, crisp faces and textile detail, controlled depth of field, no artificial glow or overprocessed beauty filters. Scene action: Haldi and garden carnival morning at Fern resort, vibrant sunshine. Moxali in peach and pale-blue ombre lehenga floral jewellery and light dupatta, Meet in sage botanical printed kurta ivory trousers. Both seated laughing while mother gently applies turmeric to Moxali's cheek and an adult cousin playfully raises a small turmeric bowl near Meet, faces joyfully expressive, families in yellow/marigold festive clothing smiling behind. Rich yellow marigolds, emerald foliage, turquoise water, polished clear-glass decor, natural skin tones. A little realistic yellow turmeric paste visible on cheeks and hands, no disgusting textures or exaggerated mess. Shot just before a playful tiny turmeric splash reaches the lens; bowl innearforeground, coupleandfamilycenter/right, leftspaceforHTML. No text. No text, no watermark, no border. The reference supplies the couple identity only; change outfits and environment as specified.",
+    "tool": "built-in image generation",
+    "source": "exec-12ad7752-c0a9-4247-b255-367eeec2efb5.png",
+    "output": "assets/film/haldi.webp"
+  },
+  {
+    "name": "wedding",
+    "prompt": "Photorealistic premium Indian wedding-film keyframe, wide landscape16:9. Exact SAME fictional adult Indian couple as reference, Moxali25 and Meet26, preserve their natural realistic faces, fair complexion, dark hair, adult proportions. REAL photography, natural pores, believable hands and body language, not illustration or 3D. Candid emotional family celebration rather than posed portrait; distinct naturally dressed adult relatives, no identical faces. Rich contrasting jewel colors, natural skin tones, clean polished glass candleholders, crystal reflections and refined decor, real foreground depth, elegant cinematic practical light, crisp faces and textile detail, controlled depth of field, no artificial glow or overprocessed beauty filters. Scene action: Lagna Samaroh evening Gujarati wedding under a grand ruby and gold floral mandap in Jaipur resort. Moxali in same ruby-red gold traditional lehenga and red veil as reference, Meet in ivory/gold bandhgala-sherwani red turban. Couple exchange flower garlands with joyful real smiles, parents and close adult relatives around them applauding and showering a few rose petals. Sacred small ceremonial fire safely contained near the platform foreground, no invented fantastical rituals. Deep garnet velvet accents, rich gold practical light, dark emerald garden and crystal glass candelabras, clean luxury decor, layered foreground petals. Meaningful candid real wedding-film shot, couplecenter/right, leftspaceforliveinvitationtext. No written letters/logos. No text, no watermark, no border. The reference supplies the couple identity only; change outfits and environment as specified.",
+    "tool": "built-in image generation",
+    "source": "exec-abc8f8f2-78ee-4e55-ad4c-79743d7e82d5.png",
+    "output": "assets/film/wedding.webp"
+  },
+  {
+    "name": "meetup",
+    "prompt": "Photorealistic premium live-action film still, landscape16:9. Reference ONLY for exact natural realistic adult Indian faces of Moxali25 and Meet26, fair Indian complexion, wavy dark hair for her, tousled dark hair light stubble for him, human eyes and proportions. Rich emerald, ruby, teal and gold contrasts, clean cinematic lens and deep real architecture, no illustration, CGI look, plastic skin or artificial glow. Natural candid moment. Couple in right60%, leftquarter moody space for live website text. NO text, letters, logos or watermark. Their first meeting at a friend's wedding in a Jaipur haveli courtyard in warm late-afternoon sunlight. Moxali deep teal/gold embroidered lehenga and magenta dupatta sits with a sketchbook, Meet burgundy embroidered koti over ivory kurta with small camera at chest stands nearby. They laugh while she shows him a sketch. Out-of-focus wedding guests, marigold decor and emerald foliage behind; polished glass lantern reflections and softly blurred foreground leaves. Preserve reference faces in these clothes.",
+    "tool": "built-in image generation",
+    "source": "exec-16e27d7c-523c-4cce-a1b3-eab54604cb98.png",
+    "output": "assets/film/meetup.webp"
+  },
+  {
+    "name": "journey",
+    "prompt": "Photorealistic premium live-action film still, landscape16:9. Reference ONLY for exact natural realistic adult Indian faces of Moxali25 and Meet26, fair Indian complexion, wavy dark hair for her, tousled dark hair light stubble for him, human eyes and proportions. Rich emerald, ruby, teal and gold contrasts, clean cinematic lens and deep real architecture, no illustration, CGI look, plastic skin or artificial glow. Natural candid moment. Couple in right60%, leftquarter moody space for live website text. NO text, letters, logos or watermark. Same couple reuniting on an Indian station platform with navy/cream train behind. Moxali coral-orange embroidered kurta, blue/gold dupatta, cream skirt, green sketchbook. Meet navy kurta ivory trousers brown shoes leather travel bag camera at chest. Walking together smiling, real candid joy. Morning sun shafts through platform roof, rich teal shadows warm gold highlights, luggage blur inforeground, realistic rail platform.",
+    "tool": "built-in image generation",
+    "source": "exec-7c9c411d-0010-4bae-b8d0-a1fe46b7bbf6.png",
+    "output": "assets/film/journey.webp"
+  },
+  {
+    "name": "forever",
+    "prompt": "Photorealistic premium live-action film still, landscape16:9. Reference ONLY for exact natural realistic adult Indian faces of Moxali25 and Meet26, fair Indian complexion, wavy dark hair for her, tousled dark hair light stubble for him, human eyes and proportions. Rich emerald, ruby, teal and gold contrasts, clean cinematic lens and deep real architecture, no illustration, CGI look, plastic skin or artificial glow. Natural candid moment. Couple in right60%, leftquarter moody space for live website text. NO text, letters, logos or watermark. Same couple at sunset in a Jaipur garden. Moxali ruby-red sari green/gold blouse, Meet ivory kurta emerald embroidered koti. Sitting on carved stone bench, hands gently together, sharing quiet affectionate smiles. Emerald garden, burnt-orange sunset, crystal glass candleholders and soft foreground florals, real fountain bokeh. Premium natural cinematography.",
+    "tool": "built-in image generation",
+    "source": "exec-9fd69db9-5b5a-4a6b-a42c-42fd07bdd1b0.png",
+    "output": "assets/film/forever.webp"
+  },
+  {
+    "name": "venue",
+    "prompt": "Photorealistic cinematic establishing shot for a fictional premium Indian wedding invitation. An extraordinary Jaipur garden haveli after sunset, deep emerald garden and teal dusk, rich ruby floral canopies, warm gold candle light and natural sandstone arches, polished black stone with subtle reflections, crystal glass candelabras and clean clear-glass decor, elegant evening invitation atmosphere. Near foreground glass lantern blurred softly; real optics, rich contrasting colors, fine textures, no overdone neon or synthetic glow. Central garden pathway leads into an illuminated arch, symmetrical layered real architecture. No people, no writing, no logos, no watermark. This is a fictional mood setting, not a named real property. Wide landscape16:9 photograph, crisp high-end wedding cinematography, not illustration or 3D.",
+    "tool": "built-in image generation",
+    "source": "exec-663a5ff2-b2c1-4745-b02d-64c9bc25de30.png",
+    "output": "assets/film/venue.webp"
+  },
+  {
+    "name": "haldi-splash",
+    "prompt": "Production transparent alpha VFX texture, macro PHOTOGRAPH of a fresh vivid golden-yellow Indian turmeric haldi paste splash that has just hit a camera lens or clear glass. One broad irregular creamy organic splash centered and spreading radially with a few realistic small droplets and semi-transparent thinner edges. Rich warm yellow, physical translucent wet highlights and creamy viscosity, not a cartoon starburst, no text, no checkerboard, no background or person. Fill most of a landscape16:9 canvas with the main paste body, genuinely transparent outside its irregular edges. Used as a lens-cover transition in a wedding film; realistic clean polished cinematographic VFX asset.",
+    "tool": "built-in image generation",
+    "source": "exec-f7960c72-c7c8-47a0-8fb5-fce269c63dd2.png",
+    "output": "assets/film/haldi-splash.webp"
+  },
+  {
+    "name": "memories",
+    "prompt": "Photorealistic cinematic film still of the SAME fictional adult Indian couple in reference, Moxali25 Meet26, preserve these exact natural human faces and fair complexion. Candid joyful quiet moment at a small Jaipur courtyard cafe during gentle monsoon rain. Moxali wears coral-orange embroidered kurta and blue/gold dupatta, Meet navy blue kurta and cream trousers, a small camera hangs at his chest. They laugh together across two cups of chai on a polished glass-topped table. Warm practical cafe lamps contrast with rich emerald rainy garden, rain-speckled foreground window edge and softly reflected wet stone. Real skin texture, normal adult anatomy and hands, natural smiles, real optics, no synthetic beauty filter, no illustration or 3D. Landscape16:9, couple on right60%, moody left quarter reserved for live invitation text. No text, logos, borders or watermark.",
+    "tool": "built-in image generation",
+    "source": "exec-f42b8c33-826d-4136-b5ba-b572f2e381e6.png",
+    "output": "assets/film/memories.webp"
+  }
+]

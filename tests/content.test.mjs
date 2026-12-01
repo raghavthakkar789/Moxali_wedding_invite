@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { events, gallery, blessings } from '../content.mjs';
+import { posterFor } from '../film-manifest.mjs';
 
 test('the approved four functions have the exact fixed dates, venues and day periods', () => {
   assert.deepEqual(events.map(({ id, date, period, venue }) => ({ id, date, period, venue })), [
@@ -19,11 +20,11 @@ test('event dress guidance includes the requested Patola, tuxedo and pastel look
 });
 test('the demo has Gujarati text, English names, sample blessings and no guest collection services', async () => {
   const html = await readFile('index.html', 'utf8'); const app = await readFile('app.mjs', 'utf8');
-  assert.match(html, /<html lang="gu">/); assert.match(html, /Moxali/); assert.match(html, /Meet/);
+  assert.match(html, /<html lang="gu"/); assert.match(html, /Moxali/); assert.match(html, /Meet/);
   assert.doesNotMatch(html, /RSVP|countdown|guest-count|dietary|dashboard/i);
   assert.doesNotMatch(app, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
   assert.equal(blessings.length, 3); assert.equal(gallery.length, 3);
 });
 test('all event and gallery artwork exists locally', async () => {
-  await Promise.all([...events, ...gallery].map(({ image }) => access(`assets/images/${image}.webp`)));
+  await Promise.all([...events, ...gallery].map(({ image }) => access(posterFor(image))));
 });

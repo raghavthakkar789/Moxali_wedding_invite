@@ -69,6 +69,7 @@ function renderCast(scene,progress,mobile) {
 }
 
 async function prepareLayers(scene) {
+  if(document.documentElement.classList.contains('film-edition'))return;
   if (scene.loading || scene.ready || !scene.art || !layers[scene.element.id]) return;
   scene.loading = true;
   const [characters, background] = layers[scene.element.id];
@@ -160,7 +161,7 @@ export function initScrollStory(root = document) {
     for (const { scene, progress, frame } of frames) {
       if (Math.abs(progress - scene.lastProgress) < 0.0002) continue;
       scene.lastProgress = progress;
-      if(film?.enabled)renderCast(scene,progress,mobile.matches);
+      if(film?.enabled&&!document.documentElement.classList.contains('film-edition'))renderCast(scene,progress,mobile.matches);
       for (const [key, [property, unit]] of Object.entries(properties)) {
         for (const node of [scene.element, scene.stage]) node.style.setProperty(property, `${frame[key].toFixed(3)}${unit}`);
       }

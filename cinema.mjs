@@ -1,11 +1,14 @@
 import { chapterFrame, cardFrame, chapterDuration, chapterProgress } from './cinema-math.mjs';
 import { createOpeningDesign } from './opening-design.mjs';
 import { createContinuousCast } from './continuous-cast.mjs';
+import { createFilmPlayer } from './film-player.mjs';
+import { smoothScrollPosition } from './film-math.mjs';
 
 /** One fixed film viewport; the original sections are its native scroll timeline. */
 export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}) {
   const html=document.documentElement;
   const main=document.querySelector('main');
+  const filmEdition=html.classList.contains('film-edition');
   const footer=document.querySelector('.site-footer');
   const viewport=document.createElement('div');
   viewport.id='film-viewport';
@@ -35,6 +38,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
   let finishOpening=null;
   let lastAnnounced=-1;
   let arrivalCancel=null;
+  let cinematicY=scrollY,lastSample=performance.now();
 
   for(const scene of scenes) {
     originalClasses.set(scene,scene.stage.className);
@@ -51,7 +55,8 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     }
   }
 
-  const continuousCast=createContinuousCast(viewport,{mobile,requestRender});
+  const continuousCast=filmEdition?{render(){},hide(){}}:createContinuousCast(viewport,{mobile,requestRender});
+  const reel=filmEdition?createFilmPlayer(viewport,{reduced,requestRender}):null;
   const openingDesign=createOpeningDesign(scenes[0].stage);
   originalClasses.set(scenes[0],scenes[0].stage.className);
 
@@ -100,7 +105,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     enabled=desired;
     html.classList.toggle('cinema-on',enabled);
     viewport.hidden=!enabled;
-    if(!enabled)continuousCast.hide();
+    if(!enabled){continuousCast.hide();reel?.hide();cinematicY=scrollY;}
     controls.hidden=!enabled || !opened;
     footer.hidden=enabled;
     if(enabled) {
@@ -153,7 +158,9 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     if(!opened) return;
     const target=scenes[Math.max(0,Math.min(scenes.length-1,index))];
     const top=target.element.getBoundingClientRect().top+scrollY;
-    window.scrollTo({top:enabled?top+target.element.offsetHeight*progress:Math.max(0,top-80),behavior:instant||reduced.matches?'instant':'smooth'});
+    const destination=enabled?top+target.element.offsetHeight*progress:Math.max(0,top-80);
+    if(instant&&filmEdition)cinematicY=destination;
+    window.scrollTo({top:destination,behavior:instant||reduced.matches?'instant':'smooth'});
     if(focus) requestAnimationFrame(()=>{
       const heading=target.stage.querySelector('h1,h2');
       heading?.setAttribute('tabindex','-1');
@@ -206,16 +213,21 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
   }
 
   function sample() {
+    const now=performance.now();
+    cinematicY=filmEdition&&opened?smoothScrollPosition(cinematicY,scrollY,now-lastSample,{reduced:reduced.matches}):scrollY;
+    lastSample=now;
+    if(Math.abs(cinematicY-scrollY)>.2)requestRender();
+    const scrollOffset=scrollY-cinematicY;
     let index=0;
     if(opened) {
       for(let i=0;i<scenes.length;i++) {
-        if(scenes[i].element.getBoundingClientRect().top<=1) index=i;
+        if(scenes[i].element.getBoundingClientRect().top+scrollOffset<=1) index=i;
         else break;
       }
     }
     const current=scenes[index];
     const rect=current.element.getBoundingClientRect();
-    const p=opened?chapterProgress({top:rect.top,height:rect.height,viewport:innerHeight,last:index===scenes.length-1}):0;
+    const p=opened?chapterProgress({top:rect.top+scrollOffset,height:rect.height,viewport:innerHeight,last:index===scenes.length-1}):0;
     const frame=chapterFrame(p,{last:index===scenes.length-1});
     const next=opened&&frame.nextOpacity>0?scenes[index+1]:null;
     currentIndex=index;currentProgress=p;
@@ -234,6 +246,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     const samples=[{scene:current,progress:p}];
     prepareLayers(current);
     const future=scenes[index+1];
+    reel?.render({id:current.element.id,index,progress:p,next:future?.element.id,nextOpacity:frame.nextOpacity,enabled:true});
     for(const neighbour of [current,future].filter(Boolean)) neighbour.stage.querySelectorAll('img[loading=lazy]').forEach(image=>{image.loading='eager';});
     if(future) prepareLayers(future);
     if(next) {
@@ -246,7 +259,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     }
     continuousCast.render(index+p,{enabled:opened&&!reduced.matches,scene:current,next});
     const full=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    progressBar.style.scale=`${Math.min(1,scrollY/full)} 1`;
+    progressBar.style.scale=`${Math.min(1,cinematicY/full)} 1`;
     if(lastAnnounced!==index) {
       chapterLabel.textContent=`અધ્યાય ${number.format(index+1)} / ${number.format(scenes.length)}`;
       lastAnnounced=index;

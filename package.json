@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A Gujarati storybook wedding invitation portfolio demo",
+  "description": "A Gujarati cinematic wedding invitation portfolio demo",
   "scripts": {
     "dev": "node scripts/server.mjs",
     "start": "node scripts/server.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check app.mjs && node --check content.mjs && node --check scroll-story.mjs && node --check motion-math.mjs && node --check scripts/server.mjs && node --check cinema.mjs && node --check cinema-math.mjs && node --check choreography.mjs && node --check opening-design.mjs && node --check continuous-journey.mjs && node --check continuous-cast.mjs"
+    "check": "node --check app.mjs && node --check content.mjs && node --check scroll-story.mjs && node --check motion-math.mjs && node --check scripts/server.mjs && node --check cinema.mjs && node --check cinema-math.mjs && node --check choreography.mjs && node --check opening-design.mjs && node --check continuous-journey.mjs && node --check continuous-cast.mjs && node --check film-player.mjs && node --check film-math.mjs && node --check film-manifest.mjs && node --check scripts/http-range.mjs"
   },
   "engines": {
     "node": ">=18"

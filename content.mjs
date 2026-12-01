@@ -1,6 +1,6 @@
 export const events = [
   {
-    id: 'mandva', title: 'માંડવો અને ગ્રહશાંતિ', subtitle: 'પરંપરાના રંગે, પરિવારના સંગે.',
+    id: 'mandva', title: 'માંડવો અને ગણેશ સ્થાપના', subtitle: 'પરંપરાના રંગે, પરિવારના સંગે.',
     date: '25 January', period: 'સવાર', venue: 'SRK Resort', image: 'mandva',
     description: 'આશીર્વાદ, પરંપરા અને સ્નેહ સાથે અમારા શુભ પ્રસંગોની શરૂઆત.',
     her: 'બાંધણી, સિલ્ક અથવા પટોળાની સાડી', him: 'કુર્તા સાથે કોટી', color: 'emerald'

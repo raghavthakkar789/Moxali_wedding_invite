@@ -153,3 +153,10 @@ Shared production specification: use the exact referenced adult fictional couple
 The groom is **Meet**, and the live invitation, opening seal, favicon, metadata and character labels use **Moxali & Meet / M&M**. The original full-scene illustrations `assets/images/opening.webp`, `couple.webp`, `closing.webp` and `memories.webp` were corrected with the built-in image tool, preserving their original composition and dimensions.
 
 Prompt specification: precise text correction on the attached existing illustration; set the groom's name to “Meet” (uppercase “MEET” where the caption is uppercase), the couple signature to “Moxali & Meet”, and the printed invitation monogram to “M·M”. Match existing typography, ink color and size; preserve all other wording, faces, clothes, scenery, colors, image bounds and painterly texture. No redesign, new border or watermark. Export the four corrected images back to their original WebP paths.
+
+
+## Photographic film edition
+
+The film edition replaces the visible hand-painted scenes with newly generated fictional photorealistic keyframes under `assets/film/`. These are still images, not captured or completed moving event footage. They were created with the built-in image tool, preserving the fictional couple's recognizable identity and wardrobe direction while translating them into natural human proportions and richer cinematic light. The additional adult family members are fictional.
+
+All eleven outputs, their prompts and source image filenames are listed in `assets/film/prompts.json`. The new runtime uses those images as explicit posters until finished video clips are supplied. See `FILM-PRODUCTION.md` for the precise incomplete footage status and shot plan. No old character sprite is passed off as live-action video in this edition.
