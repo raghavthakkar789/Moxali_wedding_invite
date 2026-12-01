@@ -15,4 +15,3 @@ export function splashFrame(index,progress){
  if(index===11)return 1-ease(progress/.22);
  return 0;
 }
-export function videoTime(progress,duration){return clamp(progress)*Math.max(0,Number.isFinite(duration)?duration:0);}

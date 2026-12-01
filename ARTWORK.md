@@ -155,8 +155,10 @@ The groom is **Meet**, and the live invitation, opening seal, favicon, metadata 
 Prompt specification: precise text correction on the attached existing illustration; set the groom's name to “Meet” (uppercase “MEET” where the caption is uppercase), the couple signature to “Moxali & Meet”, and the printed invitation monogram to “M·M”. Match existing typography, ink color and size; preserve all other wording, faces, clothes, scenery, colors, image bounds and painterly texture. No redesign, new border or watermark. Export the four corrected images back to their original WebP paths.
 
 
-## Photographic film edition
+## Photographic reference and coded scene edition
 
-The film edition replaces the visible hand-painted scenes with newly generated fictional photorealistic keyframes under `assets/film/`. These are still images, not captured or completed moving event footage. They were created with the built-in image tool, preserving the fictional couple's recognizable identity and wardrobe direction while translating them into natural human proportions and richer cinematic light. The additional adult family members are fictional.
+The fictional photorealistic still images under `assets/film/` remain gallery, memory-card, social-preview and reduced-motion artwork. They are not moving footage. All eleven outputs and prompts are listed in `assets/film/prompts.json`.
 
-All eleven outputs, their prompts and source image filenames are listed in `assets/film/prompts.json`. The new runtime uses those images as explicit posters until finished video clips are supplied. See `FILM-PRODUCTION.md` for the precise incomplete footage status and shot plan. No old character sprite is passed off as live-action video in this edition.
+The active cinematic stage is now original SVG geometry in `coded-art.mjs`, not animated photographs or generated video. It includes shaded adult character designs with independent head, shoulder, elbow, leg, skirt and dupatta transforms; six fictional relatives; Jaipur-inspired arches and jaali patterns; a Ganesh altar, marigolds, crystal lanterns, ritual fire, train and garden elements. Gradients, embroidery patterns, glass highlights and scroll-driven lighting give the stage depth. The couple and family are stylized vector designs rather than photorealistic replicas of the old still references.
+
+`coded-motion.mjs` defines the shared path and ceremony gestures. `coded-stage.mjs` renders the scene with no remote service or subscription. See `FILM-PRODUCTION.md` for the coded choreography and editing guide.

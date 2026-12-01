@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reelFrame,smoothScrollPosition,splashFrame,videoTime } from '../film-math.mjs';
+import { reelFrame,smoothScrollPosition,splashFrame } from '../film-math.mjs';
 import { filmShots,filmOrder } from '../film-manifest.mjs';
 test('film follows the approved story and fixed event order',()=>{
  assert.equal(filmOrder.length,16);
@@ -19,7 +19,4 @@ test('haldi fills the lens then clears continuously into the wedding',()=>{
 test('scroll smoothing catches up without overshoot and reduced motion stays native',()=>{
  const a=smoothScrollPosition(0,1000,16);assert.ok(a>0&&a<1000);
  assert.ok(smoothScrollPosition(a,1000,16)>a);assert.equal(smoothScrollPosition(0,1000,16,{reduced:true}),1000);
-});
-test('paused video seeking is bounded by the clip duration',()=>{
- assert.equal(videoTime(.5,10),5);assert.equal(videoTime(3,10),10);assert.equal(videoTime(-1,10),0);
 });

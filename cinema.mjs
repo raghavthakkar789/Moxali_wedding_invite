@@ -247,7 +247,7 @@ export function createCinema(scenes,{reduced,mobile,requestRender,prepareLayers}
     prepareLayers(current);
     const future=scenes[index+1];
     reel?.render({id:current.element.id,index,progress:p,next:future?.element.id,nextOpacity:frame.nextOpacity,enabled:true});
-    for(const neighbour of [current,future].filter(Boolean)) neighbour.stage.querySelectorAll('img[loading=lazy]').forEach(image=>{image.loading='eager';});
+    for(const neighbour of [current,future].filter(Boolean)) neighbour.stage.querySelectorAll('img[loading=lazy]').forEach(image=>{if(!filmEdition||!image.closest('.scene-art'))image.loading='eager';});
     if(future) prepareLayers(future);
     if(next) {
       next.stage.style.setProperty('--film-opacity',String(frame.nextOpacity));

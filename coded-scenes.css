@@ -1,0 +1,15 @@
+/* Original coded miniature theatre. All motion is written by the scroll renderer. */
+.coded-stage{background:#0a202b!important;isolation:isolate}
+.coded-world{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;display:block}
+.coded-person{isolation:isolate}
+.coded-person path,.coded-person ellipse{vector-effect:none}
+.coded-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#03111ac9 0%,#03111a42 36%,transparent 62%),linear-gradient(0deg,#06131d99,transparent 22%)}
+.film-edition.cinema-on .film-frame:before{background:linear-gradient(90deg,#040c1355,transparent 70%),linear-gradient(0deg,#050c1199,transparent 25%,transparent 80%,#050c1166)!important}
+.film-edition.cinema-on .film-frame.plain-stage:before{background:#071116bb!important}
+.film-edition.cinema-on .film-frame:not(.hero) .scene-copy>p{color:#eef0e4;text-shadow:0 2px 12px #0008}
+@media(max-width:760px){
+ .coded-stage:after{background:linear-gradient(0deg,#06131dc9,transparent 45%,transparent 74%,#06131d88)}
+ .film-edition.cinema-on .film-frame:before{background:linear-gradient(0deg,#030b13d9,transparent 51%,transparent 73%,#030b1388)!important}
+ .film-edition.cinema-on .film-frame.event-section .scene-copy{background:#09171dcc!important;backdrop-filter:blur(14px)}
+}
+@media(prefers-reduced-motion:reduce){.coded-world{will-change:auto}}
