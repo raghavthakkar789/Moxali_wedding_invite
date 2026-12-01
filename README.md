@@ -2,7 +2,7 @@
 
 A complete visual remake with realistic fictional imagery, oversized editorial typography, ivory and deep emerald surfaces, a ruby wedding chapter and a natural scrolling layout. The approved Gujarati story, English couple names and fixed event details remain.
 
-The cartoon character stage and the pinned slide presentation are no longer loaded or built. Character proportions and faces remain intact in the original photographs. Current motion is limited to small, scroll-bound photographic camera shifts and quiet interface transitions; no independent limb animation, exaggerated zoom, generated video, subscription or API is used.
+The cartoon character stage and the pinned slide presentation are no longer loaded or built. Character proportions and faces remain intact in the original photographs. Scroll-bound photographic camera motion is now accompanied by a WebGL CGI effects layer: curved 3D petals, perspective projection, surface lighting, atmospheric light shafts and lens glow. Pointer movement adds restrained perspective response. No independent human limb animation, generated video, subscription or API is used.
 
 ## Run and build
 
@@ -22,6 +22,7 @@ Open http://127.0.0.1:4173. Use `PORT` for another port. The static build is in 
 - Realistic portrait cover with an invitation opening button. The introduction stays locked until opened; a keyboard skip link also unlocks access to the event details.
 - Normal document scrolling, generous spacing, large photographic story sections and alternating light/dark compositions.
 - The same 16 chapters: invitation, couple, family welcome, meetup, journeys, memories, forever, celebrations, Mandvo, Sangeet, Haldi, wedding, venues, gallery, blessings and closing.
+- GPU-rendered effects are clipped to photographic panels, kept clear of copy and controls, and hidden over dialogs. Reduced motion disables effects. Browsers without WebGL retain the complete photographic invitation.
 - Persistent music control, thin reading progress indicator, responsive portrait crops and accessible reduced-motion behavior.
 - Four event layouts with native wardrobe disclosures, fixed dates and venue labels, plus demo map and calendar notices.
 - Working photo viewer and dummy blessings form. Guest input is never submitted, saved or added to the sample guestbook.
@@ -40,6 +41,7 @@ No year, exact times, map address or real venue photographs are invented. All co
 - `index.html`: content and new cover layout.
 - `invitation.css`: the complete responsive design, independent of older style sheets.
 - `editorial-story.mjs`: native scroll, bounded photographic movement, opening lock, reading progress and reduced motion.
+- `cinematic-effects.mjs`: procedural curved petal geometry, surface-lighting shaders, perspective and optical atmosphere; no downloaded 3D library or media service.
 - `app.mjs` / `content.mjs`: event rendering, gallery, blessings and optional music.
 - `film-manifest.mjs`: local still artwork paths.
 

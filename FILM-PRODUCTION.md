@@ -7,3 +7,7 @@ The site now uses the approved realistic fictional still artwork, natural scroll
 The story order, Gujarati copy, Moxali and Meet names, dates, venues, wardrobe guidance, demo gallery, blessings form and optional music remain. Detailed character animation is a future design discussion rather than a claim about this visual remake.
 
 Active design files are `invitation.css`, `editorial-story.mjs`, `index.html` and `app.mjs`. Build using `npm run build`; only the current runtime is copied to `dist/`.
+
+## CGI effects pass
+
+`cinematic-effects.mjs` renders actual curved petal meshes with perspective and normal-based lighting, plus a screen-space atmospheric-light and lens-glow pass. The effects follow one reversible scroll phase and stay inside visible photographic panels. Gentle pointer response moves the photographic camera without changing the subjects' anatomy. Dialogs and reduced motion hide the overlay; unavailable or lost WebGL leaves the normal site usable. This is scene-level CGI around still portraits, not rigged 3D humans or facial animation.
