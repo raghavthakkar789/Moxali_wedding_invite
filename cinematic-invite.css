@@ -59,3 +59,24 @@
 @media(max-width:760px){.opening-film-copy .opening-chapter{left:24px!important;right:24px!important;top:auto!important;bottom:98px!important;transform:none;width:auto}.opening-film-copy .opening-chapter h2{font-size:29px!important}.opening-film-copy .opening-chapter p{font-size:11px!important;margin-top:14px!important}.opening-film-copy .opening-chapter .eyebrow{font-size:9px}}
 .invitation-inscription{position:absolute;z-index:3;width:230px;text-align:center;color:#473822;pointer-events:none;transform-origin:center;opacity:0;text-shadow:0 1px 1px #fff3}
 .invitation-inscription span{display:block;font-size:9px;letter-spacing:.04em}.invitation-inscription strong{display:block;font-size:30px;font-weight:400;line-height:1.2;margin-top:14px}.invitation-inscription i{display:block;font-size:20px;line-height:1.2;color:#8b683c}.invitation-inscription b{display:block;font-size:16px;font-weight:400;color:#8b683c;margin-top:12px}.invitation-inscription small{display:block;font-size:11px;margin-top:8px;letter-spacing:.03em}
+/* Portrait media is authored for phones; the stage follows the usable device viewport. */
+@supports(height:100dvh){.opening-sticky,.directed-sticky{height:100dvh}}
+@media(max-width:760px) and (orientation:portrait){
+ .opening-navigation,.directed-controls{bottom:max(15px,env(safe-area-inset-bottom));left:20px;right:20px}
+ .opening-navigation>span:last-child{max-width:48%;text-align:right;font-size:9px}
+ .opening-film-copy .opening-chapter{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+ .directed-frame .scene-copy{bottom:calc(93px + env(safe-area-inset-bottom))}
+ .directed-frame.event-section .scene-copy{bottom:calc(76px + env(safe-area-inset-bottom));max-height:min(53dvh,460px);padding:17px 19px!important}
+ .directed-frame.event-section .event-meta{margin:13px 0;padding:11px 0}
+ .directed-frame.event-section .eyebrow{margin-bottom:10px}
+ .directed-frame.event-section h2{font-size:29px}
+ .directed-frame .event-actions .button,.directed-next{min-height:44px}
+ .directed-frame .event-actions{gap:10px}
+ .directed-frame.section-pad.has-cinematic-frames:after{background:linear-gradient(#071b2340,#071b23bd 42%,#071b23ee)}
+ .directed-frame.section-pad>.section-heading{top:max(92px,12dvh)}
+ .directed-frame .gallery-picture,.directed-frame .memory-picture{aspect-ratio:9/16;height:31dvh!important}
+ .gallery-dialog{width:100vw;max-width:none;margin:auto 0;max-height:100dvh}.lightbox-art{height:73dvh!important}
+ .opening-cover .hero-copy{padding-bottom:80px!important}
+}
+@media(max-width:360px) and (orientation:portrait){.directed-frame.event-section h2{font-size:25px}.directed-frame .event-meta strong{font-size:19px}.directed-frame .event-actions .button{padding-inline:11px;font-size:10px}.directed-track{width:42px}}
+@media(max-width:760px){#gallery-image{object-fit:contain;object-position:center}.gallery-dialog .lightbox-art{background:#091a20}.language-switch{min-height:42px}.language-switch button{min-height:34px}}

@@ -33,6 +33,7 @@ export function initEditorialStory(){
  document.documentElement.addEventListener('pointerleave',()=>{target.x=0;target.y=0;request();});
  // Dialogs must remain free of decorative GPU effects.
  const dialogs=new MutationObserver(request);document.querySelectorAll('dialog').forEach(dialog=>dialogs.observe(dialog,{attributes:true,attributeFilter:['open']}));dialogs.observe(document.body,{attributes:true,attributeFilter:['class']});
+ window.visualViewport?.addEventListener('resize',request,{passive:true});
  window.addEventListener('scroll',request,{passive:true});window.addEventListener('resize',request,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)request();});reduced.addEventListener('change',()=>{images.forEach(({image})=>{if(image)image.style.transform='none';});request();});
  if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo({top:0,behavior:'instant'});

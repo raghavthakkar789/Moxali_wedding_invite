@@ -35,9 +35,17 @@ const configs={
   "focus": 0.8,
   "status": "rendered-Seedance-2.5"
  },
+ "overview": {
+  "count": 121,
+  "focus": 0.66,
+  "status": "rendered-Seedance-2.5"
+ },
  "meetup": {
   "count": 0,
   "status": "part-of-opening-sequence"
  }
 };
 export const frameSequences=Object.fromEntries(Object.entries(configs).map(([id,c])=>{const paths=mobile=>Array.from({length:c.count},(_,i)=>'assets/cinematic/'+id+'/'+(mobile?'mobile/':'')+'frame-'+String(i+1).padStart(4,'0')+'.webp');return[id,{...c,frames:paths(false),mobileFrames:paths(true)}];}));
+const overview=frameSequences.overview;
+frameSequences.celebrations={...overview,status:'existing-user-montage'};
+for(const [id,start,end]of[['memories',46,59],['closing',110,121]])frameSequences[id]={...overview,status:'existing-user-montage',frames:overview.frames.slice(start,end),mobileFrames:overview.mobileFrames.slice(start,end)};

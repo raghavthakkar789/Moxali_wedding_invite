@@ -1,7 +1,9 @@
 export const frameIndex=(progress,count)=>Math.round(Math.max(0,Math.min(1,Number.isFinite(progress)?progress:0))*Math.max(0,count-1));
 /** Scroll is the only playback clock. Decode a bounded window; paint nearest ready while seeking. */
 export function createFrameSequence(target,{frames=[],mobileFrames=[],focus=.65,onReady=()=>{}}={}){
- if(mobileFrames.length&&(innerWidth<=760||navigator.connection?.saveData))frames=mobileFrames;
+ const desktopFrames=frames;
+ const chooseFrames=()=>mobileFrames.length&&innerWidth<=760&&innerHeight>innerWidth?mobileFrames:desktopFrames;
+ frames=chooseFrames();target.dataset.mediaFormat=frames===mobileFrames?'portrait':'landscape';
  if(frames.length<2)return{available:false,render(){},release(){}};
  const canvas=document.createElement('canvas');canvas.className='scroll-frames';canvas.setAttribute('aria-hidden','true');canvas.hidden=true;target.append(canvas);
  const context=canvas.getContext('2d',{alpha:false});if(!context){canvas.remove();return{available:false,render(){},release(){}};}
@@ -15,7 +17,7 @@ export function createFrameSequence(target,{frames=[],mobileFrames=[],focus=.65,
   if(!resized&&painted===index)return;
   if(resized){canvas.width=cw;canvas.height=ch;}
   const scale=Math.max(cw/item.image.naturalWidth,ch/item.image.naturalHeight),iw=item.image.naturalWidth*scale,ih=item.image.naturalHeight*scale;
-  context.drawImage(item.image,(cw-iw)*(innerWidth<761?focus:.5),(ch-ih)*.5,iw,ih);painted=index;canvas.hidden=false;canvas.dataset.frame=String(index);target.dataset.frameState='ready';
+  context.drawImage(item.image,(cw-iw)*(item.image.naturalWidth<item.image.naturalHeight?.5:innerWidth<761?focus:.5),(ch-ih)*.5,iw,ih);painted=index;canvas.hidden=false;canvas.dataset.frame=String(index);target.dataset.frameState='ready';
   if(!notified){notified=true;onReady();}
  }
  function pump(){while(active<4&&queue.length){const index=queue.shift();if(cache.has(index))continue;active++;const image=new Image(),item={image,ready:false};cache.set(index,item);image.decoding='async';image.src=frames[index];image.decode().then(()=>{if(cache.get(index)===item){item.ready=true;paint();}}).catch(()=>{cache.delete(index);target.dataset.frameState=notified?'ready':'fallback';}).finally(()=>{active--;pump();});}}
@@ -34,6 +36,7 @@ export function createFrameSequence(target,{frames=[],mobileFrames=[],focus=.65,
   if(playhead!==goal)tickHandle=requestAnimationFrame(tick);
  }
  function render(progress){
+  const preferred=chooseFrames();if(preferred!==frames){frames=preferred;target.dataset.mediaFormat=frames===mobileFrames?'portrait':'landscape';queue=[];cache.clear();painted=-1;notified=false;}
   goal=frameIndex(progress,frames.length);disposed=false;
   if(painted<0||Math.abs(goal-playhead)>48){playhead=goal;prepare(goal);}
   else if(!tickHandle){lastTick=0;tickHandle=requestAnimationFrame(tick);}
