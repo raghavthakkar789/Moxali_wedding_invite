@@ -1,3 +1,5 @@
+import { createFrameSequence } from './scroll-frames.mjs';
+import { frameSequences } from './frame-sequences.mjs';
 import { openingFrame,portalBounds } from './opening-math.mjs';
 const clamp=n=>Math.max(0,Math.min(1,n));
 /** One sticky stage, textured hinged objects and separately registered photographic layers. */
@@ -19,6 +21,7 @@ export function createOpeningSequence({reduced,requestRender}){
  const view=shell.querySelector('.opening-view'),paper=shell.querySelector('.invitation-object'),messages=shell.querySelector('.paper-messages'),panel=shell.querySelector('.meetup-panel');
  const gate=shell.querySelector('.haveli-gate'),left=gate.querySelector('.leaf-left'),right=gate.querySelector('.leaf-right'),arch=shell.querySelector('.opening-arch'),court=shell.querySelector('.opening-court');
  const people=shell.querySelector('.meetup-people'),back=shell.querySelector('.meetup-back'),nav=shell.querySelector('.opening-navigation'),caption=shell.querySelector('.opening-caption'),bar=shell.querySelector('.opening-track i');
+ const sequence=createFrameSequence(shell.querySelector('.meetup-pictures'),frameSequences.meetup);
  const next=document.querySelector('#journeys');let enabled=false,initialized=false,lastChapter=null,progress=0;
  const stages={doors:'હવેલીમાં આપનું સ્વાગત છે',invitation:'પ્રેમથી મોકલેલું આમંત્રણ','entering-meetup':'એક યાદમાં પધારો',meetup:'જ્યાંથી વાત શરૂ થઈ'};
  function phaseAtScroll(){const r=shell.getBoundingClientRect();return clamp(-r.top/Math.max(1,shell.offsetHeight-innerHeight));}
@@ -56,6 +59,7 @@ export function createOpeningSequence({reduced,requestRender}){
   panel.style.left=box.x+'px';panel.style.top=box.y+'px';panel.style.width=box.width+'px';panel.style.height=box.height+'px';panel.style.opacity=f.meetupOpacity;panel.style.borderWidth=(4*(1-f.travel))+'px';
   // Independent registered scene layers: perspective stays intact across the two photographs.
   people.style.transform=`translate3d(${f.peopleX}px,0,0) scale(${1.012+Math.max(0,progress-.84)*.025})`;back.style.transform=`translate3d(${f.backgroundX}px,0,0) scale(1.025)`;
+  if(sequence.available)sequence.render(Math.max(0,Math.min(1,(progress-.60)/.4)));
   panel.style.setProperty('--meetup-reveal',f.travel);panel.style.setProperty('--meetup-copy',f.meetupCopy);
   sources[0].style.opacity=f.coverOpacity;sources[1].style.opacity=f.welcomeOpacity;sources[2].style.opacity=f.familyOpacity;sources[3].style.opacity=f.meetupCopy;
   visibility(sources[0],f.coverOpacity>.55);visibility(sources[1],progress>=.29&&progress<.445);visibility(sources[2],progress>=.445&&progress<.68);visibility(sources[3],progress>=.84);

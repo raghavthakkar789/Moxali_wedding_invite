@@ -53,3 +53,7 @@
 @media(max-width:700px){.opening-chapter p,.opening-chapter p+p{font-size:11px!important}}
 @media(max-height:700px) and (max-width:700px){.paper-messages{height:112px}.opening-chapter p,.opening-chapter p+p{font-size:10px!important;line-height:1.65!important}}
 @media(max-height:540px) and (min-width:701px){.opening-chapter p,.opening-chapter p+p{font-size:10px!important;line-height:1.7!important}}
+[data-language="en"] .opening-chapter h2,[data-language="both"] .opening-chapter h2{font-family:Georgia,serif!important;font-size:24px!important;line-height:1.3!important}[data-language="en"] .opening-chapter p{font-size:13px!important;line-height:1.5!important}[data-language="en"] .opening-meetup-copy p{font-size:15px}
+@media(max-width:700px){[data-language="en"] .opening-chapter h2,[data-language="both"] .opening-chapter h2{font-size:21px!important}[data-language="en"] .opening-chapter p{font-size:11px!important;line-height:1.45!important}[data-language="en"] .opening-meetup-copy p{font-size:12px}}
+@media(max-height:700px){[data-language="en"] .opening-chapter h2,[data-language="both"] .opening-chapter h2{font-size:19px!important}[data-language="en"] .opening-chapter p{font-size:10px!important;line-height:1.4!important}}
+.opening-scroll .bilingual-subtitle{display:none!important}.scroll-frames{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}

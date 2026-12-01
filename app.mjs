@@ -1,3 +1,4 @@
+import { initBilingual } from './bilingual.mjs';
 import { events, gallery, blessings } from './content.mjs';
 import { initEditorialStory } from './editorial-story.mjs';
 import { posterFor } from './film-manifest.mjs';
@@ -143,3 +144,5 @@ musicToggle.addEventListener('click', async () => {
 audio.addEventListener('play', () => setMusicUI(true));
 audio.addEventListener('pause', () => setMusicUI(false));
 audio.addEventListener('error', () => setMusicUI(false));
+
+initBilingual();

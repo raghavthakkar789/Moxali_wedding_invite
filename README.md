@@ -48,3 +48,9 @@ No year, exact times, map address or real venue photographs are invented. All co
 - `film-manifest.mjs`: local still artwork paths.
 
 Earlier scene engines remain in source history for reference and existing tests, but are not imported by the live site or copied into the production build. See `ARTWORK.md` and `assets/film/prompts.json` for the still image provenance.
+
+## Bilingual and cinematic frame workflow
+
+The invitation now offers Both, English and Gujarati controls. Both mode combines English headings with Gujarati story copy and Gujarati heading subtitles in the editorial sections. `translations.mjs` supplies English copy, including events, attire, gallery, guestbook and dynamic notices.
+
+`scroll-frames.mjs` provides scroll-to-image-frame playback with a bounded image cache. It is prepared but no new cinematic footage has been generated or installed. `frame-sequences.mjs` stays empty until approved frames are available; the current layered opening remains the active presentation. See `CINEMATIC-FRAMES.md` for the production status and shot order.
