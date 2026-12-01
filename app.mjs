@@ -1,5 +1,5 @@
 import { events, gallery, blessings } from './content.mjs';
-import { initScrollStory } from './scroll-story.mjs';
+import { initEditorialStory } from './editorial-story.mjs';
 import { posterFor } from './film-manifest.mjs';
 
 const asset = name => posterFor(name);
@@ -7,14 +7,14 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&
 
 // These fixed details deliberately contain no guessed year, time or map destination.
 document.querySelector('#schedule').innerHTML = events.map((event, index) => `
-  <article class="schedule-item reveal"><span class="schedule-flower" aria-hidden="true">${['❧','♫','✳','❦'][index]}</span><h3>${event.title}</h3><p class="schedule-date" lang="en">${event.date}</p><p class="schedule-meta">${event.period} · <span lang="en">${event.venue}</span></p></article>`).join('');
+  <article class="schedule-item reveal"><span class="schedule-flower" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><h3>${event.title}</h3><p class="schedule-date" lang="en">${event.date}</p><p class="schedule-meta">${event.period} · <span lang="en">${event.venue}</span></p></article>`).join('');
 
 document.querySelector('#event-sections').innerHTML = events.map((event, index) => `
   <section class="split event-section ${event.color}" id="${event.id}" data-scene="${String(index + 9).padStart(2, '0')}" aria-labelledby="${event.id}-title">
     <div class="scene-art ${event.cropped ? 'clipped-art' : ''}" aria-hidden="true"><img src="${asset(event.image)}" loading="lazy" decoding="async" width="1536" height="1024" alt=""></div>
     <div class="scene-copy reveal"><span class="eyebrow">ઉજવણી / ${['૦૧','૦૨','૦૩','૦૪'][index]}</span><h2 id="${event.id}-title">${event.title}</h2><p class="event-subtitle">${event.subtitle}</p><p class="event-description">${event.description}</p>
       <div class="event-meta"><div><strong lang="en">${event.date}</strong><small>${event.period}</small></div><div><strong lang="en">${event.venue}</strong><small>ઉજવણીનું સ્થળ</small></div></div>
-      <details class="dress-code" open><summary>પહેરવેશ માટે સૂચન</summary><p><b>સ્ત્રીઓ:</b> ${event.her}</p><p><b>પુરુષો:</b> ${event.him}</p></details>
+      <details class="dress-code"><summary>પહેરવેશ માટે સૂચન</summary><p><b>સ્ત્રીઓ:</b> ${event.her}</p><p><b>પુરુષો:</b> ${event.him}</p></details>
       <div class="event-actions"><button class="button primary" type="button" data-demo="map">સ્થળ જુઓ <span aria-hidden="true">↗</span></button><button class="button secondary" type="button" data-demo="calendar">કૅલેન્ડરમાં ઉમેરો <span aria-hidden="true">＋</span></button></div>
     </div>
   </section>`).join('');
@@ -25,7 +25,7 @@ document.querySelector('#gallery-grid').innerHTML = gallery.map((image, index) =
 document.querySelector('#blessing-grid').innerHTML = blessings.map(blessing => `
   <article class="blessing-card reveal"><span class="quote" aria-hidden="true">“</span><blockquote>${escapeHTML(blessing.text)}</blockquote><div class="blessing-author"><span class="blessing-initial" aria-hidden="true">${escapeHTML(blessing.initial)}</span><span>${escapeHTML(blessing.name)}</span></div></article>`).join('');
 
-const invitationExperience = initScrollStory();
+const invitationExperience = initEditorialStory();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window) {

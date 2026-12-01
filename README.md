@@ -1,10 +1,12 @@
-# Moxali & Meet — coded cinematic invitation
+# Moxali & Meet — photographic wedding invitation
 
-A Gujarati wedding invitation with an interactive sealed opening and a 16-chapter scroll-controlled stage. **The cinematic animation is entirely coded SVG and JavaScript. It needs no video clips, video generation service, subscription, API key, or backend.**
+A complete visual remake with realistic fictional imagery, oversized editorial typography, ivory and deep emerald surfaces, a ruby wedding chapter and a natural scrolling layout. The approved Gujarati story, English couple names and fixed event details remain.
 
-## Run locally
+The cartoon character stage and the pinned slide presentation are no longer loaded or built. Character proportions and faces remain intact in the original photographs. Current motion is limited to small, scroll-bound photographic camera shifts and quiet interface transitions; no independent limb animation, exaggerated zoom, generated video, subscription or API is used.
 
-Requires Node.js 18 or newer. No package installation is needed.
+## Run and build
+
+Requires Node.js 18 or newer; no installation is needed.
 
 ```sh
 npm start
@@ -13,43 +15,32 @@ npm test
 npm run build
 ```
 
-Open http://127.0.0.1:4173. Use `PORT` for another port. The build creates static `dist/`; `SERVE_DIST=1 npm start` serves it. Production deployment is not configured.
+Open http://127.0.0.1:4173. Use `PORT` for another port. The static build is in `dist/`; `SERVE_DIST=1 npm start` previews it. No production hosting is configured.
 
-## Coded scenes and interactions
+## Design and behavior
 
-- Tap, drag or use the keyboard to open the sealed doors. Scrolling stays locked until the opening completes.
-- The same Moxali and Meet SVG nodes move continuously through the story. Head, shoulder, elbow, leg, skirt and dupatta parts articulate independently. Outfit materials blend on one global scroll timeline.
-- Six fictional adult relatives join the ceremonies, clapping, dancing, leaning in for blessings and applying Haldi. Forward scrolling advances their poses and reverse scrolling restores the same poses precisely. No background motion timer runs while the visitor stops scrolling.
-- Garden haveli architecture, foliage, crystal lanterns, chandeliers, train, chai, stage lighting and petals form separate layers with depth. Rich emerald, ruby, sapphire and gold retain the approved story order.
-- Mandvo zooms into a brass diya and continues into Sangeet; a coded turmeric splash fills the screen and clears into the wedding, with garland exchange gestures and ritual fire.
-- Native scrolling with damped visual motion, responsive portrait composition and accessible reduced-motion reading mode.
-- Gujarati event cards with glass surfaces, fixed dates and venues, wardrobe dialogs, gallery viewer, optional music and dummy blessings book. Map/calendar controls remain demo notices.
+- Realistic portrait cover with an invitation opening button. The introduction stays locked until opened; a keyboard skip link also unlocks access to the event details.
+- Normal document scrolling, generous spacing, large photographic story sections and alternating light/dark compositions.
+- The same 16 chapters: invitation, couple, family welcome, meetup, journeys, memories, forever, celebrations, Mandvo, Sangeet, Haldi, wedding, venues, gallery, blessings and closing.
+- Persistent music control, thin reading progress indicator, responsive portrait crops and accessible reduced-motion behavior.
+- Four event layouts with native wardrobe disclosures, fixed dates and venue labels, plus demo map and calendar notices.
+- Working photo viewer and dummy blessings form. Guest input is never submitted, saved or added to the sample guestbook.
 
-The scene style is an original shaded vector theatre. It is not filmed action or a photorealistic human simulation. Existing fictional still photographs remain for gallery, memory cards, social previews and reduced-motion reading mode; they do not drive the character animation.
+| Function | Date | Period | Venue |
+| --- | --- | --- | --- |
+| Mandvo / Ganesh Sthapna | 25 January | Morning | SRK Resort |
+| Sangeet — Glitz & Glam | 25 January | Evening | SRK Resort |
+| Haldi / Carnival | 26 January | Morning | Fern |
+| Wedding | 26 January | Evening | SRK Resort |
 
-## Fixed event schedule
+No year, exact times, map address or real venue photographs are invented. All couple and family imagery is fictional demo artwork. No RSVP, guest tracking, backend, real-time features or family audio is included.
 
-| Function | Date | Period | Venue | Dress guidance |
-| --- | --- | --- | --- | --- |
-| Mandvo / Ganesh Sthapna | 25 January | Morning | SRK Resort | Bandhni, silk or Patola saree; kurta with koti |
-| Sangeet — Glitz & Glam | 25 January | Evening | SRK Resort | Blingy lehenga, gown or saree; tuxedo |
-| Haldi / Carnival | 26 January | Morning | Fern | Easy breezy pastel prints or ombre for both |
-| Wedding | 26 January | Evening | SRK Resort | Traditional lehenga; bandhgala or Indo-western |
+## Active runtime
 
-No year, exact times, venue addresses or map destinations have been guessed. Jaipur remains the fictional story setting. `content.mjs` holds event text, attire, gallery captions and sample blessings.
+- `index.html`: content and new cover layout.
+- `invitation.css`: the complete responsive design, independent of older style sheets.
+- `editorial-story.mjs`: native scroll, bounded photographic movement, opening lock, reading progress and reduced motion.
+- `app.mjs` / `content.mjs`: event rendering, gallery, blessings and optional music.
+- `film-manifest.mjs`: local still artwork paths.
 
-## Runtime
-
-- `coded-art.mjs`: original SVG environments and articulated adult characters.
-- `coded-motion.mjs`: deterministic global cast path, joint angles, wardrobe and transition calculations.
-- `coded-stage.mjs`: persistent scene graph, two scenery layers, couple, relatives and effects.
-- `film-player.mjs`: compatibility entry point for the coded stage; no video player.
-- `cinema.mjs`: 16-chapter director, smooth visual scroll, opening lock and content controls.
-- `coded-scenes.css` / `reel.css`: responsive stage presentation and glass UI.
-- `FILM-PRODUCTION.md`: current coded scene guide.
-
-Checks cover timeline continuity, forward/reverse poses, family gestures, transitions, screen sizes, reduced motion, fixed content and existing interactions.
-
-## Demo scope
-
-One invitation for everyone, Gujarati text and English couple names. No RSVP, guest dashboard, attendance/dietary tracking, spreadsheet export, real-time updates, family audio, analytics, accounts or server storage. The blessings form does not submit or persist data; its guest names are fictional.
+Earlier scene engines remain in source history for reference and existing tests, but are not imported by the live site or copied into the production build. See `ARTWORK.md` and `assets/film/prompts.json` for the still image provenance.
