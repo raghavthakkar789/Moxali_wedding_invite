@@ -5,11 +5,11 @@ export function initBilingual(){
  const controls=document.createElement('div');controls.className='language-switch';controls.setAttribute('role','group');controls.setAttribute('aria-label','Invitation language');
  controls.innerHTML='<button type="button" data-language="en" lang="en">EN</button><button type="button" data-language="gu" lang="gu">ગુ</button><button type="button" data-language="both" lang="en">Both</button>';
  document.querySelector('.site-header').insertBefore(controls,document.querySelector('#music-toggle'));
- function render(span){const gu=span.dataset.original,en=translations[gu];if(!en)return;const heading=span.closest('h2,h3,button,summary,label,.eyebrow,.opening-caption,.paper-heading,.paper-window-label');const language=mode==='both'?(heading?'en':'gu'):mode;span.lang=language;const value=language==='en'?en:gu;if(span.textContent!==value)span.textContent=value;}
+ function render(span){const gu=span.dataset.original,en=translations[gu];if(!en)return;const heading=span.closest('h2,h3,button,summary,label,.eyebrow,.opening-caption,.paper-heading,.paper-window-label');const language=mode==='both'?(heading?'en':'gu'):mode;span.lang=language;const value=(span.dataset.before||'')+(language==='en'?en:gu)+(span.dataset.after||'');if(span.textContent!==value)span.textContent=value;}
  function collect(root){
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];let node;
   while(node=walker.nextNode())if(!node.parentElement.closest('script,style,textarea,.language-switch,[data-original],.bilingual-subtitle')&&translations[node.textContent.trim()])nodes.push(node);
-  for(const text of nodes){const span=document.createElement('span');span.dataset.original=text.textContent.trim();text.replaceWith(span);known.add(span);render(span);}
+  for(const text of nodes){const span=document.createElement('span');span.dataset.before=text.textContent.match(/^\s*/)[0];span.dataset.after=text.textContent.match(/\s*$/)[0];span.dataset.original=text.textContent.trim();text.replaceWith(span);known.add(span);render(span);}
  }
  function subtitles(){
   document.querySelectorAll('h2,h3').forEach(heading=>{

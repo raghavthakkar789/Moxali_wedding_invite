@@ -28,7 +28,8 @@ export function createOpeningSequence({reduced,requestRender}){
  function at(p,{smooth=true}={}){const top=shell.getBoundingClientRect().top+scrollY;window.scrollTo({top:top+(shell.offsetHeight-innerHeight)*p,behavior:smooth&&!reduced.matches?'smooth':'instant'});requestRender();}
  function syncMode(){
   const desired=!reduced.matches;if(initialized&&desired===enabled)return;
-  const before=next.getBoundingClientRect().top;
+  const anchor=()=>{const stage=document.querySelector('#directed-story');return stage&&!stage.hidden?stage:next;};
+  const before=anchor().getBoundingClientRect().top;
   const inOpening=initialized&&(enabled?shell.getBoundingClientRect().top<=0&&shell.getBoundingClientRect().bottom>=innerHeight:originals.some(({node})=>{const r=node.getBoundingClientRect();return r.top<innerHeight/2&&r.bottom>innerHeight/2;}));
   const last=enabled?phaseAtScroll():Math.max(0,originals.findIndex(({node})=>{const r=node.getBoundingClientRect();return r.top<innerHeight/2&&r.bottom>innerHeight/2;}));
   enabled=desired;shell.hidden=!enabled;html.classList.toggle('opening-sequence-enabled',enabled);
@@ -41,7 +42,7 @@ export function createOpeningSequence({reduced,requestRender}){
    html.classList.remove('opening-on');
    if(inOpening){const index=last<.29?0:last<.44?1:last<.68?2:3;sources[index].scrollIntoView({behavior:'instant'});}
   }
-  if(initialized&&!inOpening)window.scrollBy({top:next.getBoundingClientRect().top-before,behavior:'instant'});
+  if(initialized&&!inOpening)window.scrollBy({top:anchor().getBoundingClientRect().top-before,behavior:'instant'});
   initialized=true;lastChapter=null;requestRender();
  }
  function visibility(node,visible){node.inert=!visible;node.setAttribute('aria-hidden',String(!visible));}

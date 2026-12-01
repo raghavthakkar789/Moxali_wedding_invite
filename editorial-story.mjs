@@ -1,3 +1,4 @@
+import { createDirectedStory } from './directed-story.mjs';
 import { createOpeningSequence } from './opening-sequence.mjs';
 import { createCinematicEffects } from './cinematic-effects.mjs';
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
@@ -14,9 +15,10 @@ export function initEditorialStory(){
  const images=scenes.map(scene=>({scene,image:scene.querySelector('.scene-art img'),art:scene.querySelector('.scene-art')}));
  const request=()=>{if(!raf&&!document.hidden)raf=requestAnimationFrame(render);};
  const openingSequence=createOpeningSequence({reduced,requestRender:request});
+ const directedStory=createDirectedStory({reduced,requestRender:request});
  function render(){
-  raf=0;openingSequence.render();const H=innerHeight,full=html.scrollHeight-H;
-  const frames=images.filter(({scene,image})=>image&&active.has(scene)&&!scene.closest('.opening-scroll')).map(({scene,image,art})=>({image,id:scene.id,rect:art.getBoundingClientRect()}));
+  raf=0;openingSequence.render();directedStory.render();const H=innerHeight,full=html.scrollHeight-H;
+  const frames=images.filter(({scene,image})=>image&&active.has(scene)&&!scene.closest('.opening-scroll,.directed-scroll')).map(({scene,image,art})=>({image,id:scene.id,rect:art.getBoundingClientRect()}));
   pointer.x+=(target.x-pointer.x)*.12;pointer.y+=(target.y-pointer.y)*.12;
   if(Math.abs(target.x-pointer.x)+Math.abs(target.y-pointer.y)>.002&&!reduced.matches)request();
   for(const {image,rect} of frames){const p=clamp((H/2-rect.top)/(H+rect.height),-.5,1);image.style.transform=reduced.matches?'none':`perspective(1600px) translate3d(${(pointer.x*2).toFixed(2)}px,${(p*28+pointer.y*2).toFixed(2)}px,0) rotateX(${(-pointer.y*.35).toFixed(3)}deg) rotateY(${(pointer.x*.45).toFixed(3)}deg) scale(1.055)`;}

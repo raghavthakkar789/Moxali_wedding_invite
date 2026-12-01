@@ -168,3 +168,7 @@ The current photographic redesign uses the realistic still artwork directly, wit
 Six new built-in image-generation assets live under `assets/opening/`: empty haveli court, carved double-door texture, transparent architectural foreground in landscape and portrait formats, clean meetup background, and a transparent realistic Moxali/Meet group with supporting seat. All editing references were the previously approved fictional local meetup artwork. Full prompts and generated source filenames are recorded in `assets/opening/prompts.json` and `sources.json`. Images were only converted to WebP after generation; no programmatic repainting or background removal was used.
 
 The architecture, doors, live paper and framed-image camera path are assembled in code. The realistic people retain their photographic pose while the subject layer moves independently of the background. No reference-reel artwork, watermark or video was embedded.
+
+## Reference-directed story layers
+
+Twelve new realistic layers were generated as edits of our approved fictional images, saved under `assets/directed/`. For journey, forever, Mandvo, Sangeet, Haldi and wedding, one plate removes the central couple while retaining scenery and any family, and one transparent cutout preserves the couple's natural faces, pose, clothing and held/supporting objects. Prompts and original generated source PNG names are recorded in `assets/directed/prompts.json`. They are photographic pose layers, not frame-by-frame human performance. No Garba Experience artwork, music, logos or runtime code is reused.

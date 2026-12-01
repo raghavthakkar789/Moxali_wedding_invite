@@ -1,0 +1,89 @@
+{
+  "purpose": "Original realistic subject/scenery layers for a Garba-reference motion structure; no reference artwork copied.",
+  "items": [
+    {
+      "key": "mandva-family",
+      "source": "mandva",
+      "prompt": "Edit this approved fictional wedding photograph into a layered scenic plate for a scroll invitation. Remove ONLY the central main couple Moxali and Meet, reconstructing the scenery/floor/seat behind them naturally. Keep every other adult family member, all family poses, their natural faces and clothing, flowers, architecture, lamps, decor and original lighting exactly as close to the reference as possible. Family members remain in the image, enjoying the celebration. Keep original landscape16:9 framing and original camera registration. Clean photorealistic realism, no drawing, no lettering, no watermark. Do not add new foreground people in the cleared couple area.",
+      "reference": "assets/film/mandva.webp",
+      "generated_source": "exec-32a83013-bae7-4690-b154-6ace71b815da.png"
+    },
+    {
+      "key": "mandva-couple",
+      "source": "mandva",
+      "prompt": "Extract ONLY the main fictional mid-20s Indian couple Moxali and Meet from the attached approved realistic wedding photograph, as ONE transparent foreground cutout group. Preserve their exact faces, expression, natural proportions, poses, hands, hair, jewelry, and exact premium wedding costumes. Keep all objects the couple are holding, and their immediate supporting seat/cushion if seated, to preserve the physical silhouette. Remove EVERY family member and all other people, ALL background scenery, decor, floor and distant objects. Genuine transparent alpha background throughout the removed area, no grey/white/black rectangle, no captions or watermark. Preserve original landscape16:9 canvas registration, original scale and positions; do not recenter or enlarge, do not change faces or poses, do not illustrate. Photorealistic extraction with clean alpha edges.",
+      "reference": "assets/film/mandva.webp",
+      "generated_source": "exec-73a0e8f4-fae6-40e9-9c90-95f7bc008caf.png"
+    },
+    {
+      "key": "sangeet-family",
+      "source": "sangeet",
+      "prompt": "Edit this approved fictional wedding photograph into a layered scenic plate for a scroll invitation. Remove ONLY the central main couple Moxali and Meet, reconstructing the scenery/floor/seat behind them naturally. Keep every other adult family member, all family poses, their natural faces and clothing, flowers, architecture, lamps, decor and original lighting exactly as close to the reference as possible. Family members remain in the image, enjoying the celebration. Keep original landscape16:9 framing and original camera registration. Clean photorealistic realism, no drawing, no lettering, no watermark. Do not add new foreground people in the cleared couple area.",
+      "reference": "assets/film/sangeet.webp",
+      "generated_source": "exec-08c3e23a-11fa-4e7b-9ed3-f459f18f879c.png"
+    },
+    {
+      "key": "sangeet-couple",
+      "source": "sangeet",
+      "prompt": "Extract ONLY the main fictional mid-20s Indian couple Moxali and Meet from the attached approved realistic wedding photograph, as ONE transparent foreground cutout group. Preserve their exact faces, expression, natural proportions, poses, hands, hair, jewelry, and exact premium wedding costumes. Keep all objects the couple are holding, and their immediate supporting seat/cushion if seated, to preserve the physical silhouette. Remove EVERY family member and all other people, ALL background scenery, decor, floor and distant objects. Genuine transparent alpha background throughout the removed area, no grey/white/black rectangle, no captions or watermark. Preserve original landscape16:9 canvas registration, original scale and positions; do not recenter or enlarge, do not change faces or poses, do not illustrate. Photorealistic extraction with clean alpha edges.",
+      "reference": "assets/film/sangeet.webp",
+      "generated_source": "exec-0c81a794-07c3-434d-b341-eb470615748e.png"
+    },
+    {
+      "key": "haldi-family",
+      "source": "haldi",
+      "prompt": "Edit this approved fictional wedding photograph into a layered scenic plate for a scroll invitation. Remove ONLY the central main couple Moxali and Meet, reconstructing the scenery/floor/seat behind them naturally. Keep every other adult family member, all family poses, their natural faces and clothing, flowers, architecture, lamps, decor and original lighting exactly as close to the reference as possible. Family members remain in the image, enjoying the celebration. Keep original landscape16:9 framing and original camera registration. Clean photorealistic realism, no drawing, no lettering, no watermark. Do not add new foreground people in the cleared couple area.",
+      "reference": "assets/film/haldi.webp",
+      "generated_source": "exec-2a237490-6d8d-415b-8008-c1e63bacef0f.png"
+    },
+    {
+      "key": "haldi-couple",
+      "source": "haldi",
+      "prompt": "Extract ONLY the main fictional mid-20s Indian couple Moxali and Meet from the attached approved realistic wedding photograph, as ONE transparent foreground cutout group. Preserve their exact faces, expression, natural proportions, poses, hands, hair, jewelry, and exact premium wedding costumes. Keep all objects the couple are holding, and their immediate supporting seat/cushion if seated, to preserve the physical silhouette. Remove EVERY family member and all other people, ALL background scenery, decor, floor and distant objects. Genuine transparent alpha background throughout the removed area, no grey/white/black rectangle, no captions or watermark. Preserve original landscape16:9 canvas registration, original scale and positions; do not recenter or enlarge, do not change faces or poses, do not illustrate. Photorealistic extraction with clean alpha edges.",
+      "reference": "assets/film/haldi.webp",
+      "generated_source": "exec-8c018012-f95a-406c-8d17-2ee659f7393c.png"
+    },
+    {
+      "key": "wedding-family",
+      "source": "wedding",
+      "prompt": "Edit this approved fictional wedding photograph into a layered scenic plate for a scroll invitation. Remove ONLY the central main couple Moxali and Meet, reconstructing the scenery/floor/seat behind them naturally. Keep every other adult family member, all family poses, their natural faces and clothing, flowers, architecture, lamps, decor and original lighting exactly as close to the reference as possible. Family members remain in the image, enjoying the celebration. Keep original landscape16:9 framing and original camera registration. Clean photorealistic realism, no drawing, no lettering, no watermark. Do not add new foreground people in the cleared couple area.",
+      "reference": "assets/film/wedding.webp",
+      "generated_source": "exec-7e224b18-8987-4f55-b21d-ddb64fe03fee.png"
+    },
+    {
+      "key": "wedding-couple",
+      "source": "wedding",
+      "prompt": "Extract ONLY the main fictional mid-20s Indian couple Moxali and Meet from the attached approved realistic wedding photograph, as ONE transparent foreground cutout group. Preserve their exact faces, expression, natural proportions, poses, hands, hair, jewelry, and exact premium wedding costumes. Keep all objects the couple are holding, and their immediate supporting seat/cushion if seated, to preserve the physical silhouette. Remove EVERY family member and all other people, ALL background scenery, decor, floor and distant objects. Genuine transparent alpha background throughout the removed area, no grey/white/black rectangle, no captions or watermark. Preserve original landscape16:9 canvas registration, original scale and positions; do not recenter or enlarge, do not change faces or poses, do not illustrate. Photorealistic extraction with clean alpha edges.",
+      "reference": "assets/film/wedding.webp",
+      "generated_source": "exec-1227687b-177d-47dc-9628-fe4e2b69b3df.png"
+    },
+    {
+      "key": "journey-family",
+      "source": "journey",
+      "prompt": "Edit this approved fictional wedding photograph into a layered scenic plate for a scroll invitation. Remove ONLY the central main couple Moxali and Meet, reconstructing the scenery/floor/seat behind them naturally. Keep every other adult family member, all family poses, their natural faces and clothing, flowers, architecture, lamps, decor and original lighting exactly as close to the reference as possible. Family members remain in the image, enjoying the celebration. Keep original landscape16:9 framing and original camera registration. Clean photorealistic realism, no drawing, no lettering, no watermark. Do not add new foreground people in the cleared couple area.",
+      "reference": "assets/film/journey.webp",
+      "generated_source": "exec-da88713c-95b9-437e-8416-bef2fd697aa8.png"
+    },
+    {
+      "key": "journey-couple",
+      "source": "journey",
+      "prompt": "Extract ONLY the main fictional mid-20s Indian couple Moxali and Meet from the attached approved realistic wedding photograph, as ONE transparent foreground cutout group. Preserve their exact faces, expression, natural proportions, poses, hands, hair, jewelry, and exact premium wedding costumes. Keep all objects the couple are holding, and their immediate supporting seat/cushion if seated, to preserve the physical silhouette. Remove EVERY family member and all other people, ALL background scenery, decor, floor and distant objects. Genuine transparent alpha background throughout the removed area, no grey/white/black rectangle, no captions or watermark. Preserve original landscape16:9 canvas registration, original scale and positions; do not recenter or enlarge, do not change faces or poses, do not illustrate. Photorealistic extraction with clean alpha edges.",
+      "reference": "assets/film/journey.webp",
+      "generated_source": "exec-34613438-292c-41ed-aff3-68e998248898.png"
+    },
+    {
+      "key": "forever-family",
+      "source": "forever",
+      "prompt": "Edit this approved fictional wedding photograph into a layered scenic plate for a scroll invitation. Remove ONLY the central main couple Moxali and Meet, reconstructing the scenery/floor/seat behind them naturally. Keep every other adult family member, all family poses, their natural faces and clothing, flowers, architecture, lamps, decor and original lighting exactly as close to the reference as possible. Family members remain in the image, enjoying the celebration. Keep original landscape16:9 framing and original camera registration. Clean photorealistic realism, no drawing, no lettering, no watermark. Do not add new foreground people in the cleared couple area.",
+      "reference": "assets/film/forever.webp",
+      "generated_source": "exec-90697262-47b7-4367-8b8b-4e6b632b11dd.png"
+    },
+    {
+      "key": "forever-couple",
+      "source": "forever",
+      "prompt": "Extract ONLY the main fictional mid-20s Indian couple Moxali and Meet from the attached approved realistic wedding photograph, as ONE transparent foreground cutout group. Preserve their exact faces, expression, natural proportions, poses, hands, hair, jewelry, and exact premium wedding costumes. Keep all objects the couple are holding, and their immediate supporting seat/cushion if seated, to preserve the physical silhouette. Remove EVERY family member and all other people, ALL background scenery, decor, floor and distant objects. Genuine transparent alpha background throughout the removed area, no grey/white/black rectangle, no captions or watermark. Preserve original landscape16:9 canvas registration, original scale and positions; do not recenter or enlarge, do not change faces or poses, do not illustrate. Photorealistic extraction with clean alpha edges.",
+      "reference": "assets/film/forever.webp",
+      "generated_source": "exec-5ee1204e-1c98-4fc5-b123-4a36437c1ecb.png"
+    }
+  ]
+}

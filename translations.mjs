@@ -1,6 +1,6 @@
 /** Human-authored English alongside the original Gujarati invitation copy. */
 export const translations={
-'ઉજવણીની વિગતો જુઓ':'Explore the celebrations','પ્રેમથી લખાયેલી એક વાર્તા':'A story written in love','સંગીત':'Music','સંગીત બંધ કરો':'Mute music','શુભ લગ્નનું આમંત્રણ':'A wedding invitation',
+'આગળનો અધ્યાય':'Next chapter','ઉજવણીની વિગતો જુઓ':'Explore the celebrations','પ્રેમથી લખાયેલી એક વાર્તા':'A story written in love','સંગીત':'Music','સંગીત બંધ કરો':'Mute music','શુભ લગ્નનું આમંત્રણ':'A wedding invitation',
 'એક મુલાકાતથી જીવનભરના સાથ સુધી.':'From one meeting to a lifetime together.','અમારી વાર્તામાં આપનું સ્વાગત છે.':'Welcome to our story.','આમંત્રણ ખોલો':'Open the invitation','પ્રેમ, પરિવાર અને આપણે.':'Love, family and us.','વાર્તાની શરૂઆત':'Our story begins',
 '૦૧ / એક નવી શરૂઆત':'01 / A new beginning','અમારી ખુશીમાં,':'In our happiness,','આપનો સાથ.':'your presence.','કેટલીક વાર્તાઓ મળવાથી શરૂ થાય છે.':'Some stories begin with a meeting.','અમારી વાર્તા, સાથે આગળ વધવાથી.':'Ours grew with every step together.',
 '૦૧ / પરિવારના આશીર્વાદ':'01 / With our families','પરિવારના આશીર્વાદ સાથે':'With our families’ blessings','બે પરિવાર.':'Two families.','એક હૃદયપૂર્વકનું આમંત્રણ.':'One heartfelt invitation.','અમારા જીવનની આ સુંદર પળોમાં આપની હાજરી':'Your presence in these beautiful moments','અમારી ખુશીને અનેકગણી વધારશે.':'will make our joy complete.','પ્રેમ અને આશીર્વાદ સાથે,':'With love and blessings,','તથા અમારો પરિવાર':'and our families',

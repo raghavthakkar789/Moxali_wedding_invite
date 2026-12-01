@@ -54,3 +54,7 @@ Earlier scene engines remain in source history for reference and existing tests,
 The invitation now offers Both, English and Gujarati controls. Both mode combines English headings with Gujarati story copy and Gujarati heading subtitles in the editorial sections. `translations.mjs` supplies English copy, including events, attire, gallery, guestbook and dynamic notices.
 
 `scroll-frames.mjs` provides scroll-to-image-frame playback with a bounded image cache. It is prepared but no new cinematic footage has been generated or installed. `frame-sequences.mjs` stays empty until approved frames are available; the current layered opening remains the active presentation. See `CINEMATIC-FRAMES.md` for the production status and shot order.
+
+## Garba Experience motion reference
+
+The main story now continues after the haveli opening in a connected full-screen scroll stage. Separate realistic couple/scenery layers, shared subject movement, overlapping transitions, the Mandvo camera push and Haldi splash follow the motion language of the live Garba Experience reference. Source order and bilingual content remain. See `MOTION-REFERENCE.md` for scope, original assets and verification; no reference artwork or code is copied.
