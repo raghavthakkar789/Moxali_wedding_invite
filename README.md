@@ -2,7 +2,7 @@
 
 A complete visual remake with realistic fictional imagery, oversized editorial typography, ivory and deep emerald surfaces, a ruby wedding chapter and a natural scrolling layout. The approved Gujarati story, English couple names and fixed event details remain.
 
-The cartoon character stage and the pinned slide presentation are no longer loaded or built. Character proportions and faces remain intact in the original photographs. Scroll-bound photographic camera motion is now accompanied by a WebGL CGI effects layer: curved 3D petals, perspective projection, surface lighting, atmospheric light shafts and lens glow. Pointer movement adds restrained perspective response. No independent human limb animation, generated video, subscription or API is used.
+The cartoon character stage and earlier slide presentation are no longer loaded or built. The new opening uses a single sticky camera scene and separate realistic artwork layers; the later site retains native editorial scrolling. Character proportions and faces remain intact in the original photographs. Scroll-bound photographic camera motion is now accompanied by a WebGL CGI effects layer: curved 3D petals, perspective projection, surface lighting, atmospheric light shafts and lens glow. Pointer movement adds restrained perspective response. No independent human limb animation, generated video, subscription or API is used.
 
 ## Run and build
 
@@ -19,7 +19,7 @@ Open http://127.0.0.1:4173. Use `PORT` for another port. The static build is in 
 
 ## Design and behavior
 
-- Realistic portrait cover with an invitation opening button. The introduction stays locked until opened; a keyboard skip link also unlocks access to the event details.
+- A new scroll-controlled opening: textured 3D haveli doors → live invitation reveal → camera enters a framed, layered realistic meetup. Scrolling controls the entire opening; the button advances to its reading hold. A keyboard skip link reaches event details. See `OPENING-SEQUENCE.md`.
 - Normal document scrolling, generous spacing, large photographic story sections and alternating light/dark compositions.
 - The same 16 chapters: invitation, couple, family welcome, meetup, journeys, memories, forever, celebrations, Mandvo, Sangeet, Haldi, wedding, venues, gallery, blessings and closing.
 - GPU-rendered effects are clipped to photographic panels, kept clear of copy and controls, and hidden over dialogs. Reduced motion disables effects. Browsers without WebGL retain the complete photographic invitation.
@@ -38,7 +38,9 @@ No year, exact times, map address or real venue photographs are invented. All co
 
 ## Active runtime
 
-- `index.html`: content and new cover layout.
+- `index.html`: authored content and source chapters.
+- `opening-sequence.mjs` / `opening-math.mjs` / `opening-sequence.css`: the connected doors, invitation, frame entry and meetup stage.
+- `assets/opening/`: six new layered photographic assets, including transparent couple/arch layers and portrait foreground art.
 - `invitation.css`: the complete responsive design, independent of older style sheets.
 - `editorial-story.mjs`: native scroll, bounded photographic movement, opening lock, reading progress and reduced motion.
 - `cinematic-effects.mjs`: procedural curved petal geometry, surface-lighting shaders, perspective and optical atmosphere; no downloaded 3D library or media service.

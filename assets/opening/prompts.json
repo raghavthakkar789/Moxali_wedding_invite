@@ -1,0 +1,30 @@
+{
+  "purpose": "Layered haveli opening, invitation reveal and realistic meetup; no video",
+  "reference": "assets/film/meetup.webp for meetup edits",
+  "items": [
+    {
+      "key": "haveli-court",
+      "prompt": "Create a premium photorealistic architectural plate for a layered Indian wedding website, landscape 16:9. Straight-on symmetrical camera looking down the central axis of a Jaipur garden haveli at blue hour. Warm ivory and pale pink carved sandstone arches, deep emerald garden hedges, ruby bougainvillea, crystal candle lanterns and realistic amber practical lighting, exquisite clean luxury wedding decoration. Center 45% is an EMPTY quiet courtyard with pale stone floor, a softly lit cream rear wall and small distant garden opening, ideal for a live invitation object in front. Strong believable depth: side colonnades, midground courtyard, distant trees. No foreground doors or close arch surround. NO PEOPLE, NO PAPER, NO TEXT, NO LOGOS, NO watermark. Real camera photograph, natural materials, crisp believable detail, refined festive atmosphere, not illustration, not cartoon, no oversaturated plastic."
+    },
+    {
+      "key": "carved-doors",
+      "prompt": "Photorealistic material reference texture for a pair of very premium Jaipur haveli double doors, portrait 3:4. Exact orthographic straight-on front view, both door leaves fill entire image edge to edge with straight rectangular outside bounds, central vertical seam exactly at x50%. No visible surrounding wall, no floor, no perspective, no arched silhouette. Deep emerald stained aged carved teak, elaborate delicate Indian botanical bas relief in rectangular inset panels, antique gold thin raised mouldings and small brass rivets. Each leaf mirrors the other. Luxury heritage palace craftsmanship, rich varied wood grain and precise real metallic highlights. No handles (these will be added as separate 3D objects). No people, text, logos or watermark. This is a realistic photograph of actual carved wood, not drawing or CGI cartoon."
+    },
+    {
+      "key": "foreground-arch",
+      "prompt": "Create one isolated photorealistic architectural FOREGROUND PORTAL layer for a luxurious Jaipur haveli wedding website. Transparent background. Landscape 16:9 framing, full image composition. Pale warm ivory carved sandstone outer arch frame around the absolute outer edges only: two thick carved vertical columns at leftmost and rightmost 12%, delicate scalloped Mughal arch rim along upper 20%, ruby/magenta bougainvillea and green leaves clustered at extreme top corners. Entire center 65% and bottom 75% MUST BE truly transparent, an open empty portal, no sky or courtyard or backing, no people, no ground. No clipping of important leaves except intentional image edge framing. Real material photograph, intricate tasteful stone carving, warm candlelit reflections, realistic botanical detail. No text, no labels, no watermark. Foreground cutout only, usable over separate photographic background."
+    },
+    {
+      "key": "meetup-background",
+      "prompt": "Edit the attached existing fictional wedding photograph into a clean background plate. Remove EVERY person: the seated woman, standing man, all guests in distance; also remove the sketchbook and camera. Reconstruct the empty pale carved sandstone bench, cushions, floor, courtyard and carved right wall naturally in their places. Preserve the exact original camera, architecture, ruby bougainvillea, garden, lighting, lanterns and color grading. Do not add foreground framing or new people. Photorealistic, crisp natural materials. Fill all removed regions seamlessly. No text, no lettering, no watermark. Landscape 16:9, full bleed. This will be behind a separate transparent cutout of the couple."
+    },
+    {
+      "key": "meetup-couple",
+      "prompt": "Precise subject extraction from the attached fictional photograph for layered website animation. Keep ONLY the same seated woman Moxali and standing man Meet together in their EXACT same poses and positions: she wears dark emerald and gold embroidered lehenga with magenta dupatta, he wears ivory kurta and burgundy embroidered koti and holds a camera. She is holding the open sketchbook between them. Preserve the EXACT original mid-20s fair Indian faces, smiles, skin texture, natural anatomy, hair, jewelry, hands, embroidery, fabric detail and image camera perspective. Include the cushion/stone seat directly supporting her and the immediate small lantern at left if needed to keep the seated silhouette physically complete. Remove ALL background architecture, plants, distant guests, sky, floor outside this supporting seat. Genuine transparent background, no backdrop, no shadow rectangle, no labels, no lettering, no watermark. Keep original landscape16:9 image registration and subject scale; do not center or enlarge them, leave left half mostly transparent as originally. No cartoon, no illustration, no repainting of faces. Full original figure bounds, no new clipping."
+    },
+    {
+      "key": "foreground-arch-mobile",
+      "prompt": "Recompose the attached photorealistic carved haveli portal foreground into a true PORTRAIT 9:16 mobile layer, on genuine transparent background. Keep the same pale sandstone carving, ruby bougainvillea and warm practical lantern mood. Two complete slender realistically proportioned stone columns occupy ONLY the outermost 12% at left and right; an elegant shallow scalloped arch spans the upper 16%, with flowers concentrated at the upper corners. Keep the central 70% and lower central region COMPLETELY TRANSPARENT, no wall, sky, people, floor, paper or shadow rectangle. Full tall columns from top corners to bottom corners, complete softly feathered natural silhouettes and fine photographic stone details, no abrupt rectangular crop through the inside of a column. NO lettering or watermark. Make a coherent portrait architectural frame, not a landscape frame stretched vertically."
+    }
+  ]
+}

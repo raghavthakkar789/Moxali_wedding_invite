@@ -162,3 +162,9 @@ The fictional photorealistic still images under `assets/film/` remain gallery, m
 The retired cartoon stage used original SVG geometry in `coded-art.mjs`. It is no longer loaded by the live site or included in its build. It includes shaded adult character designs with independent head, shoulder, elbow, leg, skirt and dupatta transforms; six fictional relatives; Jaipur-inspired arches and jaali patterns; a Ganesh altar, marigolds, crystal lanterns, ritual fire, train and garden elements. Gradients, embroidery patterns, glass highlights and scroll-driven lighting give the stage depth. The couple and family are stylized vector designs rather than photorealistic replicas of the old still references.
 
 The current photographic redesign uses the realistic still artwork directly, with intact human proportions and small camera transforms in `editorial-story.mjs`. `invitation.css` defines the new editorial presentation. No video, character warping or subscription is used. See `FILM-PRODUCTION.md` for the current direction.
+
+## Layered haveli opening
+
+Six new built-in image-generation assets live under `assets/opening/`: empty haveli court, carved double-door texture, transparent architectural foreground in landscape and portrait formats, clean meetup background, and a transparent realistic Moxali/Meet group with supporting seat. All editing references were the previously approved fictional local meetup artwork. Full prompts and generated source filenames are recorded in `assets/opening/prompts.json` and `sources.json`. Images were only converted to WebP after generation; no programmatic repainting or background removal was used.
+
+The architecture, doors, live paper and framed-image camera path are assembled in code. The realistic people retain their photographic pose while the subject layer moves independently of the background. No reference-reel artwork, watermark or video was embedded.
