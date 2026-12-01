@@ -21,6 +21,10 @@ export function createOpeningSequence({reduced,requestRender}){
  const view=shell.querySelector('.opening-view'),paper=shell.querySelector('.invitation-object'),messages=shell.querySelector('.paper-messages'),panel=shell.querySelector('.meetup-panel');
  const gate=shell.querySelector('.haveli-gate'),left=gate.querySelector('.leaf-left'),right=gate.querySelector('.leaf-right'),arch=shell.querySelector('.opening-arch'),court=shell.querySelector('.opening-court');
  const people=shell.querySelector('.meetup-people'),back=shell.querySelector('.meetup-back'),nav=shell.querySelector('.opening-navigation'),caption=shell.querySelector('.opening-caption'),bar=shell.querySelector('.opening-track i');
+ const film=document.createElement('div');film.className='opening-film';view.append(film);
+ const openingFilm=createFrameSequence(film,{...frameSequences.opening,focus:.5,onReady:()=>{shell.classList.add('has-cinematic-opening');requestRender();}});
+ const inscription=document.createElement('div');inscription.className='invitation-inscription';inscription.setAttribute('aria-hidden','true');inscription.innerHTML='<span>શુભ લગ્નનું આમંત્રણ</span><strong lang="en">Moxali <i>&</i> Meet</strong><b>✧</b><small lang="en">25 — 26 January</small>';film.append(inscription);
+ const filmCopy=document.createElement('div');filmCopy.className='opening-film-copy';view.append(filmCopy);
  const sequence=createFrameSequence(shell.querySelector('.meetup-pictures'),frameSequences.meetup);
  const next=document.querySelector('#journeys');let enabled=false,initialized=false,lastChapter=null,progress=0;
  const stages={doors:'હવેલીમાં આપનું સ્વાગત છે',invitation:'પ્રેમથી મોકલેલું આમંત્રણ','entering-meetup':'એક યાદમાં પધારો',meetup:'જ્યાંથી વાત શરૂ થઈ'};
@@ -35,7 +39,7 @@ export function createOpeningSequence({reduced,requestRender}){
   enabled=desired;shell.hidden=!enabled;html.classList.toggle('opening-sequence-enabled',enabled);
   if(enabled){
    originals.forEach(({node},i)=>{node.replaceChildren(copies[i]);node.className=i===0?'opening-cover':i===3?'opening-meetup-copy':'opening-chapter';node.inert=false;node.removeAttribute('aria-hidden');});
-   view.prepend(sources[0]);messages.append(sources[1],sources[2]);shell.querySelector('.meetup-copy-place').append(sources[3]);
+   view.prepend(sources[0]);(openingFilm.available?filmCopy:messages).append(sources[1],sources[2]);shell.querySelector('.meetup-copy-place').append(sources[3]);
    if(inOpening)at([0,.36,.51,.88][last]||0,{smooth:false});
   }else{
    originals.forEach(({node,classes,children})=>{node.replaceChildren(...children);node.className=classes;node.style.removeProperty('opacity');node.style.removeProperty('transform');node.inert=false;node.removeAttribute('aria-hidden');shell.before(node);});
@@ -51,6 +55,7 @@ export function createOpeningSequence({reduced,requestRender}){
   const rect=shell.getBoundingClientRect(),H=innerHeight,W=innerWidth;progress=phaseAtScroll();
   html.classList.toggle('opening-on',rect.bottom>H*.5&&rect.top<H);
   if(rect.bottom<0||rect.top>H)return;
+  if(openingFilm.available){openingFilm.render(progress);const seconds=progress*12,cover=Math.max(W/1280,H/720),zoom=Math.exp((seconds-5.5)*.43);inscription.style.left=(W/2)+'px';inscription.style.top=(H/2-90*cover*zoom)+'px';inscription.style.transform=`translate(-50%,-50%) scale(${cover*zoom})`;inscription.style.opacity=String(clamp((seconds-3.3)/.5)*clamp((6.8-seconds)/.5));}
   const f=openingFrame(progress),paperHeight=Math.min(H*.73,600),options={width:W,height:H,paperHeight},box=portalBounds(progress,options),origin=portalBounds(.36,options),offsetX=origin.x+origin.width/2-W/2,offsetY=origin.y+origin.height/2-H/2;
   shell.dataset.progress=progress.toFixed(6);shell.dataset.chapter=f.chapter;
   left.style.transform=`rotateY(${-f.doorAngle}deg)`;right.style.transform=`rotateY(${f.doorAngle}deg)`;
@@ -72,5 +77,5 @@ export function createOpeningSequence({reduced,requestRender}){
  for(const img of shell.querySelectorAll('img')){img.addEventListener('load',requestRender,{once:true});img.addEventListener('error',()=>{img.style.visibility='hidden';requestRender();},{once:true});}
  Promise.all([people.decode(),back.decode()]).then(()=>{panel.classList.add('layers-ready');requestRender();}).catch(()=>{panel.classList.add('uses-fallback');requestRender();});
  reduced.addEventListener('change',syncMode);syncMode();
- return{render,get enabled(){return enabled;},advance(){if(enabled)at(.34);else sources[1].scrollIntoView({behavior:'instant'});return Promise.resolve();}};
+ return{render,get enabled(){return enabled;},advance(){if(enabled)at(openingFilm.available ? .15 : .34);else sources[1].scrollIntoView({behavior:'instant'});return Promise.resolve();}};
 }

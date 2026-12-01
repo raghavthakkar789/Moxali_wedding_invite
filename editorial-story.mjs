@@ -36,8 +36,10 @@ export function initEditorialStory(){
  window.addEventListener('scroll',request,{passive:true});window.addEventListener('resize',request,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)request();});reduced.addEventListener('change',()=>{images.forEach(({image})=>{if(image)image.style.transform='none';});request();});
  if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo({top:0,behavior:'instant'});
- html.classList.remove('invitation-locked');
- function openInvitation(){return openingSequence.advance();}
+ if(!reduced.matches)html.classList.add('invitation-locked');
+ document.querySelector('.skip-link').addEventListener('click',()=>html.classList.remove('invitation-locked'));
+ reduced.addEventListener('change',()=>{if(reduced.matches)html.classList.remove('invitation-locked');});
+ function openInvitation(){html.classList.remove('invitation-locked');html.classList.add('invitation-opened');return openingSequence.advance();}
  html.classList.add('editorial-ready');window.__invitationAppReady=true;request();
  return{openInvitation};
 }
