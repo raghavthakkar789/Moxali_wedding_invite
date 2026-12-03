@@ -23,8 +23,9 @@ test('the demo has Gujarati text, English names, sample blessings and no guest c
   assert.match(html, /<html lang="gu"/); assert.match(html, /Moxali/); assert.match(html, /Meet/);
   assert.doesNotMatch(html, /RSVP|guest-count|dietary|dashboard/i);
   assert.doesNotMatch(app, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
-  assert.equal(blessings.length, 3); assert.equal(gallery.length, 3);
+  assert.equal(blessings.length, 3); assert.equal(gallery.length, 6);
 });
 test('all event and gallery artwork exists locally', async () => {
-  await Promise.all([...events, ...gallery].map(({ image }) => access(posterFor(image))));
+  await Promise.all(events.map(({image})=>access(posterFor(image))));
+  await Promise.all(gallery.map(({file})=>access(file)));
 });

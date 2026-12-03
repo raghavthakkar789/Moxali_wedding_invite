@@ -1,3 +1,5 @@
+import {photoMarkup} from './couple-photos.mjs';
+import {designGuestExperience} from './guest-design.mjs';
 import {prepareInvitation} from './refinement.mjs';
 import {initGuestFeatures,initSelfie} from './guest-features.mjs';
 import { initBilingual } from './bilingual.mjs';
@@ -23,12 +25,13 @@ document.querySelector('#event-sections').innerHTML = events.map((event, index) 
   </section>`).join('');
 
 document.querySelector('#gallery-grid').innerHTML = gallery.map((image, index) => `
-  <button type="button" class="gallery-card reveal" data-gallery-index="${index}" aria-label="તસવીર ખોલો: ${image.title}"><span class="gallery-picture clipped-art"><img src="${asset(image.image)}" alt="${image.caption}" width="1586" height="992" loading="lazy" decoding="async"><span class="gallery-open" aria-hidden="true">↗</span></span><span class="gallery-title">${image.title}</span><span class="gallery-caption">${image.caption}</span></button>`).join('');
+  <button type="button" class="gallery-card reveal" data-gallery-index="${index}" aria-label="તસવીર ખોલો: ${image.title}"><span class="gallery-picture clipped-art">${photoMarkup(image)}<span class="gallery-open" aria-hidden="true">↗</span></span><span class="gallery-title">${image.title}</span><span class="gallery-caption">${image.caption}</span></button>`).join('');
 
 document.querySelector('#blessing-grid').innerHTML = blessings.map(blessing => `
   <article class="blessing-card reveal"><span class="quote" aria-hidden="true">“</span><blockquote>${escapeHTML(blessing.text)}</blockquote><div class="blessing-author"><span class="blessing-initial" aria-hidden="true">${escapeHTML(blessing.initial)}</span><span>${escapeHTML(blessing.name)}</span></div></article>`).join('');
 
 prepareInvitation();
+designGuestExperience();
 const invitationExperience = initEditorialStory();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -85,8 +88,7 @@ function setGallery(index) {
   galleryIndex = (index + gallery.length) % gallery.length;
   const image = gallery[galleryIndex];
   const imageElement = document.querySelector('#gallery-image');
-  imageElement.src = asset(image.image);
-  imageElement.alt = image.caption;
+  imageElement.innerHTML = photoMarkup(image,{fit:'meet'});
   document.querySelector('#gallery-caption').textContent = image.title;
   document.querySelector('#gallery-description').textContent = image.caption;
 }

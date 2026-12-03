@@ -5,7 +5,7 @@ import { resolve, extname, sep } from 'node:path';
 import { byteRange } from './http-range.mjs';
 const root = resolve(process.env.SERVE_DIST === '1' ? 'dist' : '.');
 const port = Number(process.env.PORT || 4173);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.ogg': 'audio/ogg', '.mp4':'video/mp4','.webm':'video/webm','.png':'image/png','.jpg':'image/jpeg', '.json': 'application/json' };
+const types = { '.wasm':'application/wasm','.task':'application/octet-stream', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.ogg': 'audio/ogg', '.mp4':'video/mp4','.webm':'video/webm','.png':'image/png','.jpg':'image/jpeg', '.json': 'application/json' };
 const server = http.createServer(async (request, response) => {
  try {
   const pathname=decodeURIComponent(new URL(request.url,'http://localhost').pathname);

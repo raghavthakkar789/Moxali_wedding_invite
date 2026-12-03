@@ -1,9 +1,10 @@
 import {translations} from './translations.mjs';
-import {events} from './content.mjs';
+import {events,gallery} from './content.mjs';
 /** All three reading modes share authored copy; user-entered wishes are never translated. */
 export function initBilingual(){
  let mode='both';const known=new Set(),attributes=new Map();
  document.querySelectorAll('.story-line').forEach(p=>{const gu=[...p.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim(),en=p.querySelector('.en-echo')?.textContent.trim();if(gu&&en)translations[gu]=en;});
+ gallery.forEach(p=>{translations['તસવીર ખોલો: '+p.title]='Open photograph: '+(translations[p.title]||p.title);});
  events.forEach(e=>{translations['સ્ત્રીઓ: '+e.her]='For her: '+(translations[e.her]||e.her);translations['પુરુષો: '+e.him]='For him: '+(translations[e.him]||e.him);});
  const controls=document.createElement('div');controls.className='language-switch';controls.setAttribute('role','group');controls.setAttribute('aria-label','Invitation language');controls.innerHTML='<button type="button" data-language="gu" lang="gu">ગુ</button><button type="button" data-language="both">ગુ + EN</button><button type="button" data-language="en" lang="en">EN</button>';document.querySelector('.site-header').insertBefore(controls,document.querySelector('#music-toggle'));
  function match(value){const raw=value.trim();if(translations[raw])return{gu:raw,en:translations[raw],before:value.slice(0,value.indexOf(raw)),after:value.slice(value.indexOf(raw)+raw.length)};const core=raw.replace(/[\s↗↓↑→←＋+*⏸▶…]+$/gu,'');if(core&&translations[core])return{gu:core,en:translations[core],before:value.slice(0,value.indexOf(raw)),after:value.slice(value.indexOf(raw)+core.length)};return null;}

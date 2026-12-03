@@ -1,5 +1,6 @@
 """Locally reframe existing images for phones. No generation service or credits used."""
 from pathlib import Path
+import sys
 from PIL import Image,ImageFilter,ImageEnhance
 from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parents[1]/'assets'/'cinematic'
@@ -39,7 +40,11 @@ def convert(item):
   crop.save(target,quality=72,method=4)
 items=[]
 for name,points in FOCUS.items():
+ if len(sys.argv)>1 and name not in sys.argv[1:]:continue
  files=sorted((ROOT/name).glob('frame-*.webp'))
- for i,src in enumerate(files):items.append((src,interpolate(points,i/max(1,len(files)-1))))
+ for i,src in enumerate(files):
+  target=src.parent/'mobile'/src.name
+  if target.exists() and target.stat().st_mtime>=src.stat().st_mtime:continue
+  items.append((src,interpolate(points,i/max(1,len(files)-1))))
 with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(convert,items))
 print(f'Prepared {len(items)} portrait mobile frames at 720 × 1280.')

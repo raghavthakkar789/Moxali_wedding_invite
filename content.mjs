@@ -1,3 +1,4 @@
+import {couplePhotos} from './couple-photos.mjs';
 export const events = [
   {
     id: 'mandva', title: 'માંડવો અને ગણેશ સ્થાપના', subtitle: 'પરંપરાના રંગે, પરિવારના સંગે.',
@@ -25,11 +26,7 @@ export const events = [
   }
 ];
 
-export const gallery = [
-  { image: 'first-meeting', title: 'એક મુલાકાત, અનેક યાદો', caption: 'જયપુરના આંગણામાં શરૂ થયેલી વાતો.', position: 'center' },
-  { image: 'journey', title: 'ફરી મળવાની રાહમાં', caption: 'દરેક સફર અમને થોડાં વધુ નજીક લાવી.', position: 'center' },
-  { image: 'forever', title: 'આપણું નાનકડું વિશ્વ', caption: 'સાથે હોઈએ ત્યારે દરેક જગ્યા ઘર જેવી લાગે.', position: 'center' }
-];
+export const gallery = couplePhotos;
 
 export const blessings = [
   { name: 'કાવ્યા અને પરિવાર', initial: 'ક', text: 'તમારા જીવનમાં પ્રેમ, હાસ્ય અને ખુશીઓ હંમેશાં ખીલતાં રહે. નવા જીવનની ખૂબ ખૂબ શુભેચ્છાઓ!' },
