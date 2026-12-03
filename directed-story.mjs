@@ -27,7 +27,7 @@ export function createDirectedStory({reduced,requestRender}){
   plate.src=`assets/directed/${key}-family.webp`;people.src=`assets/directed/${key}-couple.webp`;
   Promise.all([plate.decode(),people.decode()]).then(()=>{item.ready=true;requestRender();}).catch(()=>{item.failed=true;requestRender();});return item;
  }
- const bottom=document.querySelector('.site-footer');
+ const bottom=document.querySelector('#selfie');
  function at(id,p=.24,{instant=false}={}){const top=shell.getBoundingClientRect().top+scrollY;window.scrollTo({top:top+(shell.offsetHeight-innerHeight)*chapterPosition(id,p),behavior:instant||reduced.matches?'instant':'smooth'});requestRender();}
  function sync(){
   const desired=!reduced.matches;if(initialized&&desired===enabled)return;
@@ -70,10 +70,10 @@ export function createDirectedStory({reduced,requestRender}){
   // These are persistent DOM slots; a scenery transition does not restart the subject's path.
   paint(slots[0],directedChapters[index].id,1-f.blend,f);if(directedChapters[index+1])paint(slots[1],directedChapters[index+1].id,f.blend,f);else slots[1].image.hidden=true;
   splash.style.opacity=f.splash;splash.style.transform=`scale(${.45+f.splash*1.25})`;splash.hidden=f.splash<.001;
-  bar.style.transform=`scaleX(${p})`;button.disabled=index===maps.length-1;
-  if(last!==index){label.textContent=`${String(index+5).padStart(2,'0')} / 16`;last=index;}
+  bar.style.transform=`scaleX(${p})`;button.disabled=false;button.dataset.last=String(index===maps.length-1);
+  if(last!==index){label.textContent=`${String(index+1).padStart(2,'0')} / ${maps.length}`;last=index;}
  }
- button.addEventListener('click',()=>{const scene=maps[index],f=storyFrame(Math.max(0,Math.min(1,-shell.getBoundingClientRect().top/(shell.offsetHeight-innerHeight))));if(innerWidth<=760&&scene.cards.length>1&&f.card(scene.cards.length)<scene.cards.length-1)at(directedChapters[index].id,.08+(f.card(scene.cards.length)+1.5)/scene.cards.length*.78);else at(directedChapters[Math.min(index+1,maps.length-1)].id);});
+ button.addEventListener('click',()=>{if(index===maps.length-1){document.querySelector('#selfie').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});return;}const scene=maps[index],f=storyFrame(Math.max(0,Math.min(1,-shell.getBoundingClientRect().top/(shell.offsetHeight-innerHeight))));if(innerWidth<=760&&scene.cards.length>1&&f.card(scene.cards.length)<scene.cards.length-1)at(directedChapters[index].id,.08+(f.card(scene.cards.length)+1.5)/scene.cards.length*.78);else at(directedChapters[Math.min(index+1,maps.length-1)].id);});
  document.addEventListener('click',event=>{const a=event.target.closest('a[href^="#"]');if(!a||!enabled)return;const chapter=directedChapters.find(c=>'#'+c.id===a.getAttribute('href'));if(chapter){event.preventDefault();at(chapter.id);}});
  reduced.addEventListener('change',sync);sync();
  return{render};

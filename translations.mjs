@@ -1,5 +1,13 @@
 /** Human-authored English alongside the original Gujarati invitation copy. */
 export const translations={
+'આપ પધારશો,':'Your presence makes','તો પ્રસંગ દીપી ઊઠશે.':'our celebration complete.',
+'બે હૃદયનો સાથ,':'Two hearts together,','આપ સૌના આશીર્વાદ.':'held in your blessings.',
+'હવે ઉજવણી,':'Now we celebrate,','આપની સાથે.':'with you.',
+'આપનું સ્મિત,':'Your smile,','અમારી યાદગીરી.':'our keepsake.',
+'આપના શબ્દો,':'Your words,','અમારી અમૂલ્ય યાદો.':'our treasured memories.',
+'આપણી વાર્તાની':'A little glimpse','થોડી ઝલક.':'of our story.',
+'પ્રસંગો અને':'Celebrations and','પધારવાની વિગતો.':'details for your visit.',
+'આપ પધારજો,':'Come with love,','ખુશીઓ લઈને.':'and make our joy complete.',
 'આગળનો અધ્યાય':'Next chapter','ઉજવણીની વિગતો જુઓ':'Explore the celebrations','પ્રેમથી લખાયેલી એક વાર્તા':'A story written in love','સંગીત':'Music','સંગીત બંધ કરો':'Mute music','શુભ લગ્નનું આમંત્રણ':'A wedding invitation',
 'એક મુલાકાતથી જીવનભરના સાથ સુધી.':'From one meeting to a lifetime together.','અમારી વાર્તામાં આપનું સ્વાગત છે.':'Welcome to our story.','આમંત્રણ ખોલો':'Open the invitation','પ્રેમ, પરિવાર અને આપણે.':'Love, family and us.','વાર્તાની શરૂઆત':'Our story begins',
 '૦૧ / એક નવી શરૂઆત':'01 / A new beginning','અમારી ખુશીમાં,':'In our happiness,','આપનો સાથ.':'your presence.','કેટલીક વાર્તાઓ મળવાથી શરૂ થાય છે.':'Some stories begin with a meeting.','અમારી વાર્તા, સાથે આગળ વધવાથી.':'Ours grew with every step together.',

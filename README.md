@@ -1,12 +1,32 @@
-# Moxali & Meet — photographic wedding invitation
+# Moxali & Meet — cinematic wedding invitation
 
-A complete visual remake with realistic fictional imagery, oversized editorial typography, ivory and deep emerald surfaces, a ruby wedding chapter and a natural scrolling layout. The approved Gujarati story, English couple names and fixed event details remain.
+A mobile-first Gujarati / bilingual invitation in emerald green, warm ivory and muted gold. It uses previously created photographic footage as scroll-controlled WebP frames; no new media generation is required.
 
-The cartoon character stage and earlier slide presentation are no longer loaded or built. The new opening uses a single sticky camera scene and separate realistic artwork layers; the later site retains native editorial scrolling. Character proportions and faces remain intact in the original photographs. Scroll-bound photographic camera motion is now accompanied by a WebGL CGI effects layer: curved 3D petals, perspective projection, surface lighting, atmospheric light shafts and lens glow. Pointer movement adds restrained perspective response. No independent human limb animation, generated video, subscription or API is used.
+## Current experience
+
+- Fully framed haveli doors and a seal-style opening button. A deliberate opening motion leads to a single warm-ivory welcome card; its text moves with the card instead of floating over the footage.
+- Meetup, journeys, memories, commitment, celebration introduction and four wedding-event scenes. The event scenes show only one brief story caption, leaving the performance visible.
+- The original Haldi powder transition is retained. The additional pasted splash overlay is disabled.
+- After the wedding: selfie point → wishes board and form → horizontal pre-wedding gallery → event details → venues → closing.
+- Five local selfie frames (wedding, Mandvo, Sangeet, Haldi and classic), camera capture, upload fallback and PNG download. Images remain on the device. Camera tracks stop after capture, when leaving the section and when the page is hidden.
+- Right-moving paper-note wishes and a left-moving photo gallery, with pause/interaction controls and reduced-motion support.
+- Wishes require name and message; relationship to the bride is optional. Demo messages are added only to the current page, without a database, network submission or persistent storage.
+- Event details contain wardrobe guidance, working venue links and downloadable all-day calendar events.
+- The navbar counts down to the wedding date: **26 January 2027, 00:00 India time**. This is the start of the date, not a claimed ceremony time.
+- Gujarati-only and Gujarati-first bilingual modes. There is no English-only mode.
+
+| Event | Date | Period | Venue |
+| --- | --- | --- | --- |
+| Mandvo / Ganesh Sthapna | 25 January 2027 | Morning | SRK Resort |
+| Sangeet | 25 January 2027 | Evening | SRK Resort |
+| Haldi / Carnival | 26 January 2027 | Morning | Fern |
+| Wedding | 26 January 2027 | Evening | SRK Resort |
+
+Confirmed Maps links and date configuration live in `event-config.mjs`. The garden-haveli story is fictional artwork; the real venue links supplied by the client point to Anjar, Gujarat.
 
 ## Run and build
 
-Requires Node.js 18 or newer; no installation is needed.
+Node.js 18+; no package installation is required.
 
 ```sh
 npm start
@@ -15,46 +35,17 @@ npm test
 npm run build
 ```
 
-Open http://127.0.0.1:4173. Use `PORT` for another port. The static build is in `dist/`; `SERVE_DIST=1 npm start` previews it. No production hosting is configured.
+The default preview is http://127.0.0.1:4173. Set `PORT=4175` for the usual local preview. Static files are built into `dist/`. No production hosting is configured by this repository.
 
-## Design and behavior
+## Main files
 
-- A new scroll-controlled opening: textured 3D haveli doors → live invitation reveal → camera enters a framed, layered realistic meetup. Scrolling controls the entire opening; the button advances to its reading hold. A keyboard skip link reaches event details. See `OPENING-SEQUENCE.md`.
-- Normal document scrolling, generous spacing, large photographic story sections and alternating light/dark compositions.
-- The same 16 chapters: invitation, couple, family welcome, meetup, journeys, memories, forever, celebrations, Mandvo, Sangeet, Haldi, wedding, venues, gallery, blessings and closing.
-- GPU-rendered effects are clipped to photographic panels, kept clear of copy and controls, and hidden over dialogs. Reduced motion disables effects. Browsers without WebGL retain the complete photographic invitation.
-- Persistent music control, thin reading progress indicator, responsive portrait crops and accessible reduced-motion behavior.
-- Four event layouts with native wardrobe disclosures, fixed dates and venue labels, plus demo map and calendar notices.
-- Working photo viewer and dummy blessings form. Guest input is never submitted, saved or added to the sample guestbook.
+- `refinement.mjs`: curated story copy, native guest sections and event detail layout.
+- `emerald-ivory.css`: current theme, typography, responsive spacing and horizontal tracks.
+- `guest-features.mjs`: selfie frames, camera lifecycle, page-only wishes, gallery controls, calendar downloads and countdown.
+- `event-config.mjs`: confirmed date, venue links and calendar/date helpers.
+- `opening-sequence.mjs`: framed doors, opening motion, unified welcome card and meetup.
+- `directed-story.mjs` / `story-direction.mjs`: cinematic story stage ending at the wedding scene.
+- `scroll-frames.mjs` / `frame-sequences.mjs`: bounded frame decoding and responsive playback.
+- `app.mjs` / `bilingual.mjs` / `translations.mjs`: content boot, gallery, music and Gujarati-first language display.
 
-| Function | Date | Period | Venue |
-| --- | --- | --- | --- |
-| Mandvo / Ganesh Sthapna | 25 January | Morning | SRK Resort |
-| Sangeet — Glitz & Glam | 25 January | Evening | SRK Resort |
-| Haldi / Carnival | 26 January | Morning | Fern |
-| Wedding | 26 January | Evening | SRK Resort |
-
-No year, exact times, map address or real venue photographs are invented. All couple and family imagery is fictional demo artwork. No RSVP, guest tracking, backend, real-time features or family audio is included.
-
-## Active runtime
-
-- `index.html`: authored content and source chapters.
-- `opening-sequence.mjs` / `opening-math.mjs` / `opening-sequence.css`: the connected doors, invitation, frame entry and meetup stage.
-- `assets/opening/`: six new layered photographic assets, including transparent couple/arch layers and portrait foreground art.
-- `invitation.css`: the complete responsive design, independent of older style sheets.
-- `editorial-story.mjs`: native scroll, bounded photographic movement, opening lock, reading progress and reduced motion.
-- `cinematic-effects.mjs`: procedural curved petal geometry, surface-lighting shaders, perspective and optical atmosphere; no downloaded 3D library or media service.
-- `app.mjs` / `content.mjs`: event rendering, gallery, blessings and optional music.
-- `film-manifest.mjs`: local still artwork paths.
-
-Earlier scene engines remain in source history for reference and existing tests, but are not imported by the live site or copied into the production build. See `ARTWORK.md` and `assets/film/prompts.json` for the still image provenance.
-
-## Bilingual and cinematic frame workflow
-
-The invitation now offers Both, English and Gujarati controls. Both mode combines English headings with Gujarati story copy and Gujarati heading subtitles in the editorial sections. `translations.mjs` supplies English copy, including events, attire, gallery, guestbook and dynamic notices.
-
-`scroll-frames.mjs` provides scroll-to-image-frame playback with a bounded image cache. It is prepared but no new cinematic footage has been generated or installed. `frame-sequences.mjs` stays empty until approved frames are available; the current layered opening remains the active presentation. See `CINEMATIC-FRAMES.md` for the production status and shot order.
-
-## Garba Experience motion reference
-
-The main story now continues after the haveli opening in a connected full-screen scroll stage. Separate realistic couple/scenery layers, shared subject movement, overlapping transitions, the Mandvo camera push and Haldi splash follow the motion language of the live Garba Experience reference. Source order and bilingual content remain. See `MOTION-REFERENCE.md` for scope, original assets and verification; no reference artwork or code is copied.
+The invitation has no RSVP or attendance collection. WhatsApp broadcasting is a separate idea currently on hold. See `CINEMATIC-INVITATION.md` for existing-footage provenance and portrait composition details. Earlier animation engines remain for reference; the production build copies only the active modules.

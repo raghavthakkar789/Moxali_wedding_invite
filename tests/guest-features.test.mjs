@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {calendarFile,mapsUrl,remainingTime,weddingConfig} from '../event-config.mjs';
+import {events} from '../content.mjs';
+test('calendar exports use correct exclusive next-day dates and escape event text',()=>{const first=calendarFile(events[0],2027),last=calendarFile(events[3],2027);assert.match(first,/DTSTART;VALUE=DATE:20270125\r\nDTEND;VALUE=DATE:20270126/);assert.match(last,/DTSTART;VALUE=DATE:20270126\r\nDTEND;VALUE=DATE:20270127/);assert.match(last,/LOCATION:SRK Resort/);assert.throws(()=>calendarFile(events[0],NaN));assert.match(calendarFile({...events[0],title:'Hello, family; friends\nWelcome'},2027),/Hello\\, family\\; friends\\nWelcome/);});
+test('confirmed maps pins and wedding-date countdown are used without a guessed ceremony time',()=>{assert.equal(weddingConfig.year,2027);assert.match(mapsUrl('Fern'),/nwezNiYcrc28zr8K8/);assert.match(mapsUrl('SRK Resort'),/qE7Zah4aeAvM6wj66/);assert.match(mapsUrl('Another venue'),/query=Another%20venue/);assert.deepEqual(remainingTime('2027-01-26T00:00:00+05:30',Date.parse('2027-01-24T22:58:59+05:30')),{days:1,hours:1,minutes:1,seconds:1});assert.deepEqual(remainingTime('2027-01-26T00:00:00+05:30',Date.parse('2027-01-27T00:00:00+05:30')),{days:0,hours:0,minutes:0,seconds:0});assert.equal(remainingTime(null),null);});

@@ -1,3 +1,5 @@
+import {prepareInvitation} from './refinement.mjs';
+import {initGuestFeatures,initSelfie} from './guest-features.mjs';
 import { initBilingual } from './bilingual.mjs';
 import { events, gallery, blessings } from './content.mjs';
 import { initEditorialStory } from './editorial-story.mjs';
@@ -26,6 +28,7 @@ document.querySelector('#gallery-grid').innerHTML = gallery.map((image, index) =
 document.querySelector('#blessing-grid').innerHTML = blessings.map(blessing => `
   <article class="blessing-card reveal"><span class="quote" aria-hidden="true">“</span><blockquote>${escapeHTML(blessing.text)}</blockquote><div class="blessing-author"><span class="blessing-initial" aria-hidden="true">${escapeHTML(blessing.initial)}</span><span>${escapeHTML(blessing.name)}</span></div></article>`).join('');
 
+prepareInvitation();
 const invitationExperience = initEditorialStory();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,16 +58,7 @@ const showToast = text => {
   toast.classList.add('is-shown');
   toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 5000);
 };
-document.addEventListener('click', event => {
-  const button = event.target.closest('[data-demo]');
-  if (!button) return;
-  showToast(button.dataset.demo === 'map'
-    ? 'આ નમૂનામાં નકશો માત્ર પ્રદર્શન માટે છે. સંપૂર્ણ આમંત્રણમાં સ્થળ ખુલશે.'
-    : 'આ નમૂનામાં કૅલેન્ડર માત્ર પ્રદર્શન માટે છે. સંપૂર્ણ આમંત્રણમાં તારીખ ઉમેરી શકાશે.');
-});
-
 const galleryDialog = document.querySelector('#gallery-dialog');
-const blessingDialog = document.querySelector('#blessing-dialog');
 let previousFocus = null;
 const openDialog = dialog => {
   previousFocus = document.activeElement;
@@ -72,7 +66,7 @@ const openDialog = dialog => {
   document.body.classList.add('dialog-open');
 };
 const closeDialog = dialog => dialog.close();
-for (const dialog of [galleryDialog, blessingDialog]) {
+for (const dialog of [galleryDialog]) {
   dialog.addEventListener('close', () => {
     document.body.classList.remove('dialog-open');
     previousFocus?.focus({ preventScroll: true });
@@ -111,23 +105,6 @@ galleryDialog.addEventListener('keydown', event => {
   }
 });
 
-const blessingForm = document.querySelector('#blessing-form');
-document.querySelector('#write-blessing').addEventListener('click', () => {
-  blessingForm.reset();
-  blessingForm.hidden = false;
-  document.querySelector('#blessing-success').hidden = true;
-  openDialog(blessingDialog);
-  document.querySelector('#guest-name').focus();
-});
-blessingForm.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!blessingForm.reportValidity()) return;
-  // Intentionally a visual simulation: do not save, transmit or add guest input to the page.
-  blessingForm.hidden = true;
-  document.querySelector('#blessing-success').hidden = false;
-  document.querySelector('#blessing-success button').focus();
-});
-
 const audio = document.querySelector('#background-music');
 const musicToggle = document.querySelector('#music-toggle');
 const setMusicUI = playing => {
@@ -145,4 +122,6 @@ audio.addEventListener('play', () => setMusicUI(true));
 audio.addEventListener('pause', () => setMusicUI(false));
 audio.addEventListener('error', () => setMusicUI(false));
 
+initGuestFeatures();
+initSelfie();
 initBilingual();

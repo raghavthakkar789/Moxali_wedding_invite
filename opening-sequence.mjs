@@ -23,8 +23,7 @@ export function createOpeningSequence({reduced,requestRender}){
  const people=shell.querySelector('.meetup-people'),back=shell.querySelector('.meetup-back'),nav=shell.querySelector('.opening-navigation'),caption=shell.querySelector('.opening-caption'),bar=shell.querySelector('.opening-track i');
  const film=document.createElement('div');film.className='opening-film';view.append(film);
  const openingFilm=createFrameSequence(film,{...frameSequences.opening,focus:.5,onReady:()=>{shell.classList.add('has-cinematic-opening');requestRender();}});
- const inscription=document.createElement('div');inscription.className='invitation-inscription';inscription.setAttribute('aria-hidden','true');inscription.innerHTML='<span>શુભ લગ્નનું આમંત્રણ</span><strong lang="en">Moxali <i>&</i> Meet</strong><b>✧</b><small lang="en">25 — 26 January</small>';film.append(inscription);
- const filmCopy=document.createElement('div');filmCopy.className='opening-film-copy';view.append(filmCopy);
+ const filmCopy=document.createElement('div');filmCopy.className='opening-film-copy welcome-stage';filmCopy.innerHTML='<div class="welcome-paper"><span class="welcome-flower" aria-hidden="true">✧</span><p class="welcome-names" lang="en">Moxali <i>&</i> Meet</p><div class="welcome-messages"></div><p class="welcome-date" lang="en">25 — 26 January 2027</p></div>';view.append(filmCopy);
  const sequence=createFrameSequence(shell.querySelector('.meetup-pictures'),frameSequences.meetup);
  const next=document.querySelector('#journeys');let enabled=false,initialized=false,lastChapter=null,progress=0;
  const stages={doors:'હવેલીમાં આપનું સ્વાગત છે',invitation:'પ્રેમથી મોકલેલું આમંત્રણ','entering-meetup':'એક યાદમાં પધારો',meetup:'જ્યાંથી વાત શરૂ થઈ'};
@@ -39,23 +38,25 @@ export function createOpeningSequence({reduced,requestRender}){
   enabled=desired;shell.hidden=!enabled;html.classList.toggle('opening-sequence-enabled',enabled);
   if(enabled){
    originals.forEach(({node},i)=>{node.replaceChildren(copies[i]);node.className=i===0?'opening-cover':i===3?'opening-meetup-copy':'opening-chapter';node.inert=false;node.removeAttribute('aria-hidden');});
-   view.prepend(sources[0]);(openingFilm.available?filmCopy:messages).append(sources[1],sources[2]);shell.querySelector('.meetup-copy-place').append(sources[3]);
+   view.prepend(sources[0]);(openingFilm.available?filmCopy.querySelector('.welcome-messages'):messages).append(sources[1],sources[2]);shell.querySelector('.meetup-copy-place').append(sources[3]);
    if(inOpening)at([0,.36,.51,.88][last]||0,{smooth:false});
   }else{
-   originals.forEach(({node,classes,children})=>{node.replaceChildren(...children);node.className=classes;node.style.removeProperty('opacity');node.style.removeProperty('transform');node.inert=false;node.removeAttribute('aria-hidden');shell.before(node);});
+   originals.forEach(({node,classes,children})=>{node.replaceChildren(...children);node.className=classes;node.style.removeProperty('opacity');node.style.removeProperty('transform');node.style.removeProperty('visibility');node.inert=false;node.removeAttribute('aria-hidden');shell.before(node);});
    html.classList.remove('opening-on');
    if(inOpening){const index=last<.29?0:last<.44?1:last<.68?2:3;sources[index].scrollIntoView({behavior:'instant'});}
   }
   if(initialized&&!inOpening)window.scrollBy({top:anchor().getBoundingClientRect().top-before,behavior:'instant'});
   initialized=true;lastChapter=null;requestRender();
  }
- function visibility(node,visible){node.inert=!visible;node.setAttribute('aria-hidden',String(!visible));}
+ function visibility(node,visible){if(!visible&&node.contains(document.activeElement))document.activeElement.blur();node.inert=!visible;node.setAttribute('aria-hidden',String(!visible));}
  function render(){
   if(!enabled)return;
   const rect=shell.getBoundingClientRect(),H=innerHeight,W=innerWidth;progress=phaseAtScroll();
   html.classList.toggle('opening-on',rect.bottom>H*.5&&rect.top<H);
   if(rect.bottom<0||rect.top>H)return;
-  if(openingFilm.available){openingFilm.render(progress);const seconds=progress*12,cover=Math.max(W/1280,H/720),zoom=Math.exp((seconds-5.5)*.43);inscription.style.left=(W/2)+'px';inscription.style.top=(H/2-90*cover*zoom)+'px';inscription.style.transform=`translate(-50%,-50%) scale(${cover*zoom})`;inscription.style.opacity=String(clamp((seconds-3.3)/.5)*clamp((6.8-seconds)/.5));}
+  if(openingFilm.available){openingFilm.render(progress);film.style.opacity=String(clamp((progress-.17)/.10));}
+  shell.dataset.stage=progress<.28?'doors':progress<.70?'welcome':'story';
+  const welcome=clamp((progress-.27)/.06)*(1-clamp((progress-.62)/.10));filmCopy.style.opacity=welcome;filmCopy.style.visibility=welcome>.001?'visible':'hidden';filmCopy.querySelector('.welcome-paper').style.transform=`scale(${1+clamp((progress-.62)/.1)*.35})`;
   const f=openingFrame(progress),paperHeight=Math.min(H*.73,600),options={width:W,height:H,paperHeight},box=portalBounds(progress,options),origin=portalBounds(.36,options),offsetX=origin.x+origin.width/2-W/2,offsetY=origin.y+origin.height/2-H/2;
   shell.dataset.progress=progress.toFixed(6);shell.dataset.chapter=f.chapter;
   left.style.transform=`rotateY(${-f.doorAngle}deg)`;right.style.transform=`rotateY(${f.doorAngle}deg)`;
@@ -69,6 +70,7 @@ export function createOpeningSequence({reduced,requestRender}){
   panel.style.setProperty('--meetup-reveal',f.travel);panel.style.setProperty('--meetup-copy',f.meetupCopy);
   sources[0].style.opacity=f.coverOpacity;sources[1].style.opacity=f.welcomeOpacity;sources[2].style.opacity=f.familyOpacity;sources[3].style.opacity=f.meetupCopy;
   visibility(sources[0],f.coverOpacity>.55);visibility(sources[1],progress>=.29&&progress<.445);visibility(sources[2],progress>=.445&&progress<.68);visibility(sources[3],progress>=.84);
+  if(openingFilm.available){sources[1].style.opacity='1';sources[2].style.opacity='0';sources[2].style.visibility='hidden';visibility(sources[1],welcome>.1);visibility(sources[2],false);}
   bar.style.transform=`scaleX(${progress})`;nav.style.opacity=rect.bottom<H?Math.max(0,rect.bottom/H):1;
   if(lastChapter!==f.chapter){caption.textContent=stages[f.chapter];shell.querySelector('.opening-announcement').textContent=stages[f.chapter];lastChapter=f.chapter;}
  }
@@ -77,5 +79,5 @@ export function createOpeningSequence({reduced,requestRender}){
  for(const img of shell.querySelectorAll('img')){img.addEventListener('load',requestRender,{once:true});img.addEventListener('error',()=>{img.style.visibility='hidden';requestRender();},{once:true});}
  Promise.all([people.decode(),back.decode()]).then(()=>{panel.classList.add('layers-ready');requestRender();}).catch(()=>{panel.classList.add('uses-fallback');requestRender();});
  reduced.addEventListener('change',syncMode);syncMode();
- return{render,get enabled(){return enabled;},advance(){if(enabled)at(openingFilm.available ? .15 : .34);else sources[1].scrollIntoView({behavior:'instant'});return Promise.resolve();}};
+ return{render,get enabled(){return enabled;},advance(){if(!enabled){sources[1].scrollIntoView({behavior:'instant'});return Promise.resolve();}html.classList.add('invitation-opening');const start=performance.now(),from=scrollY,top=shell.getBoundingClientRect().top+scrollY,to=top+(shell.offsetHeight-innerHeight)*.34;return new Promise(resolve=>{function animate(now){const t=Math.min(1,(now-start)/1600),ease=t*t*(3-2*t);window.scrollTo({top:from+(to-from)*ease,behavior:'instant'});requestRender();if(t<1)requestAnimationFrame(animate);else{html.classList.remove('invitation-opening');resolve();}}requestAnimationFrame(animate);});}};
 }
