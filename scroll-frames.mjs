@@ -1,6 +1,6 @@
 export const frameIndex=(progress,count)=>Math.round(Math.max(0,Math.min(1,Number.isFinite(progress)?progress:0))*Math.max(0,count-1));
 /** Scroll is the only playback clock. Decode a bounded window; paint nearest ready while seeking. */
-export function createFrameSequence(target,{frames=[],mobileFrames=[],focus=.65,onReady=()=>{}}={}){
+export function createFrameSequence(target,{frames=[],mobileFrames=[],focus=.65,onReady=()=>{},onFrame=()=>{}}={}){
  const desktopFrames=frames;
  const chooseFrames=()=>mobileFrames.length&&innerWidth<=760&&innerHeight>innerWidth?mobileFrames:desktopFrames;
  frames=chooseFrames();target.dataset.mediaFormat=frames===mobileFrames?'portrait':'landscape';
@@ -18,6 +18,7 @@ export function createFrameSequence(target,{frames=[],mobileFrames=[],focus=.65,
   if(resized){canvas.width=cw;canvas.height=ch;}
   const scale=Math.max(cw/item.image.naturalWidth,ch/item.image.naturalHeight),iw=item.image.naturalWidth*scale,ih=item.image.naturalHeight*scale;
   context.drawImage(item.image,(cw-iw)*(item.image.naturalWidth<item.image.naturalHeight?.5:innerWidth<761?focus:.5),(ch-ih)*.5,iw,ih);painted=index;canvas.hidden=false;canvas.dataset.frame=String(index);target.dataset.frameState='ready';
+  onFrame({index,width:w,height:h,mobile:frames===mobileFrames});
   if(!notified){notified=true;onReady();}
  }
  function pump(){while(active<4&&queue.length){const index=queue.shift();if(cache.has(index))continue;active++;const image=new Image(),item={image,ready:false};cache.set(index,item);image.decoding='async';image.src=frames[index];image.decode().then(()=>{if(cache.get(index)===item){item.ready=true;paint();}}).catch(()=>{cache.delete(index);target.dataset.frameState=notified?'ready':'fallback';}).finally(()=>{active--;pump();});}}

@@ -4,16 +4,16 @@ A mobile-first Gujarati / bilingual invitation in emerald green, warm ivory and 
 
 ## Current experience
 
-- Fully framed haveli doors and a seal-style opening button. A deliberate opening motion leads to a single warm-ivory welcome card; its text moves with the card instead of floating over the footage.
+- Fully framed haveli doors and a seal-style opening button. A deliberate opening motion leads to the invitation already standing in the footage. Transparent printed text is registered to measured paper coordinates and follows the actual displayed image frame, including portrait reframing. There is no separate welcome-card panel.
 - Meetup, journeys, memories, commitment, celebration introduction and four wedding-event scenes. The event scenes show only one brief story caption, leaving the performance visible.
-- The original Haldi powder transition is retained. The additional pasted splash overlay is disabled.
+- The celebration introduction uses direct typography over clear footage, without a tinted card, border or backdrop blur. The original Haldi powder transition is retained. The additional pasted splash overlay is disabled.
 - After the wedding: selfie point → wishes board and form → horizontal pre-wedding gallery → event details → venues → closing.
 - Five local selfie frames (wedding, Mandvo, Sangeet, Haldi and classic), camera capture, upload fallback and PNG download. Images remain on the device. Camera tracks stop after capture, when leaving the section and when the page is hidden.
 - Right-moving paper-note wishes and a left-moving photo gallery, with pause/interaction controls and reduced-motion support.
 - Wishes require name and message; relationship to the bride is optional. Demo messages are added only to the current page, without a database, network submission or persistent storage.
 - Event details contain wardrobe guidance, working venue links and downloadable all-day calendar events.
 - The navbar counts down to the wedding date: **26 January 2027, 00:00 India time**. This is the start of the date, not a claimed ceremony time.
-- Gujarati-only and Gujarati-first bilingual modes. There is no English-only mode.
+- Gujarati-only, Gujarati-first bilingual and complete English reading modes, including dynamic labels and local selfie export copy.
 
 | Event | Date | Period | Venue |
 | --- | --- | --- | --- |
@@ -43,7 +43,8 @@ The default preview is http://127.0.0.1:4173. Set `PORT=4175` for the usual loca
 - `emerald-ivory.css`: current theme, typography, responsive spacing and horizontal tracks.
 - `guest-features.mjs`: selfie frames, camera lifecycle, page-only wishes, gallery controls, calendar downloads and countdown.
 - `event-config.mjs`: confirmed date, venue links and calendar/date helpers.
-- `opening-sequence.mjs`: framed doors, opening motion, unified welcome card and meetup.
+- `opening-sequence.mjs`: centred door title/button, opening motion, registered paper text and meetup.
+- `card-projection.mjs` / `card-tracking.mjs`: paper measurements, portrait/landscape registration and plane projection. `scripts/track-opening-card.py` rebuilds measurements from the existing opening frames (local Python/Pillow/NumPy/SciPy tooling only; not a production dependency).
 - `directed-story.mjs` / `story-direction.mjs`: cinematic story stage ending at the wedding scene.
 - `scroll-frames.mjs` / `frame-sequences.mjs`: bounded frame decoding and responsive playback.
 - `app.mjs` / `bilingual.mjs` / `translations.mjs`: content boot, gallery, music and Gujarati-first language display.

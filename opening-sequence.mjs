@@ -1,3 +1,4 @@
+import {trackedCard,projectCard,quadMatrix} from './card-projection.mjs';
 import { createFrameSequence } from './scroll-frames.mjs';
 import { frameSequences } from './frame-sequences.mjs';
 import { openingFrame,portalBounds } from './opening-math.mjs';
@@ -22,8 +23,10 @@ export function createOpeningSequence({reduced,requestRender}){
  const gate=shell.querySelector('.haveli-gate'),left=gate.querySelector('.leaf-left'),right=gate.querySelector('.leaf-right'),arch=shell.querySelector('.opening-arch'),court=shell.querySelector('.opening-court');
  const people=shell.querySelector('.meetup-people'),back=shell.querySelector('.meetup-back'),nav=shell.querySelector('.opening-navigation'),caption=shell.querySelector('.opening-caption'),bar=shell.querySelector('.opening-track i');
  const film=document.createElement('div');film.className='opening-film';view.append(film);
- const openingFilm=createFrameSequence(film,{...frameSequences.opening,focus:.5,onReady:()=>{shell.classList.add('has-cinematic-opening');requestRender();}});
- const filmCopy=document.createElement('div');filmCopy.className='opening-film-copy welcome-stage';filmCopy.innerHTML='<div class="welcome-paper"><span class="welcome-flower" aria-hidden="true">✧</span><p class="welcome-names" lang="en">Moxali <i>&</i> Meet</p><div class="welcome-messages"></div><p class="welcome-date" lang="en">25 — 26 January 2027</p></div>';view.append(filmCopy);
+ let registerCard=()=>{};
+ const openingFilm=createFrameSequence(film,{...frameSequences.opening,focus:.5,onFrame:frame=>registerCard(frame),onReady:()=>{shell.classList.add('has-cinematic-opening');requestRender();}});
+ const filmCopy=document.createElement('div');filmCopy.className='card-registration';filmCopy.hidden=true;filmCopy.innerHTML='<div class="card-ink"><span class="ink-ornament" aria-hidden="true">✧</span><p class="ink-eyebrow">શુભ લગ્નનું આમંત્રણ</p><p class="ink-names" lang="en">Moxali <i>&</i> Meet</p><h2>પ્રેમથી પધારજો.</h2><p class="ink-welcome">આપના પ્રેમ અને આશીર્વાદ સાથે<br>અમારા નવા અધ્યાયની શરૂઆત.</p><p class="ink-date" lang="en">25 — 26 January 2027</p></div><div class="card-source-copy sr-only"></div>';view.append(filmCopy);
+ registerCard=({index,width,height,mobile})=>{const quad=trackedCard(index);filmCopy.hidden=!quad;if(!quad)return;const points=projectCard(quad,{width,height,mobile,frame:index});filmCopy.querySelector('.card-ink').style.transform=`matrix3d(${quadMatrix(points).join(',')})`;filmCopy.dataset.frame=String(index);};
  const sequence=createFrameSequence(shell.querySelector('.meetup-pictures'),frameSequences.meetup);
  const next=document.querySelector('#journeys');let enabled=false,initialized=false,lastChapter=null,progress=0;
  const stages={doors:'હવેલીમાં આપનું સ્વાગત છે',invitation:'પ્રેમથી મોકલેલું આમંત્રણ','entering-meetup':'એક યાદમાં પધારો',meetup:'જ્યાંથી વાત શરૂ થઈ'};
@@ -38,7 +41,7 @@ export function createOpeningSequence({reduced,requestRender}){
   enabled=desired;shell.hidden=!enabled;html.classList.toggle('opening-sequence-enabled',enabled);
   if(enabled){
    originals.forEach(({node},i)=>{node.replaceChildren(copies[i]);node.className=i===0?'opening-cover':i===3?'opening-meetup-copy':'opening-chapter';node.inert=false;node.removeAttribute('aria-hidden');});
-   view.prepend(sources[0]);(openingFilm.available?filmCopy.querySelector('.welcome-messages'):messages).append(sources[1],sources[2]);shell.querySelector('.meetup-copy-place').append(sources[3]);
+   view.prepend(sources[0]);(openingFilm.available?filmCopy.querySelector('.card-source-copy'):messages).append(sources[1],sources[2]);shell.querySelector('.meetup-copy-place').append(sources[3]);
    if(inOpening)at([0,.36,.51,.88][last]||0,{smooth:false});
   }else{
    originals.forEach(({node,classes,children})=>{node.replaceChildren(...children);node.className=classes;node.style.removeProperty('opacity');node.style.removeProperty('transform');node.style.removeProperty('visibility');node.inert=false;node.removeAttribute('aria-hidden');shell.before(node);});
@@ -56,7 +59,6 @@ export function createOpeningSequence({reduced,requestRender}){
   if(rect.bottom<0||rect.top>H)return;
   if(openingFilm.available){openingFilm.render(progress);film.style.opacity=String(clamp((progress-.17)/.10));}
   shell.dataset.stage=progress<.28?'doors':progress<.70?'welcome':'story';
-  const welcome=clamp((progress-.27)/.06)*(1-clamp((progress-.62)/.10));filmCopy.style.opacity=welcome;filmCopy.style.visibility=welcome>.001?'visible':'hidden';filmCopy.querySelector('.welcome-paper').style.transform=`scale(${1+clamp((progress-.62)/.1)*.35})`;
   const f=openingFrame(progress),paperHeight=Math.min(H*.73,600),options={width:W,height:H,paperHeight},box=portalBounds(progress,options),origin=portalBounds(.36,options),offsetX=origin.x+origin.width/2-W/2,offsetY=origin.y+origin.height/2-H/2;
   shell.dataset.progress=progress.toFixed(6);shell.dataset.chapter=f.chapter;
   left.style.transform=`rotateY(${-f.doorAngle}deg)`;right.style.transform=`rotateY(${f.doorAngle}deg)`;
@@ -70,7 +72,7 @@ export function createOpeningSequence({reduced,requestRender}){
   panel.style.setProperty('--meetup-reveal',f.travel);panel.style.setProperty('--meetup-copy',f.meetupCopy);
   sources[0].style.opacity=f.coverOpacity;sources[1].style.opacity=f.welcomeOpacity;sources[2].style.opacity=f.familyOpacity;sources[3].style.opacity=f.meetupCopy;
   visibility(sources[0],f.coverOpacity>.55);visibility(sources[1],progress>=.29&&progress<.445);visibility(sources[2],progress>=.445&&progress<.68);visibility(sources[3],progress>=.84);
-  if(openingFilm.available){sources[1].style.opacity='1';sources[2].style.opacity='0';sources[2].style.visibility='hidden';visibility(sources[1],welcome>.1);visibility(sources[2],false);}
+  if(openingFilm.available){visibility(sources[1],false);visibility(sources[2],false);}
   bar.style.transform=`scaleX(${progress})`;nav.style.opacity=rect.bottom<H?Math.max(0,rect.bottom/H):1;
   if(lastChapter!==f.chapter){caption.textContent=stages[f.chapter];shell.querySelector('.opening-announcement').textContent=stages[f.chapter];lastChapter=f.chapter;}
  }

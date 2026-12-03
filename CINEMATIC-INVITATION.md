@@ -27,3 +27,7 @@ Reused the user-created Higgsfield montage `395cfb3d-949b-4e41-b38f-d9c0f059090e
 `scripts/prepare-mobile-media.py` locally creates portrait artwork from the existing frame assets using authored focal paths. It preserves character proportions, follows the opening camera and diya close-up, and feathers the sharp composition into a background derived from that frame. It does not synthesize missing scene content.
 
 The following scene preloads before a dissolve. Its first motion begins during the dissolve and continues from the same position when it becomes the current chapter. Phone stages follow the dynamic viewport and respect the bottom safe area.
+
+## Printed-card registration
+
+The welcome text is transparent ink on the photographed invitation, rather than a separate HTML card. Existing opening frames 49–191 were measured for paper boundaries. A per-frame plane transform follows the paper using the actual canvas frame callback, including the authored portrait crop. It does not run ahead of unloaded frames. The measured projection is covered by corner mapping, reversibility and mobile registration tests. The celebration introduction has no separate green panel or backdrop blur.

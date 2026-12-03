@@ -109,8 +109,8 @@ const audio = document.querySelector('#background-music');
 const musicToggle = document.querySelector('#music-toggle');
 const setMusicUI = playing => {
   musicToggle.setAttribute('aria-pressed', String(playing));
-  musicToggle.setAttribute('aria-label', playing ? 'સંગીત બંધ કરો' : 'સંગીત ચાલુ કરો');
-  musicToggle.querySelector('.music-label').textContent = playing ? 'સંગીત બંધ કરો' : 'સંગીત';
+  const en=document.documentElement.dataset.language==='en';musicToggle.setAttribute('aria-label',en?(playing?'Mute music':'Play music'):(playing?'સંગીત બંધ કરો':'સંગીત ચાલુ કરો'));
+  const label=musicToggle.querySelector('.music-label'),text=en?(playing?'Mute music':'Music'):(playing?'સંગીત બંધ કરો':'સંગીત');if(label.textContent!==text)label.textContent=text;
 };
 audio.volume = 0.32;
 musicToggle.addEventListener('click', async () => {
@@ -122,6 +122,7 @@ audio.addEventListener('play', () => setMusicUI(true));
 audio.addEventListener('pause', () => setMusicUI(false));
 audio.addEventListener('error', () => setMusicUI(false));
 
+document.addEventListener('invitation-language',()=>setMusicUI(!audio.paused));
 initGuestFeatures();
 initSelfie();
 initBilingual();
