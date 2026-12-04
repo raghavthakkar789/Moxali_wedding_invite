@@ -30,3 +30,12 @@
 .directed-sticky:has(.family-event-frame:not([hidden])) .directed-cast:after{display:none!important}
 
 @media(min-width:761px) and (max-width:1024px) and (orientation:portrait){.directed-sticky:has(.family-event-frame:not([hidden])) .directed-scenes{top:84px}}
+/* Mobile outfit ideas live in the dialog, opened explicitly with View outfits. */
+@media(max-width:1024px){
+ .family-event-frame .event-outfit-preview{display:none!important}
+}
+@media(max-width:1024px) and (orientation:portrait){
+ #directed-story .directed-frame.family-event-frame{grid-template-rows:minmax(0,1fr) auto}
+ #directed-story .family-event-frame .scene-art,#directed-story .family-event-frame.has-cinematic-frames .scene-art{align-self:center}
+ #directed-story .family-event-frame .scene-copy.storyline-caption{grid-row:2}
+}
