@@ -1,3 +1,4 @@
+import {refineKeepsakeDesign} from './keepsake-design.mjs';
 import {photoMarkup} from './couple-photos.mjs';
 import {designGuestExperience} from './guest-design.mjs';
 import {prepareInvitation} from './refinement.mjs';
@@ -32,6 +33,7 @@ document.querySelector('#blessing-grid').innerHTML = blessings.map(blessing => `
 
 prepareInvitation();
 designGuestExperience();
+refineKeepsakeDesign();
 const invitationExperience = initEditorialStory();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

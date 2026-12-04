@@ -45,6 +45,7 @@ The default preview is http://127.0.0.1:4173. Set `PORT=4175` for the usual loca
 
 - `refinement.mjs`: curated story copy, native guest sections and event detail layout.
 - `emerald-ivory.css`: current theme, typography, responsive spacing and horizontal tracks.
+- `keepsake-design.mjs` / `keepsake-collection.css`: layered portrait holder with brass clip/ribbon/mini prints, event presets, paper correspondence cards, sealed-envelope letter form, varied album mounts and camera workspace.
 - `wedding-art.mjs` / `wedding-experience.css`: original ceremony artwork, photo-export decorations, wedding styling, door contrast and compact mobile cinematic layout.
 - `guest-design.mjs` / `guest-atelier.css`: the wedding studio, designer notes, actual-photo album, itinerary and venue presentation.
 - `photo-booth.mjs` / `face-effects.mjs`: camera lifecycle, frame design/export and optional local face tracking. Vendored runtime/model provenance and license are in `assets/vendor/face/`.
