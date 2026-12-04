@@ -39,3 +39,15 @@
  #directed-story .family-event-frame .scene-art,#directed-story .family-event-frame.has-cinematic-frames .scene-art{align-self:center}
  #directed-story .family-event-frame .scene-copy.storyline-caption{grid-row:2}
 }
+/* Full-screen mobile storytelling, with wardrobe references available on demand. */
+@media(max-width:1024px) and (orientation:portrait){
+ #directed-story .directed-frame.family-event-frame{display:block!important;padding:0!important}
+ #directed-story .family-event-frame .scene-art,#directed-story .family-event-frame.has-cinematic-frames .scene-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto;max-height:none!important;border:0;box-shadow:none;transform:none!important}
+ #directed-story .family-event-frame .scene-art img{object-fit:cover!important}
+ #directed-story .family-event-frame .scene-copy.storyline-caption{position:absolute!important;inset:auto 18px 60px!important;width:auto!important;padding:0!important;z-index:4}
+ #directed-story .family-event-frame:after{background:linear-gradient(0deg,#174C3Ccc,transparent 30%)!important}
+ .family-event-frame .event-wardrobe-action{margin-top:10px}
+ .family-event-frame .wardrobe-trigger{width:auto;min-width:160px;max-width:100%;padding:6px 14px;background:#174C3Ccc;color:#F5E6CF;border-color:#B88A3B;min-height:40px;font-size:12px}
+ .family-event-frame .wardrobe-trigger b{margin-left:8px}
+ .family-event-frame .wardrobe-trigger .ceremony-icon{width:22px;height:22px}
+}

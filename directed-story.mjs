@@ -18,7 +18,7 @@ export function createDirectedStory({reduced,requestRender}){
   const generated=!art;
   if(!art){art=document.createElement('div');art.className='scene-art directed-generated-art';art.setAttribute('aria-hidden','true');art.innerHTML=`<img src="assets/film/${directedChapters[i].poster}.webp" alt="" loading="lazy">`;node.prepend(art);}
   const image=art.querySelector('img'),background=new Image();background.className='directed-background';background.alt='';art.append(background);
-  const sequence=createFrameSequence(art,{...frameSequences[directedChapters[i].id],mobileFit:['mandva','sangeet','carnival','wedding'].includes(directedChapters[i].id)?'contain':'cover',onReady:requestRender});
+  const sequence=createFrameSequence(art,{...frameSequences[directedChapters[i].id],mobileFit:'cover',onReady:requestRender});
   return{node,art,image,background,sequence,generated,cards:[...node.querySelectorAll('.memory-card,.gallery-card,.blessing-card,.venue-card')],index:i};
  });
  function load(id){
