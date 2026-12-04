@@ -61,7 +61,7 @@ export function createDirectedStory({reduced,requestRender}){
    scene.node.hidden=!visible;const readable=interactive&&(outgoing?f.copyOpacity:0)>.1;scene.node.inert=!readable;scene.node.setAttribute('aria-hidden',String(!readable));if(!visible){if(i===index+1)scene.sequence.render(0);else scene.sequence.release();return;}
    const id=directedChapters[i].id,item=load(id),opacity=outgoing?1:f.blend;
    scene.node.style.removeProperty('opacity');scene.node.style.setProperty('--directed-alpha',opacity);scene.node.style.setProperty('--directed-copy',outgoing?f.copyOpacity:0);
-   if(scene.sequence.available){scene.sequence.render(outgoing?.12+.88*Math.min(1,f.progress/.86):.12*f.blend);scene.node.classList.toggle('has-cinematic-frames',scene.art.dataset.frameState==='ready');}
+   if(scene.sequence.available){scene.sequence.render(outgoing?f.mediaProgress:.12*f.blend);scene.node.classList.toggle('has-cinematic-frames',scene.art.dataset.frameState==='ready');}
    const scale=scene.sequence.available?1:outgoing?f.backgroundScale:1.035;scene.art.style.transformOrigin=id==='mandva'?'86% 70%':'65% center';scene.art.style.transform=`translate3d(${scene.sequence.available?0:outgoing?f.backgroundX:6}px,0,0) scale(${scale})`;
    scene.node.classList.toggle('has-directed-layers',Boolean(item?.ready));if(item?.ready&&scene.background.src!==item.plate.src)scene.background.src=item.plate.src;
    scene.image.loading='eager';
