@@ -35,6 +35,15 @@ document.querySelector('#blessing-grid').innerHTML = blessings.map(blessing => `
 prepareInvitation();
 designGuestExperience();
 refineKeepsakeDesign();
+// Share the approved, isolated wedding monogram across the invitation stationery.
+for (const mark of document.querySelectorAll('.seal-emblem,.holder-wax,.envelope-seal')) {
+ const logo = document.createElement('img');
+ logo.src = 'assets/wedding-monogram.png';
+ logo.alt = '';
+ logo.className = 'wedding-logo';
+ logo.width = logo.height = 1280;
+ mark.replaceChildren(logo);
+}
 setupEventWardrobe();
 const invitationExperience = initEditorialStory();
 

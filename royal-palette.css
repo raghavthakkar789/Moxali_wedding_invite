@@ -21,3 +21,12 @@ html:lang(en),html:lang(en) body{font-family:Georgia,'Times New Roman',serif}
 #wishes-form label,#wishes-form input,#wishes-form textarea,#wishes-form small,#wishes-form p{color:var(--royal-emerald)!important}
 #wishes-form input::placeholder,#wishes-form textarea::placeholder{color:var(--royal-emerald);opacity:1}
 .wish-card-footer small,.wish-card-header,.heirloom-holder time,.heirloom-holder .heirloom-date{color:var(--royal-maroon)}
+/* Supplied wedding artwork, isolated as one shared monogram. */
+.wedding-logo{display:block;width:100%;height:100%;object-fit:contain}
+.site-header .monogram{display:grid;place-items:center;border:0;outline:0;width:54px;height:54px;overflow:visible;background:none}
+.site-header .monogram .wedding-logo{width:60px;height:60px;max-width:none}
+#open-invitation .seal-emblem{display:grid;place-items:center;padding:0;width:84px;height:84px;background:var(--royal-emerald)}
+#open-invitation .seal-emblem .wedding-logo{width:90px;height:90px;max-width:none}
+.holder-wax,.envelope-seal{display:grid;place-items:center}
+.holder-wax .wedding-logo,.envelope-seal .wedding-logo{width:100%;height:100%;transform:scale(1.16)}
+@media(max-width:760px){.site-header .monogram{width:34px;height:40px}.site-header .monogram .wedding-logo{width:44px;height:44px}}
