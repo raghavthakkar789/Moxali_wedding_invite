@@ -20,3 +20,5 @@
 /* Keep decorative prints above the inscription, leaving the couple's names unobstructed. */
 .miniature-two{bottom:150px}
 @media(max-width:760px){.miniature-two{bottom:140px}}
+.miniature-two{bottom:190px}
+@media(max-width:760px){.miniature-two{bottom:175px}}
