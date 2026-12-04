@@ -1,3 +1,4 @@
+import {createBookMemory} from './book-memory.mjs';
 import {trackedCard,projectCard,quadMatrix} from './card-projection.mjs';
 import { createFrameSequence } from './scroll-frames.mjs';
 import { frameSequences } from './frame-sequences.mjs';
@@ -23,8 +24,9 @@ export function createOpeningSequence({reduced,requestRender}){
  const gate=shell.querySelector('.haveli-gate'),left=gate.querySelector('.leaf-left'),right=gate.querySelector('.leaf-right'),arch=shell.querySelector('.opening-arch'),court=shell.querySelector('.opening-court');
  const people=shell.querySelector('.meetup-people'),back=shell.querySelector('.meetup-back'),nav=shell.querySelector('.opening-navigation'),caption=shell.querySelector('.opening-caption'),bar=shell.querySelector('.opening-track i');
  const film=document.createElement('div');film.className='opening-film';view.append(film);
+ const registerBook=createBookMemory(view);
  let registerCard=()=>{};
- const openingFilm=createFrameSequence(film,{...frameSequences.opening,focus:.5,onFrame:frame=>registerCard(frame),onReady:()=>{shell.classList.add('has-cinematic-opening');requestRender();}});
+ const openingFilm=createFrameSequence(film,{...frameSequences.opening,focus:.5,onFrame:frame=>{registerCard(frame);registerBook(frame);},onReady:()=>{shell.classList.add('has-cinematic-opening');requestRender();}});
  const filmCopy=document.createElement('div');filmCopy.className='card-registration';filmCopy.hidden=true;filmCopy.innerHTML='<div class="card-ink"><span class="ink-ornament" aria-hidden="true">✧</span><p class="ink-eyebrow">શુભ લગ્નનું આમંત્રણ</p><p class="ink-names" lang="en">Moxali <i>&</i> Meet</p><h2>પ્રેમથી પધારજો.</h2><p class="ink-welcome">આપના પ્રેમ અને આશીર્વાદ સાથે<br>અમારા નવા અધ્યાયની શરૂઆત.</p><p class="ink-date" lang="en">25 — 26 January 2027</p></div><div class="card-source-copy sr-only"></div>';view.append(filmCopy);
  registerCard=({index,width,height,mobile})=>{const quad=trackedCard(index);filmCopy.hidden=!quad;if(!quad)return;const points=projectCard(quad,{width,height,mobile,frame:index});filmCopy.querySelector('.card-ink').style.transform=`matrix3d(${quadMatrix(points).join(',')})`;filmCopy.dataset.frame=String(index);};
  const sequence=createFrameSequence(shell.querySelector('.meetup-pictures'),frameSequences.meetup);
