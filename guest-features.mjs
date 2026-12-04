@@ -1,7 +1,7 @@
 import {ceremonyIcon} from './wedding-art.mjs';
 import {translations} from './translations.mjs';
 import {blessings,events} from './content.mjs';
-import {weddingConfig,calendarFile,remainingTime} from './event-config.mjs';
+import {weddingConfig,calendarFile} from './event-config.mjs';
 export function initGuestFeatures(){
  const board=document.querySelector('#blessing-grid'),viewport=board.parentElement,reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const samples=[...blessings,{name:'દિશા',text:'તમારો દરેક દિવસ એકબીજાના પ્રેમથી મહેકતો રહે. ખૂબ ખૂબ શુભેચ્છાઓ!'},{name:'મોક્ષાલીનો પરિવાર',text:'હંમેશાં હસતાં રહો, સાથે ખીલતાં રહો. અમારી દીકરી અને જમાઈને ભરપૂર આશીર્વાદ.'}];
@@ -22,7 +22,5 @@ export function initGuestFeatures(){
  const dialog=document.querySelector('#calendar-dialog');let selected=events[0],returnFocus;
  document.addEventListener('click',e=>{const b=e.target.closest('[data-calendar]');if(!b)return;selected=events.find(x=>x.id===b.dataset.calendar);if(!selected)return;if(weddingConfig.year){saveDate(selected,weddingConfig.year);return;}returnFocus=b;document.querySelector('#calendar-event-name').textContent=`${selected.title} · ${selected.date}`;document.querySelector('#calendar-year').value=weddingConfig.year||'';dialog.showModal();});dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>returnFocus?.focus({preventScroll:true}));
  document.querySelector('#calendar-form').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const year=Number(document.querySelector('#calendar-year').value);const blob=new Blob([calendarFile(selected,year)],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`Moxali-Meet-${selected.id}-${year}.ics`;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);dialog.close();});
- const timer=document.querySelector('#wedding-countdown');function tick(){const t=remainingTime(weddingConfig.countdownTarget);timer.innerHTML=t?`<span class="countdown-label">લગ્ન · 26 જાન્યુઆરી 2027</span><span class="countdown-digits" lang="en">${t.days}<small>દિ</small> ${String(t.hours).padStart(2,'0')}<b>:</b>${String(t.minutes).padStart(2,'0')}<b>:</b>${String(t.seconds).padStart(2,'0')}</span>`:'<span class="countdown-label">લગ્નની શુભ ઘડી</span><span class="countdown-pending">26 જાન્યુઆરી</span>';}
- tick();if(weddingConfig.countdownTarget)setInterval(tick,1000);
 }
 export {initSelfie} from './photo-booth.mjs';

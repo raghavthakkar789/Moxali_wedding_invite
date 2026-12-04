@@ -45,3 +45,6 @@ html:lang(en),html:lang(en) body{font-family:Georgia,'Times New Roman',serif}
 .event-scene-name{display:block}
 .event-scene-date{display:block;margin-top:5px;font:12px/1.5 Georgia,serif;letter-spacing:.04em;color:var(--royal-ivory)}
 @media(max-width:760px){.event-scene-title{padding:8px 16px}.event-scene-date{font-size:11px;margin-top:4px}}
+/* A quiet navigation bar: wedding emblem and music control only. */
+.site-header,.has-scrolled .site-header,.opening-on .site-header,.directed-on .site-header,.has-scrolled.directed-on .site-header{grid-template-columns:1fr auto!important}
+.site-header .music-toggle{justify-self:end}
