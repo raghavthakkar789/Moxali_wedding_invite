@@ -1,7 +1,7 @@
 const clamp=n=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
 const ease=n=>{const t=clamp(n);return t*t*t*(t*(t*6-15)+10);};
 export const directedChapters=[
- ['journeys',1.3,'journey'],['memories',1.7,'memories'],['forever',1.3,'forever'],['celebrations',1.3,'venue'],
+ ['journeys',1.3,'journey'],['memories',1.7,'memories'],['forever',1.3,'forever'],
  ['mandva',1.6,'mandva'],['sangeet',1.6,'sangeet'],['carnival',1.6,'haldi'],['wedding',1.8,'wedding'],
 
 ].map(([id,span,poster],index)=>({id,span,poster,index}));

@@ -3,7 +3,7 @@ export function trackedCard(frame){const first=cardTracking[0].frame,last=cardTr
 const pixelRound=n=>{const base=Math.floor(n);return n-base===.5?(base%2===0?base:base+1):Math.round(n);};
 export function projectCard(quad,{width,height,mobile=false,frame=0,count=289}){
  let points=quad.map(p=>[...p]),sw=1280,sh=720;
- if(mobile){const p=frame/(count-1),keys=[[0,.5],[.6,.5],[.72,.63],[.82,.7],[1,.7]];let focus=.7;for(let i=1;i<keys.length;i++){if(p<=keys[i][0]){const[a,x]=keys[i-1],[b,y]=keys[i],t=Math.max(0,Math.min(1,(p-a)/(b-a))),e=t*t*(3-2*t);focus=x+(y-x)*e;break;}}const wide=691,left=pixelRound(Math.max(0,Math.min(1280-wide,1280*focus-wide/2)));points=points.map(([x,y])=>[(x-left)*720/wide,y*750/720+55]);sw=720;sh=1280;}
+ if(mobile){const p=frame/(count-1),keys=[[0,.5],[.6,.5],[.72,.63],[.82,.7],[1,.7]];let focus=.7;for(let i=1;i<keys.length;i++){if(p<=keys[i][0]){const[a,x]=keys[i-1],[b,y]=keys[i],t=Math.max(0,Math.min(1,(p-a)/(b-a))),e=t*t*(3-2*t);focus=x+(y-x)*e;break;}}const wide=405,left=pixelRound(Math.max(0,Math.min(1280-wide,1280*focus-wide/2)));points=points.map(([x,y])=>[(x-left)*720/wide,y*1280/720]);sw=720;sh=1280;}
  const scale=Math.max(width/sw,height/sh),ox=(width-sw*scale)/2,oy=(height-sh*scale)/2;return points.map(([x,y])=>[ox+x*scale,oy+y*scale]);
 }
 /** A single plane transform keeps every letter attached to the photographed paper. */

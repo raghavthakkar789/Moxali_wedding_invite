@@ -1,6 +1,12 @@
-# Couple reference update — 3 December 2026
+# Current media state — 4 December 2026
 
-The site uses local scroll-controlled WebP image sequences, with no video-service calls at runtime. Six supplied couple photographs are used for the photo studio and album. Animated likeness is an AI approximation from two supplied references.
+The original fictional couple has been restored from commit c2753dd, as requested. No new generation credits were used for this revision. The real supplied photographs remain in the album and photo-studio introduction.
+
+The old montage’s chai shot already contained the incorrectly styled groom before the identity edits. That shot is now replaced by the approved original chai artwork (`assets/film/memories.webp`) with a scroll-controlled camera. The story caption is unchanged. The full replay montage after the commitment scene has been removed from the story. The four actual wedding-event chapters remain in their original order, once each.
+
+Mobile sequences are sharp 720×1280 crops from the original footage, without blurred padding. Paper projection math uses the same crop so the invitation text stays on its stand. Desktop footage retains its original composition.
+
+## Previous generation record — 3 December 2026 (superseded)
 
 ## Generation record
 

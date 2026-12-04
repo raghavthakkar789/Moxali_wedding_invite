@@ -25,17 +25,8 @@ def convert(item):
  src,centre=item
  with Image.open(src) as im:
   w,h=im.size;cw=round(h*9/16);left=round(max(0,min(w-cw,w*centre-cw/2)))
-  crop=im.crop((left,0,left+cw,h)).resize((720,1280),Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(28))
-  crop=ImageEnhance.Brightness(crop).enhance(.58)
-  # A wider sharp upper composition keeps both faces; soft scene-derived depth fills the phone.
-  wide=round(max(cw,w*.54));x=round(max(0,min(w-wide,w*centre-wide/2)))
-  foreground=im.crop((x,0,x+wide,h)).resize((720,round(h*720/wide)),Image.Resampling.LANCZOS)
-  alpha=Image.new('L',foreground.size,255)
-  height=foreground.height
-  for y in range(height):
-   opacity=int(255*min(1,y/45,max(0,(height-y)/110)))
-   alpha.paste(opacity,(0,y,720,y+1))
-  crop.paste(foreground,(0,55),alpha)
+  # Fill the portrait frame with sharp footage; no blurred padding or artificial background.
+  crop=im.crop((left,0,left+cw,h)).resize((720,1280),Image.Resampling.LANCZOS)
   target=src.parent/'mobile'/src.name;target.parent.mkdir(exist_ok=True)
   crop.save(target,quality=72,method=4)
 items=[]
@@ -44,7 +35,6 @@ for name,points in FOCUS.items():
  files=sorted((ROOT/name).glob('frame-*.webp'))
  for i,src in enumerate(files):
   target=src.parent/'mobile'/src.name
-  if target.exists() and target.stat().st_mtime>=src.stat().st_mtime:continue
   items.append((src,interpolate(points,i/max(1,len(files)-1))))
 with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(convert,items))
 print(f'Prepared {len(items)} portrait mobile frames at 720 × 1280.')

@@ -63,7 +63,7 @@ export function createOpeningSequence({reduced,requestRender}){
   shell.dataset.progress=progress.toFixed(6);shell.dataset.chapter=f.chapter;
   left.style.transform=`rotateY(${-f.doorAngle}deg)`;right.style.transform=`rotateY(${f.doorAngle}deg)`;
   gate.style.opacity=f.gateOpacity;gate.style.transform=`translate(-50%,-50%) scale(${f.gateScale})`;
-  arch.style.transform=`scale(${f.archScale})`;arch.style.opacity=f.archOpacity;court.style.transform=`scale(${f.courtScale})`;
+  arch.style.transform=`scale(${f.archScale})`;arch.style.opacity=innerWidth<=760&&openingFilm.available?clamp((.28-progress)/.12):f.archOpacity;court.style.transform=`scale(${f.courtScale})`;
   paper.setAttribute('aria-hidden',String(progress<.29||progress>.72));paper.style.opacity=f.paperOpacity;paper.style.height=paperHeight+'px';paper.style.transformOrigin=`calc(50% + ${offsetX}px) calc(50% + ${offsetY}px)`;paper.style.transform=`translateX(${-f.travel*offsetX}px) translateY(${(1-f.paperEntry)*35-f.travel*offsetY}px) translateZ(${-(1-f.paperEntry)*230}px) rotateY(${(1-f.paperEntry)*-9}deg) rotateX(${(1-f.paperEntry)*5}deg) scale(${f.paperScale})`;
   panel.style.left=box.x+'px';panel.style.top=box.y+'px';panel.style.width=box.width+'px';panel.style.height=box.height+'px';panel.style.opacity=f.meetupOpacity;panel.style.borderWidth=(4*(1-f.travel))+'px';
   // Independent registered scene layers: perspective stays intact across the two photographs.

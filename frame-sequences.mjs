@@ -49,3 +49,6 @@ export const frameSequences=Object.fromEntries(Object.entries(configs).map(([id,
 const overview=frameSequences.overview;
 frameSequences.celebrations={...overview,status:'existing-user-montage'};
 for(const [id,start,end]of[['memories',46,59],['closing',110,121]])frameSequences[id]={...overview,status:'existing-user-montage',frames:overview.frames.slice(start,end),mobileFrames:overview.mobileFrames.slice(start,end)};
+
+// The old montage's chai shot has the wrong character styling. Use the original approved chai artwork with the scroll camera.
+frameSequences.memories={frames:[],mobileFrames:[],focus:.87,status:'original-chai-artwork'};
