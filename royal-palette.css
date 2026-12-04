@@ -30,3 +30,9 @@ html:lang(en),html:lang(en) body{font-family:Georgia,'Times New Roman',serif}
 .holder-wax,.envelope-seal{display:grid;place-items:center}
 .holder-wax .wedding-logo,.envelope-seal .wedding-logo{width:100%;height:100%;transform:scale(1.16)}
 @media(max-width:760px){.site-header .monogram{width:34px;height:40px}.site-header .monogram .wedding-logo{width:44px;height:44px}}
+/* Keep the complete illustrated emblem visible, without cropping its side motifs. */
+#open-invitation .seal-emblem{width:190px;height:127px;padding:0;background:none;border:0;outline:0;box-shadow:none;border-radius:0}
+#open-invitation .seal-emblem .wedding-logo{width:190px;height:127px;object-fit:contain}
+.site-header .monogram .wedding-logo{width:64px;height:44px;object-fit:contain}
+.closing-wedding-emblem{display:block;width:min(100%,340px);height:auto;margin:0 0 25px;object-fit:contain}
+@media(max-width:760px){.site-header .monogram .wedding-logo{width:48px;height:34px}.closing-wedding-emblem{width:260px;max-width:100%}}

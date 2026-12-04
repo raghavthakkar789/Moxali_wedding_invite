@@ -38,12 +38,18 @@ refineKeepsakeDesign();
 // Share the approved, isolated wedding monogram across the invitation stationery.
 for (const mark of document.querySelectorAll('.seal-emblem,.holder-wax,.envelope-seal')) {
  const logo = document.createElement('img');
- logo.src = 'assets/wedding-monogram.png';
+ logo.src = 'assets/wedding-emblem.png';
  logo.alt = '';
  logo.className = 'wedding-logo';
- logo.width = logo.height = 1280;
+ logo.width = 1536; logo.height = 1024;
  mark.replaceChildren(logo);
 }
+const closingEmblem = document.createElement('img');
+closingEmblem.src = 'assets/wedding-emblem.png';
+closingEmblem.alt = 'Moxali and Meet wedding emblem with peacock, swing and traditional motifs';
+closingEmblem.className = 'closing-wedding-emblem';
+closingEmblem.width = 1536; closingEmblem.height = 1024;
+document.querySelector('#closing .scene-copy').prepend(closingEmblem);
 setupEventWardrobe();
 const invitationExperience = initEditorialStory();
 
