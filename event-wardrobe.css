@@ -51,3 +51,12 @@
  .family-event-frame .wardrobe-trigger b{margin-left:8px}
  .family-event-frame .wardrobe-trigger .ceremony-icon{width:22px;height:22px}
 }
+/* Event logistics and attire share one event-specific panel. */
+.wardrobe-event-details{margin:24px 30px 0;padding:22px;border:1px solid #B88A3B;background:#F5E6CF;color:#174C3C}
+.wardrobe-event-description{font:17px/1.7 Georgia,serif;max-width:42em;margin:0 0 18px}
+.wardrobe-event-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.wardrobe-event-meta>span{display:grid;gap:6px;font:16px/1.5 Georgia,serif}
+.wardrobe-event-meta b{font:11px/1.5 Georgia,serif;text-transform:uppercase;letter-spacing:.1em;color:#802D23}
+.wardrobe-event-details .event-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.wardrobe-event-details .button{flex:1;justify-content:center;min-width:140px}
+@media(max-width:760px){.wardrobe-event-details{margin:18px 20px 0;padding:18px}.wardrobe-event-description{font-size:16px}.wardrobe-event-meta{gap:14px}.wardrobe-event-details .button{min-width:120px;font-size:13px}}
