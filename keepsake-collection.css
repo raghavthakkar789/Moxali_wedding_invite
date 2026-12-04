@@ -17,3 +17,6 @@
 .letterhead-stamp small{white-space:nowrap;font-size:6px;letter-spacing:.06em}
 @media(max-width:760px){.portrait-console h3 br,.portrait-console h3 br:nth-child(2){display:block}.portrait-console h3{line-height:1.55}}
 .privacy-lock svg{display:block;width:17px;height:19px}.keepsake-camera .studio-status,.keepsake-camera .studio-help{color:#6d583b}
+/* Keep decorative prints above the inscription, leaving the couple's names unobstructed. */
+.miniature-two{bottom:150px}
+@media(max-width:760px){.miniature-two{bottom:140px}}
