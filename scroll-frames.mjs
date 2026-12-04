@@ -19,7 +19,7 @@ export function createFrameSequence(target,{frames=[],mobileFrames=[],focus=.65,
   if(!resized&&painted===index)return;
   if(resized){canvas.width=cw;canvas.height=ch;}
   const rect=frameDrawing({width:cw,height:ch,imageWidth:item.image.naturalWidth,imageHeight:item.image.naturalHeight,fit:fullScene()?'contain':'cover',focus:item.image.naturalWidth<item.image.naturalHeight?.5:innerWidth<761?focus:.5});
-  context.fillStyle='#083d31';context.fillRect(0,0,cw,ch);context.drawImage(item.image,rect.x,rect.y,rect.width,rect.height);painted=index;canvas.hidden=false;canvas.dataset.frame=String(index);target.dataset.frameState='ready';
+  context.fillStyle='#174C3C';context.fillRect(0,0,cw,ch);context.drawImage(item.image,rect.x,rect.y,rect.width,rect.height);painted=index;canvas.hidden=false;canvas.dataset.frame=String(index);target.dataset.frameState='ready';
   onFrame({index,width:w,height:h,mobile:frames===mobileFrames});
   if(!notified){notified=true;onReady();}
  }

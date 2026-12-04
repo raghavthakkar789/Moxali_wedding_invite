@@ -1,0 +1,23 @@
+/* The five approved design colours. Transparency adds depth without another hue. */
+:root{--royal-ivory:#F5E6CF;--antique-gold:#B88A3B;--royal-emerald:#174C3C;--royal-maroon:#802D23;--lotus-pink:#D99083;--paper:var(--royal-ivory);--white:var(--royal-ivory);--ivory:var(--royal-ivory);--ink:var(--royal-emerald);--forest:var(--royal-emerald);--emerald:var(--royal-emerald);--emerald-deep:var(--royal-emerald);--gold:var(--antique-gold);--soft-gold:var(--royal-ivory);--ruby:var(--royal-maroon);--muted:var(--royal-emerald)}
+html:lang(en),html:lang(en) body{font-family:Georgia,'Times New Roman',serif}
+.bilingual-subtitle,.en-echo,.language-switch{display:none!important}
+.site-header,.has-scrolled .site-header,.opening-on .site-header,.directed-on .site-header,.has-scrolled.directed-on .site-header{grid-template-columns:48px 1fr 44px;gap:20px}
+.section-heading p,.event-details-section .eyebrow,.venue-section .eyebrow{color:var(--royal-emerald)}
+#selfie .keepsake-kicker,#gallery .keepsake-kicker{color:var(--lotus-pink)}
+#selfie .portrait-console h3,#selfie .portrait-console p,#selfie .keepsake-process{color:var(--royal-ivory)}
+#blessings .keepsake-kicker,#blessings .board-caption,#blessings .keepsake-section-title>p{color:var(--royal-maroon)}
+#blessings .wish-note{color:var(--royal-emerald)}
+#blessings .note-author{color:var(--royal-maroon)}
+#gallery .memory-cabinet{background:var(--royal-maroon)}
+#frame-color{width:100%;min-height:44px;padding:10px;border:1px solid var(--antique-gold);background:var(--royal-ivory);color:var(--royal-emerald);font:inherit}
+.wardrobe-look-caption,.wardrobe-theme{color:var(--royal-emerald)}
+.opening-cover .hero-description{max-width:26em;line-height:1.6}
+.opening-cover .hero-copy .eyebrow{letter-spacing:.12em}
+@media(max-width:760px){.site-header,.has-scrolled .site-header,.opening-on .site-header,.directed-on .site-header,.has-scrolled.directed-on .site-header{grid-template-columns:34px 1fr 32px;gap:10px}.countdown-label{font-size:8px}.countdown-digits{font-size:13px}.story-line{font-size:17px!important;line-height:1.5!important}}
+#selfie .portrait-console>.eyebrow,#selfie .portrait-caption,#selfie .keepsake-process p{color:var(--royal-ivory)}
+.heirloom-date,.album-shelf-label{color:var(--royal-emerald)}
+/* Keep small writing readable on ivory paper; reserve gold for the stationery details. */
+#wishes-form label,#wishes-form input,#wishes-form textarea,#wishes-form small,#wishes-form p{color:var(--royal-emerald)!important}
+#wishes-form input::placeholder,#wishes-form textarea::placeholder{color:var(--royal-emerald);opacity:1}
+.wish-card-footer small,.wish-card-header,.heirloom-holder time,.heirloom-holder .heirloom-date{color:var(--royal-maroon)}

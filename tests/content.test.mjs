@@ -20,7 +20,7 @@ test('event dress guidance includes the requested Patola, tuxedo and pastel look
 });
 test('the demo has Gujarati text, English names, sample blessings and no guest collection services', async () => {
   const html = await readFile('index.html', 'utf8'); const app = await readFile('app.mjs', 'utf8');
-  assert.match(html, /<html lang="gu"/); assert.match(html, /Moxali/); assert.match(html, /Meet/);
+  assert.match(html, /<html lang="en"/); assert.match(html, /Moxali/); assert.match(html, /Meet/);
   assert.doesNotMatch(html, /RSVP|guest-count|dietary|dashboard/i);
   assert.doesNotMatch(app, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
   assert.equal(blessings.length, 3); assert.equal(gallery.length, 6);
