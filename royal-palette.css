@@ -42,3 +42,6 @@ html:lang(en),html:lang(en) body{font-family:Georgia,'Times New Roman',serif}
 .book-memory-print svg{display:block;width:100%;height:100%;background:var(--royal-ivory)}
 .event-scene-title{position:absolute;z-index:5;top:22px;left:20px;right:20px;width:max-content;max-width:calc(100% - 40px);margin:0 auto;padding:9px 20px;border:1px solid var(--antique-gold);background:#174C3Ccc;color:var(--royal-ivory);font:19px/1.4 Georgia,serif;text-align:center;border-radius:2px;pointer-events:none;opacity:var(--directed-alpha,1);text-shadow:0 1px 5px #174C3C}
 @media(max-width:760px){.event-scene-title{top:14px;font-size:16px;padding:8px 14px}}
+.event-scene-name{display:block}
+.event-scene-date{display:block;margin-top:5px;font:12px/1.5 Georgia,serif;letter-spacing:.04em;color:var(--royal-ivory)}
+@media(max-width:760px){.event-scene-title{padding:8px 16px}.event-scene-date{font-size:11px;margin-top:4px}}

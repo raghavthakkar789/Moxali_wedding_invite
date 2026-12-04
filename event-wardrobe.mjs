@@ -8,7 +8,10 @@ export function setupEventWardrobe(){
  for(const[id,plan]of Object.entries(wardrobePlan)){
   const button=document.createElement('button');button.type='button';button.dataset.event=id;button.textContent=plan.title;button.addEventListener('click',()=>render(id));tabs.append(button);
   const frame=document.getElementById(id);frame.classList.add('family-event-frame');
-  const eventTitle=document.createElement('p');eventTitle.className='event-scene-title';eventTitle.textContent=plan.title;frame.prepend(eventTitle);
+  const eventTitle=document.createElement('p');eventTitle.className='event-scene-title';const name=document.createElement('span');name.className='event-scene-name';name.textContent=plan.title;
+  const date=document.createElement('span');date.className='event-scene-date';
+  const event=events.find(e=>e.id===id);date.textContent=plan.date+' · '+(event.period==='સવાર'?'Morning':'Evening');
+  eventTitle.append(name,date);frame.prepend(eventTitle);
   const teaser=document.createElement('div');teaser.className='event-outfit-preview';teaser.setAttribute('aria-label','પ્રસંગનો પહેરવેશ');teaser.innerHTML=`<div class="event-outfit-mini"><img src="${plan.women[0].image}" alt="${plan.women[0].en}" loading="lazy"><span>સ્ત્રીઓ માટે</span></div><div class="event-outfit-mini"><img src="${plan.men[0].image}" alt="${plan.men[0].en}" loading="lazy"><span>પુરુષો માટે</span></div><span class="event-outfit-theme">${plan.theme}</span>`;frame.append(teaser);
   const caption=frame.querySelector('.scene-copy'),action=document.createElement('div');action.className='event-wardrobe-action';action.innerHTML=`<button class="wardrobe-trigger" type="button" data-wardrobe="${id}">${ceremonyIcon(id==='carnival'?'haldi':id)}<span>View outfits</span><b aria-hidden="true">↗</b></button>`;caption.append(action);
 
