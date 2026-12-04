@@ -1,0 +1,8 @@
+const art=name=>`assets/wardrobe/${name}.svg`;
+const look=(id,label,en)=>({id,label,en,image:art(id)});
+export const wardrobePlan={
+ mandva:{title:'માંડવો / ગૃહશાંતિ',date:'25 January 2027',theme:'પરંપરાના રંગ',colors:['#a73142','#255a45','#d7b578'],her:'બાંધણી, સિલ્ક અથવા પટોળાની સાડી',him:'કુર્તા સાથે કોટી',women:[look('mandva-bandhani','બાંધણીની સાડી','Bandhani saree'),look('mandva-silk','સિલ્કની સાડી','Silk saree'),look('mandva-patola','પટોળાની સાડી','Patola saree')],men:[look('mandva-koti','કુર્તા સાથે કોટી','Kurta with koti')]},
+ sangeet:{title:'સંગીત સંધ્યા',date:'25 January 2027',theme:'Glitz & Glam',colors:['#282e62','#b18b58','#ad6974'],her:'ચમકદાર લહેંગો, ગાઉન અથવા સાડી',him:'ટક્સીડો',women:[look('sangeet-lehenga','ચમકદાર લહેંગો','Bling lehenga'),look('sangeet-gown','ચમકદાર ગાઉન','Embellished gown'),look('sangeet-saree','ચમકદાર સાડી','Shimmer saree')],men:[look('sangeet-tuxedo','ટક્સીડો','Tuxedo')]},
+ carnival:{title:'હલદી / કાર્નિવલ',date:'26 January 2027',theme:'હળવા પેસ્ટલ રંગો',colors:['#c5ddd0','#efcfb5','#dbc5d6'],her:'પેસ્ટલ રંગોમાં હળવા પ્રિન્ટ અથવા ઓમ્બ્રે',him:'પેસ્ટલ રંગોમાં હળવા પ્રિન્ટ અથવા ઓમ્બ્રે',women:[look('carnival-her','હળવા પેસ્ટલ પ્રિન્ટ','Breezy pastel prints')],men:[look('carnival-him','પેસ્ટલ ઓમ્બ્રે કુર્તા','Pastel ombre kurta')]},
+ wedding:{title:'લગ્ન સમારોહ',date:'26 January 2027',theme:'પરંપરાનો શણગાર',colors:['#9a2c3d','#ead9b3','#194e40'],her:'પરંપરાગત લહેંગો',him:'બંધગળા અથવા ઇન્ડો-વેસ્ટર્ન',women:[look('wedding-lehenga','પરંપરાગત લહેંગો','Traditional lehenga')],men:[look('wedding-bandhgala','બંધગળા','Bandhgala'),look('wedding-indo-western','ઇન્ડો-વેસ્ટર્ન','Indo-western')]}
+};

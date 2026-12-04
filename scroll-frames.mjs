@@ -1,8 +1,10 @@
 export const frameIndex=(progress,count)=>Math.round(Math.max(0,Math.min(1,Number.isFinite(progress)?progress:0))*Math.max(0,count-1));
+export function frameDrawing({width,height,imageWidth,imageHeight,fit='cover',focus=.5}){const scale=(fit==='contain'?Math.min:Math.max)(width/imageWidth,height/imageHeight),w=imageWidth*scale,h=imageHeight*scale;return{x:(width-w)*(fit==='contain'?.5:focus),y:(height-h)/2,width:w,height:h};}
 /** Scroll is the only playback clock. Decode a bounded window; paint nearest ready while seeking. */
-export function createFrameSequence(target,{frames=[],mobileFrames=[],focus=.65,onReady=()=>{},onFrame=()=>{}}={}){
+export function createFrameSequence(target,{frames=[],mobileFrames=[],focus=.65,mobileFit='cover',onReady=()=>{},onFrame=()=>{}}={}){
  const desktopFrames=frames;
- const chooseFrames=()=>mobileFrames.length&&innerWidth<=760&&innerHeight>innerWidth?mobileFrames:desktopFrames;
+ const fullScene=()=>mobileFit==='contain'&&innerWidth<=1024;
+ const chooseFrames=()=>!fullScene()&&mobileFrames.length&&innerWidth<=760&&innerHeight>innerWidth?mobileFrames:desktopFrames;
  frames=chooseFrames();target.dataset.mediaFormat=frames===mobileFrames?'portrait':'landscape';
  if(frames.length<2)return{available:false,render(){},release(){}};
  const canvas=document.createElement('canvas');canvas.className='scroll-frames';canvas.setAttribute('aria-hidden','true');canvas.hidden=true;target.append(canvas);
@@ -16,8 +18,8 @@ export function createFrameSequence(target,{frames=[],mobileFrames=[],focus=.65,
   const dpr=Math.min(devicePixelRatio||1,1.5),cw=Math.round(w*dpr),ch=Math.round(h*dpr),resized=canvas.width!==cw||canvas.height!==ch;
   if(!resized&&painted===index)return;
   if(resized){canvas.width=cw;canvas.height=ch;}
-  const scale=Math.max(cw/item.image.naturalWidth,ch/item.image.naturalHeight),iw=item.image.naturalWidth*scale,ih=item.image.naturalHeight*scale;
-  context.drawImage(item.image,(cw-iw)*(item.image.naturalWidth<item.image.naturalHeight?.5:innerWidth<761?focus:.5),(ch-ih)*.5,iw,ih);painted=index;canvas.hidden=false;canvas.dataset.frame=String(index);target.dataset.frameState='ready';
+  const rect=frameDrawing({width:cw,height:ch,imageWidth:item.image.naturalWidth,imageHeight:item.image.naturalHeight,fit:fullScene()?'contain':'cover',focus:item.image.naturalWidth<item.image.naturalHeight?.5:innerWidth<761?focus:.5});
+  context.fillStyle='#083d31';context.fillRect(0,0,cw,ch);context.drawImage(item.image,rect.x,rect.y,rect.width,rect.height);painted=index;canvas.hidden=false;canvas.dataset.frame=String(index);target.dataset.frameState='ready';
   onFrame({index,width:w,height:h,mobile:frames===mobileFrames});
   if(!notified){notified=true;onReady();}
  }

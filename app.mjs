@@ -1,3 +1,4 @@
+import {setupEventWardrobe} from './event-wardrobe.mjs';
 import {refineKeepsakeDesign} from './keepsake-design.mjs';
 import {photoMarkup} from './couple-photos.mjs';
 import {designGuestExperience} from './guest-design.mjs';
@@ -34,6 +35,7 @@ document.querySelector('#blessing-grid').innerHTML = blessings.map(blessing => `
 prepareInvitation();
 designGuestExperience();
 refineKeepsakeDesign();
+setupEventWardrobe();
 const invitationExperience = initEditorialStory();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,6 +53,9 @@ if ('IntersectionObserver' in window) {
 const openButton = document.querySelector('#open-invitation');
 openButton.addEventListener('click', async () => {
   openButton.disabled = true;
+  // Start inside the opening tap so phone browsers retain the audio permission gesture.
+  const weddingSong=document.querySelector('#background-music');
+  weddingSong.play().catch(()=>setMusicUI(false));
   try { await invitationExperience.openInvitation(); }
   finally { openButton.disabled = false; }
 });
@@ -116,7 +121,8 @@ const setMusicUI = playing => {
   const en=document.documentElement.dataset.language==='en';musicToggle.setAttribute('aria-label',en?(playing?'Mute music':'Play music'):(playing?'સંગીત બંધ કરો':'સંગીત ચાલુ કરો'));
   const label=musicToggle.querySelector('.music-label'),text=en?(playing?'Mute music':'Music'):(playing?'સંગીત બંધ કરો':'સંગીત');if(label.textContent!==text)label.textContent=text;
 };
-audio.volume = 0.32;
+audio.volume = 0.38;
+musicToggle.title = 'Ishq Hai';
 musicToggle.addEventListener('click', async () => {
   if (!audio.paused) { audio.pause(); return; }
   try { await audio.play(); }

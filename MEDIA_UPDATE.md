@@ -4,7 +4,9 @@ The original fictional couple has been restored from commit c2753dd, as requeste
 
 The old montage’s chai shot already contained the incorrectly styled groom before the identity edits. That shot is now replaced by the approved original chai artwork (`assets/film/memories.webp`) with a scroll-controlled camera. The story caption is unchanged. The full replay montage after the commitment scene has been removed from the story. The four actual wedding-event chapters remain in their original order, once each.
 
-Mobile sequences are sharp 720×1280 crops from the original footage, without blurred padding. Paper projection math uses the same crop so the invitation text stays on its stand. Desktop footage retains its original composition.
+Most mobile story sequences are sharp 720×1280 crops from the original footage, without blurred padding. The four family-event chapters now use the full original landscape frames in a wide, uncropped mobile stage; outfit previews and the event-specific wardrobe button sit below. The planner has 13 original clothing illustrations and selectable women’s and men’s alternatives. Paper projection math uses the original portrait crop so the invitation text stays on its stand. Desktop footage retains its original composition.
+
+The supplied “Ishq Hai” MP3 is bundled as `assets/music/ishq-hai.mp3`. Playback starts from the opening tap, preserving the browser’s user-gesture permission. The existing music toggle controls pause/resume.
 
 ## Previous generation record — 3 December 2026 (superseded)
 
