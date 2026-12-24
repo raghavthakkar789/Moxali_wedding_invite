@@ -1,0 +1,89 @@
+/* One connected street-to-garden journey; event copy has its own quiet space. */
+.pastel-300 .house-film-journey{height:auto}
+.pastel-300 .house-walk-space{height:2700svh}
+.pastel-300 .house-arrival{background:linear-gradient(0deg,#fff0e8ed,transparent 70%);color:#776257}
+.pastel-300 .house-arrival h1{color:#775b62}
+.pastel-300 .house-arrival h1 i{color:#ad8490}
+.pastel-300 .house-arrival .house-scroll-cue{color:#79665a;border-color:#c7ac8d88}
+.pastel-300 .house-arrival .pc-cover-art{display:none}
+.pastel-300 .house-arrival .pc-cover-seal{object-fit:contain}
+.pastel-300 .house-arrival .pc-cover-top{background:none}
+.pastel-300 .house-event-details{position:absolute;z-index:4;color:#66594f;pointer-events:none}
+.pastel-300 .house-event-details[hidden]{display:none}
+.pastel-300 .house-event-description{font:14px/1.65 Georgia,serif;margin:0 0 20px}
+.pastel-300 .house-dress-code{border-top:1px solid #bda47b66;padding-top:15px}
+.pastel-300 .house-dress-code>span{font:9px/1.6 Georgia;letter-spacing:1.4px;text-transform:uppercase;display:block;margin-bottom:10px}
+.pastel-300 .house-dress-code p{font:12px/1.7 Georgia;margin:5px 0}
+.pastel-300 .house-dress-code b{font-weight:normal;color:#aa7b8b;margin-right:8px}
+/* Full-bleed media keeps the same geometry through passages and ceremonies. */
+.pastel-300 .house-film-journey[data-event]:not([data-event=""]) :is(.house-event-film,.house-home-still){inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:2;mask-image:none;transform:none}
+.pastel-300 .house-film-journey[data-event]:not([data-event=""]) .house-film-shade{z-index:3;background:linear-gradient(0deg,#fff2e5fa 0%,#fff2e5ed 19%,#fff2e5b8 32%,#fff2e500 57%)}
+.pastel-300 .house-film-journey[data-event]:not([data-event=""]) .house-film-inscription{left:7vw;right:7vw;top:auto;max-width:680px}
+.pastel-300 .house-film-journey[data-event]:not([data-event=""]) .house-film-inscription h2{font-size:clamp(36px,4vw,58px);margin:12px 0;line-height:1.08}
+.pastel-300 .house-film-journey[data-event]:not([data-event=""]) .house-film-inscription p{font-size:12px;line-height:1.8;max-width:none}
+.pastel-300 .house-event-details{left:7vw;right:7vw;top:auto;bottom:30px;max-width:680px}
+.pastel-300 .house-garden{background:linear-gradient(0deg,#dce5d7 0%,#e7ebdf 94%,#fff2e500 100%);color:#66594f}
+.pastel-300 .house-garden-welcome{background:linear-gradient(0deg,#e7ebdf, #fff2e5bb 65%,#fff2e522);min-height:85svh}
+.pastel-300 .house-garden-welcome h2 em{color:#aa7b8b}
+.pastel-300 .house-garden-welcome :is(p,.pc-index,.house-garden-scroll){color:#79665a}
+.pastel-300 .house-garden-pavilion{background:#fff2e5!important;border-color:#bda47b55;box-shadow:none;margin-bottom:48px!important}
+.pastel-300 .house-family-content{background:#f4e7e5!important}
+.pastel-300 .house-garden .pc-gallery{background:#e9eee2;color:#66594f}
+.pastel-300 .house-garden :is(.pc-letter-form,.pc-venue-card,.pc-photo-card,.pc-event-card){background:#fff8ef;border-color:#bda47b55}
+.pastel-300 .house-garden .pc-studio-copy{background:#f0dfe1}
+.pastel-300 .house-garden .pc-heading h2 em{color:#aa7b8b}
+.pastel-300 .house-garden .pc-event-info{padding:30px}
+.pastel-300 .house-garden .pc-event-info>p{line-height:1.85;margin-block:18px}
+.pastel-300 .house-garden-dress{padding-top:18px;border-top:1px solid #bda47b55}
+.pastel-300 .house-garden .pc-event-actions{flex-wrap:wrap;gap:12px}
+.pastel-300 .house-garden :is(button,a){touch-action:manipulation}
+.pastel-300 .house-garden .pc-event-actions>*{min-height:44px}
+.pastel-300 .house-garden :is(input,textarea){font-size:16px}
+.pastel-300 .house-garden-farewell,.pastel-300 .house-garden-farewell>a{color:#79665a}
+@media(max-width:760px){
+ .pastel-300 .house-camera-toggle{top:72px;right:16px;font-size:9px;padding:9px 12px;min-height:36px}
+ .pastel-300 .house-film-journey[data-event]:not([data-event=""]) .house-film-inscription{left:24px;right:24px;top:auto;max-width:none}
+ .pastel-300 .house-film-journey[data-event]:not([data-event=""]) .house-film-kicker{font-size:7px;letter-spacing:1.5px}
+ .pastel-300 .house-film-journey[data-event]:not([data-event=""]) .house-film-inscription h2{font-size:32px;line-height:1.05;margin:10px 0}
+ .pastel-300 .house-film-journey[data-event]:not([data-event=""]) .house-film-inscription p{font-size:10px;max-width:none}
+ .pastel-300 .house-event-details{left:24px;right:24px;top:auto;bottom:24px;max-width:none}
+ .pastel-300 .house-event-description{font-size:12px;line-height:1.6;margin-bottom:13px}
+ .pastel-300 .house-dress-code{padding-top:10px}
+ .pastel-300 .house-dress-code>span{font-size:8px;margin-bottom:6px}
+ .pastel-300 .house-dress-code p{font-size:10px;line-height:1.6;margin:4px 0}
+ .pastel-300 .house-garden-pavilions{padding-inline:16px}
+ .pastel-300 .house-garden .pc-event-info{padding:25px 22px}
+}
+@media(prefers-reduced-motion:reduce){.pastel-300 .house-walk-space{height:500svh}.pastel-300 .house-film-inscription{display:block}.pastel-300 .house-arrival{opacity:var(--arrival-opacity,1)!important}.pastel-300 .house-arrival[hidden]{display:none}}
+
+/* Small scroll-revealed scene label: the ceremony keeps the whole screen. */
+.pastel-300 .house-film-journey[data-event]:not([data-event=""]) .house-film-inscription{display:none}
+.pastel-300 .house-film-journey[data-event]:not([data-event=""]) .house-film-shade{background:linear-gradient(to top,#fff2e5ed 0,#fff2e5b0 65px,#fff2e500 185px)}
+.pastel-300 .house-event-details{left:28px;right:28px;bottom:22px;max-width:640px}
+.pastel-300 .house-event-label-date{font:11px/1.55 Georgia,serif;letter-spacing:.2px;color:#66594f;margin:0 0 7px;opacity:var(--label-date,0)}
+.pastel-300 .house-event-description{font:11px/1.55 Georgia,serif;margin:0 0 8px;opacity:var(--label-description,0)}
+.pastel-300 .house-dress-code{border:0;padding:0;opacity:var(--label-outfits,0)}
+.pastel-300 .house-dress-code>span{font:8px/1.5 Georgia,serif;letter-spacing:1px;margin-bottom:4px}
+.pastel-300 .house-dress-code p{font:10px/1.5 Georgia,serif;margin:2px 0}
+@media(max-width:760px){.pastel-300 .house-event-details{left:18px;right:18px;bottom:18px;max-width:none}.pastel-300 .house-event-label-date{font-size:10px}.pastel-300 .house-event-description{font-size:10px}.pastel-300 .house-dress-code p{font-size:9px}}
+/* A quiet translucent plaque behind the scroll-revealed event label. */
+.pastel-300 .house-event-details{padding:12px 16px;border:1px solid #fff8ed80;border-radius:12px;background:linear-gradient(120deg,#fff5e8db,#f4e8d7bf);box-shadow:0 4px 22px #66594f12;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:var(--label-date,0)}
+@media(max-width:760px){.pastel-300 .house-event-details{padding:10px 12px;border-radius:10px}}
+/* Plum lettering and rose-gold accents echo the wedding monogram. */
+.pastel-300 .house-event-details{border-color:#b88c7566;background:linear-gradient(120deg,#fff8eeef,#f5e8dbe3);box-shadow:inset 3px 0 #aa7b8b,0 4px 22px #66594f18}
+.pastel-300 .house-event-label-date{font:600 12px/1.55 Georgia,serif;color:#704354;letter-spacing:.35px;margin-bottom:7px}
+.pastel-300 .house-event-description{font:italic 12px/1.6 Georgia,serif;color:#654f49}
+.pastel-300 .house-dress-code>span{font:600 9px/1.5 Georgia,serif;letter-spacing:1.2px;color:#8b5b39}
+.pastel-300 .house-dress-code p{color:#574740;font-size:11px}
+.pastel-300 .house-dress-code b{color:#82485f;font-weight:700;margin-right:7px}
+@media(max-width:760px){.pastel-300 .house-event-label-date{font-size:11px}.pastel-300 .house-event-description{font-size:11px}.pastel-300 .house-dress-code p{font-size:10px}}
+
+/* Fit the original camera frame instead of enlarging portrait footage to cover. */
+.pastel-300 .house-film-atmosphere{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);filter:blur(24px) saturate(.85);opacity:.55;pointer-events:none;z-index:0}
+.pastel-300 .house-film-stage{background:#f4e9de}
+.pastel-300 .house-film,.pastel-300 .house-event-film,.pastel-300 .house-home-still,
+.pastel-300 .house-film-journey[data-event]:not([data-event=""]) :is(.house-event-film,.house-home-still){object-fit:contain!important;object-position:50% 50%!important;filter:saturate(.88) contrast(.92) brightness(1.055);mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);transform:none}
+.pastel-300 .house-film-stage::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:#ffe9d6;mix-blend-mode:soft-light;opacity:.13}
+.pastel-300 .house-garden .pc-event-picture img{filter:saturate(.88) contrast(.92) brightness(1.055)}
+.pastel-300 .house-film,.pastel-300 .house-event-film,.pastel-300 .house-home-still,
+.pastel-300 .house-film-journey[data-event]:not([data-event=""]) :is(.house-event-film,.house-home-still){mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}

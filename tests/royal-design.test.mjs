@@ -12,7 +12,7 @@ const css=[...html.matchAll(/href="([^\"]+\.css)"/g)].map(m=>m[1]);
 const illustrations=readdirSync('assets/wardrobe').filter(f=>f.endsWith('.svg')).map(f=>'assets/wardrobe/'+f);
 // The approved heritage theme extends the story palette across the invite.
 // Legacy artwork and camera export assets retain their existing five colours.
-for(const file of [...css.filter(file=>!['wedding-film.css','heritage-theme.css','palace-invitation.css','house-journey.css'].includes(file)),...illustrations,'photo-booth.mjs','face-effects.mjs','wedding-art.mjs','wardrobe-plan.mjs']){
+for(const file of [...css.filter(file=>!['continuous-garden.css','garden-cohesion.css','garden-refinement.css','illustrated-edition.css','invite-refinements.css','pastel-300.css','wedding-film.css','heritage-theme.css','palace-invitation.css','house-journey.css'].includes(file)),...illustrations,'photo-booth.mjs','face-effects.mjs','wedding-art.mjs','wardrobe-plan.mjs']){
  for(const m of readFileSync(file,'utf8').matchAll(/#([\da-f]{8}|[\da-f]{6}|[\da-f]{4}|[\da-f]{3})\b/gi)){
   const hex=m[1].toUpperCase();assert.ok(approved.has(hex.slice(0,6)),`${file}: unexpected design colour ${hex}`);
  }

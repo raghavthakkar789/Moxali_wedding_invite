@@ -1,0 +1,80 @@
+/* Illustrated palace: the animation, stationery and garden share one palette. */
+.pastel-300{--pc-paper:#fff7ec;--pc-ink:#654b50;--pc-wine:#995f78;--pc-gold:#b28d59}
+.pastel-300 body{background:#edf0e2}
+.pastel-300 .pc-chrome{padding:15px 20px;background:linear-gradient(#fff7ec99,transparent);color:#754d61}
+.pastel-300 .pc-wordmark{display:flex;align-items:center;justify-content:center;width:45px;height:51px;letter-spacing:0}
+.pastel-300 .pc-wordmark img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.pastel-300 .pc-chrome .pc-music{background:#fff7eccc;border-color:#b28d5966;color:#754d61}
+.pastel-300 .house-camera-toggle{top:78px;background:#fff7ecdd;border-color:#b28d5966;color:#754d61;font:10px Georgia}
+.pastel-300 .house-arrival{background:linear-gradient(0deg,#fff7ecdd,transparent 48%)}
+.pastel-300 .house-arrival .pc-cover-border{inset:12px;border:1px solid #fff7ec88;border-radius:105px 105px 12px 12px}
+.pastel-300 .house-arrival .pc-cover-border:before{border-color:#b28d5944;border-radius:inherit}
+.pastel-300 .house-arrival .pc-cover-top{top:80px;font-size:7px;letter-spacing:1.5px;color:#754d61;padding:0}
+.pastel-300 .house-arrival .pc-cover-seal{top:112px;width:64px;height:76px;left:calc(50% - 32px);border:1px solid #b28d5977;background:#fff7ecdd;box-shadow:0 3px 16px #7f5c5710}
+.pastel-300 .house-arrival .pc-cover-copy{left:28px;right:28px;bottom:92px}
+.pastel-300 .house-arrival .pc-invocation{font-size:7px;letter-spacing:2px;color:#754d61;margin-bottom:13px}
+.pastel-300 .house-arrival h1{font-size:clamp(62px,17vw,90px);color:#85556d;line-height:.95;letter-spacing:-2px}
+.pastel-300 .house-arrival h1 i{color:#b28d59}
+.pastel-300 .house-arrival .pc-cover-copy>p{font-size:11px;line-height:1.8;color:#654b50;margin-top:17px}
+.pastel-300 .house-arrival .house-scroll-cue{border-color:#b28d5955;padding-top:12px;margin-top:18px;font-size:10px;letter-spacing:.4px}
+.pastel-300 .house-arrival .pc-cover-bottom{font-size:7px;letter-spacing:1.5px;color:#754d61}
+.pastel-300 .house-event-details{border:1px solid #bb957566;border-radius:18px 18px 7px 7px;background:linear-gradient(120deg,#fff9edf2,#fff0e4eb);box-shadow:inset 3px 0 #bc8da1,0 4px 14px #76544915;backdrop-filter:none;-webkit-backdrop-filter:none;padding:11px 14px}
+.pastel-300 .house-event-label-date{color:#7b4862;letter-spacing:.2px}
+.pastel-300 .house-dress-code>span{color:#947147;letter-spacing:1.3px}
+.pastel-300 .house-dress-code b{color:#995f78}
+.pastel-300 .house-garden{background:linear-gradient(#edf0e200,#edf0e2 70svh,#e3e9d8);color:#654b50}
+.pastel-300 .house-garden-welcome{background:linear-gradient(#fff7ec00,#edf0e2 90%);padding:110px 28px 90px;min-height:90svh}
+.pastel-300 .house-garden-welcome:before{content:'❦';font:40px Georgia;color:#a5af8c;margin-bottom:30px}
+.pastel-300 .house-garden-welcome h2{font-size:clamp(48px,12vw,80px);color:#654b50}
+.pastel-300 .house-garden-welcome h2 em{color:#995f78}
+.pastel-300 .house-garden-welcome p{font-size:13px;line-height:1.9;max-width:32em}
+.pastel-300 .house-garden-pavilions{max-width:1180px;padding:0 18px}
+.pastel-300 .house-garden-pavilion{border:1px solid #bdab8c66;border-radius:100px 100px 12px 12px;background:#fff7ec!important;box-shadow:0 8px 28px #737f5d0b;margin-bottom:38px!important}
+.pastel-300 .house-garden-pavilion:before{content:'❦';color:#b28d59;font-size:25px;top:27px}
+.pastel-300 .house-garden .pc-heading h2{color:#654b50;line-height:1.12}
+.pastel-300 .house-garden .pc-heading h2 em{color:#995f78}
+.pastel-300 .house-garden .pc-heading .pc-index{color:#947147;letter-spacing:1.8px}
+.pastel-300 .house-family-content{background:#f6e8e8!important}
+.pastel-300 .house-family-content h2 em{color:#995f78}
+.pastel-300 .house-garden .pc-story{background:#fff7ec}
+.pastel-300 .house-garden .pc-event-card{border-radius:70px 70px 9px 9px;overflow:hidden;background:#fffbf3;border:1px solid #bdab8c66}
+.pastel-300 .house-garden .pc-event-picture{height:310px}
+.pastel-300 .house-garden .pc-event-picture img{object-position:center 42%;filter:none}
+.pastel-300 .house-garden .pc-event-info{padding:28px 23px}
+.pastel-300 .house-garden .pc-event-info h3{color:#85556d;font-size:36px}
+.pastel-300 .house-garden .pc-event-info>p{font-size:12px;line-height:1.85}
+.pastel-300 .house-garden .pc-event-date{color:#947147}
+.pastel-300 .house-garden .pc-event-actions{border-color:#bdab8c66}
+.pastel-300 .house-garden .pc-event-actions :is(button,a){color:#85556d;border-color:#bdab8c44}
+.pastel-300 .house-garden .pc-gallery{background:#f0eddf}
+.pastel-300 .house-garden .pc-photo-card{border-radius:70px 70px 8px 8px;padding:9px 9px 25px;background:#fffbf3;overflow:hidden;box-shadow:none}
+.pastel-300 .house-garden .pc-photo-card>.couple-photo{border-radius:62px 62px 3px 3px;overflow:hidden}
+.pastel-300 .house-garden .pc-photo-caption{color:#85556d;font-size:25px}
+.pastel-300 .house-garden .pc-studio-copy{background:#f5e5e8}
+.pastel-300 .house-garden .pc-presets button{border-color:#bc8da166;background:#fff7ec;color:#754d61;border-radius:12px}
+.pastel-300 .house-garden .pc-presets button[aria-pressed=true]{background:#ead6df;border-color:#995f78}
+.pastel-300 .house-garden .pc-letter-form{background:#fffbf3;border-radius:20px;border-color:#bdab8c66}
+.pastel-300 .house-garden .pc-form-fields :is(input,textarea){background:#fff7ec;border-color:#bdab8c88;color:#654b50;border-radius:9px;padding:12px}
+.pastel-300 .house-garden .pc-form-fields label{color:#85556d}
+.pastel-300 .house-garden .pc-button{background:#85556d;color:#fff7ec;border-color:#85556d;border-radius:30px;padding:13px 23px}
+.pastel-300 .house-garden .pc-venue-card{background:#fffbf3;border-radius:65px 65px 10px 10px;border-color:#bdab8c66;padding:40px 25px}
+.pastel-300 .house-garden .pc-venue-card h3{color:#85556d}
+.pastel-300 .house-garden .pc-round-button{border-color:#bc8da188;color:#85556d;background:#fff7ec}
+.pastel-300 .house-garden-farewell{color:#85556d;padding-block:55px}
+@media(min-width:761px){.pastel-300 .house-arrival .pc-cover-seal{left:auto;right:7vw;top:120px;width:85px;height:100px}.pastel-300 .house-arrival .pc-cover-copy{left:7vw;bottom:12%;width:520px}.pastel-300 .house-arrival h1{font-size:110px}.pastel-300 .house-garden-pavilions{padding:0 36px}.pastel-300 .house-garden-pavilion{border-radius:130px 130px 15px 15px}.pastel-300 .house-garden .pc-event-picture{height:380px}.pastel-300 .house-event-details{left:35px;max-width:560px}}
+@media(max-height:650px) and (max-width:760px){.pastel-300 .house-arrival .pc-cover-seal{width:50px;height:59px;top:111px;left:calc(50% - 25px)}.pastel-300 .house-arrival h1{font-size:61px}.pastel-300 .house-arrival .pc-cover-copy{bottom:78px}.pastel-300 .house-arrival .pc-cover-copy>p{margin-top:12px}}
+/* Native portrait/landscape artwork fills the screen; no synthetic blurred edges. */
+.pastel-300 .house-film-atmosphere{display:none}
+.pastel-300 .house-film,.pastel-300 .house-event-film,.pastel-300 .house-home-still,
+.pastel-300 .house-film-journey[data-event]:not([data-event=""]) :is(.house-event-film,.house-home-still){object-fit:cover!important;object-position:center!important;filter:none;mask-image:none;transform:none}
+.pastel-300 .house-film-stage::after{display:none}
+.pastel-300 .house-event-film{transition:opacity .6s linear}
+.pastel-300 :is(.wardrobe-dialog,.booth-dialog,.gallery-dialog,.blessing-dialog){background:#fff7ec;color:#654b50;border-color:#bdab8c88;border-radius:20px}
+.pastel-300 :is(.wardrobe-dialog,.booth-dialog,.gallery-dialog)::backdrop{background:#654b506b;backdrop-filter:blur(4px)}
+.pastel-300 :is(.wardrobe-header,.wardrobe-chrome,.booth-chrome,.booth-topbar,.booth-tabs){background:#fff7ec;color:#654b50;border-color:#bdab8c66}
+.pastel-300 .wardrobe-header h2,.pastel-300 .wardrobe-look h3,.pastel-300 .wardrobe-reference figcaption{color:#85556d}
+.pastel-300 .wardrobe-look,.pastel-300 .wardrobe-reference img{background:#fffaf1;border-color:#bdab8c66;border-radius:12px}
+.pastel-300 .wardrobe-event-tabs button,.pastel-300 .wardrobe-look-options button{border-color:#bc8da188;color:#85556d;border-radius:20px}
+.pastel-300 .wardrobe-event-tabs button[aria-pressed=true],.pastel-300 .wardrobe-look-options button[aria-pressed=true]{background:#85556d;color:#fff7ec;border-color:#85556d}
+.pastel-300 .wardrobe-intro>span,.pastel-300 .wardrobe-guidance{color:#85556d}
+.pastel-300 .wardrobe-header>button{background:#fff7ec;color:#85556d;border-color:#bc8da188}

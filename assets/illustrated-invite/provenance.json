@@ -1,0 +1,214 @@
+{
+  "provider": "Higgsfield",
+  "model": "Seedance 2.6 Flash",
+  "style_model": "Nano Banana 3",
+  "credits_spent": 199.75,
+  "budget": 210,
+  "native_mobile": [
+    720,
+    1280
+  ],
+  "native_desktop": [
+    1280,
+    720
+  ],
+  "jobs": [
+    {
+      "name": "first-test-not-selected",
+      "job_id": "271349b2-102c-43a7-94ce-f9945c757498",
+      "cost": 45,
+      "status": "completed",
+      "inspection": "Still too painterly; superseded by reference-guided outputs."
+    },
+    {
+      "name": "art-reference",
+      "job_id": "70edfaa4-3916-4a3f-96a7-b01774c355a9",
+      "cost": 0.75,
+      "status": "completed"
+    },
+    {
+      "name": "master-mobile",
+      "job_id": "a96597b4-6112-47ce-a2e0-6b403648cdaf",
+      "cost": 45,
+      "status": "completed",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_092726_a96597b4-6112-47ce-a2e0-6b403648cdaf.mp4"
+    },
+    {
+      "name": "master-desktop",
+      "job_id": "9b567cd6-6aac-4bf2-a281-9f3b109bb866",
+      "cost": 45,
+      "status": "completed",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_092733_9b567cd6-6aac-4bf2-a281-9f3b109bb866.mp4"
+    },
+    {
+      "name": "mandva-mobile",
+      "job_id": "fd07cc10-b473-4a2f-aee8-457e3f176ad3",
+      "cost": 10,
+      "status": "completed",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_092830_fd07cc10-b473-4a2f-aee8-457e3f176ad3.mp4"
+    },
+    {
+      "name": "sangeet-mobile",
+      "job_id": "50318b77-f27f-4c85-992f-f2970a938b69",
+      "cost": 10,
+      "status": "completed",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_092830_50318b77-f27f-4c85-992f-f2970a938b69.mp4"
+    },
+    {
+      "name": "carnival-mobile",
+      "job_id": "e713faeb-778f-4cfc-948a-fdbaeb903c2a",
+      "cost": 10,
+      "status": "completed",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_092830_e713faeb-778f-4cfc-948a-fdbaeb903c2a.mp4"
+    },
+    {
+      "name": "wedding-mobile",
+      "job_id": "d4f95b90-2fc6-4353-b833-fda7820ed3ce",
+      "cost": 10,
+      "status": "completed",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_092830_d4f95b90-2fc6-4353-b833-fda7820ed3ce.mp4"
+    },
+    {
+      "name": "mandva-desktop",
+      "job_id": "4305f868-b626-4848-b393-8bee6dac823a",
+      "cost": 6,
+      "status": "completed",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_093024_4305f868-b626-4848-b393-8bee6dac823a.mp4"
+    },
+    {
+      "name": "sangeet-desktop",
+      "job_id": "70b07c9a-3d5d-4912-bdef-0167b1ae98f6",
+      "cost": 6,
+      "status": "completed",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_093024_70b07c9a-3d5d-4912-bdef-0167b1ae98f6.mp4"
+    },
+    {
+      "name": "carnival-desktop",
+      "job_id": "dbb4a5b8-8021-458d-b86e-f537f6704b6d",
+      "cost": 6,
+      "status": "completed",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_093024_dbb4a5b8-8021-458d-b86e-f537f6704b6d.mp4"
+    },
+    {
+      "name": "wedding-desktop",
+      "job_id": "c6d7a529-3ae3-46be-88e4-0ac437fd53bc",
+      "cost": 6,
+      "status": "completed",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_093024_c6d7a529-3ae3-46be-88e4-0ac437fd53bc.mp4"
+    }
+  ],
+  "picture_wall": "Authentic couple photograph on left and original official logo on right composited inside the physical wall frames.",
+  "presentation": "Full-screen stage with aspect-preserving object-fit:contain shows the complete native frame without stretching or cropping. Plain matching background fills any space caused by differing screen proportions; no decorative or blurred border filler. Event dates and dress codes remain; narrative captions are removed. Garden sections remain continuous and compact. Media and timings unchanged.",
+  "limitations": "Reference-guided mobile edits retain more painterly shading than landscape loops. Separate aspect-ratio adaptations are not pixel-identical camera matches.",
+  "sangeet_clothing_update": {
+    "ledger": "design/SANGEET-GLAM-LEDGER.json",
+    "spent": 68,
+    "walkthrough_interval": [
+      11.75,
+      16.75
+    ],
+    "original_lengths_preserved": true,
+    "other_event_files_unchanged": true,
+    "selected_jobs": [
+      {
+        "name": "loop-mobile",
+        "job_id": "302bbcdd-eb0d-4fd1-88c3-690d5a68f5e0",
+        "status": "completed",
+        "cost": 10,
+        "selected": true,
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_095349_302bbcdd-eb0d-4fd1-88c3-690d5a68f5e0.mp4"
+      },
+      {
+        "name": "loop-desktop",
+        "job_id": "629f1cc0-c2da-40f6-9c21-64af19aea24d",
+        "status": "completed",
+        "cost": 7,
+        "selected": true,
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_095349_629f1cc0-c2da-40f6-9c21-64af19aea24d.mp4"
+      },
+      {
+        "name": "walk-mobile",
+        "job_id": "bcdc823b-eabf-40c0-ae30-74c4f009027c",
+        "status": "completed",
+        "cost": 8,
+        "selected": true,
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_095349_bcdc823b-eabf-40c0-ae30-74c4f009027c.mp4"
+      },
+      {
+        "name": "walk-desktop",
+        "job_id": "b5acdabb-3a7d-4ae2-8d60-5db083561ae4",
+        "status": "completed",
+        "cost": 8,
+        "selected": true,
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_095348_b5acdabb-3a7d-4ae2-8d60-5db083561ae4.mp4"
+      }
+    ]
+  },
+  "disco_update": {
+    "ledger": "design/DISCO-CONTINUITY-LEDGER.json",
+    "credits": 35,
+    "source_interval": [
+      11.75,
+      17.5
+    ],
+    "entry_exit_blended_with_original": true,
+    "camera_durations_unchanged": true,
+    "other_event_media_unchanged": true,
+    "jobs": [
+      {
+        "name": "guide-mobile",
+        "job_id": "c6dd2ad1-5392-4e64-ac37-65bcaa754b9d",
+        "status": "completed",
+        "cost": 1,
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_100335_c6dd2ad1-5392-4e64-ac37-65bcaa754b9d.png"
+      },
+      {
+        "name": "guide-desktop",
+        "job_id": "33e1c809-4088-4396-98c7-b5576969aa54",
+        "status": "completed",
+        "cost": 1,
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_100341_33e1c809-4088-4396-98c7-b5576969aa54.png"
+      },
+      {
+        "name": "loop-mobile",
+        "job_id": "f2aa685b-ca8a-4074-805f-8cb48d6c486a",
+        "status": "completed",
+        "cost": 9,
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_100852_f2aa685b-ca8a-4074-805f-8cb48d6c486a.mp4"
+      },
+      {
+        "name": "loop-desktop",
+        "job_id": "e98037e6-cd69-4f92-9bae-99b8f6fbcff9",
+        "status": "completed",
+        "cost": 6,
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_100851_e98037e6-cd69-4f92-9bae-99b8f6fbcff9.mp4"
+      },
+      {
+        "name": "walk-mobile",
+        "job_id": "3c1223e6-5cae-475e-b67a-56f3238ea2f9",
+        "status": "completed",
+        "cost": 9,
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_100852_3c1223e6-5cae-475e-b67a-56f3238ea2f9.mp4"
+      },
+      {
+        "name": "walk-desktop",
+        "job_id": "5fb6f212-4701-486d-accd-55487c4297a2",
+        "status": "completed",
+        "cost": 9,
+        "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3J90GywoMXRU0YI8REjyC66ccAp/hf_20261224_100851_5fb6f212-4701-486d-accd-55487c4297a2.mp4"
+      }
+    ]
+  },
+  "picture_wall_correction": {
+    "variant": "desktop",
+    "interval": [
+      8.5,
+      12
+    ],
+    "photo": "Original couple photograph clipped to physical scalloped arch opening",
+    "logo": "Original official logo on one arch-shaped paper field, without rectangular padding bands",
+    "frame_count_preserved": 721,
+    "credits": 0
+  },
+  "removed_garden_section": "celebrations"
+}

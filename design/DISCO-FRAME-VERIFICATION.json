@@ -1,0 +1,14 @@
+[
+  {
+    "variant": "mobile",
+    "before_frames": 713,
+    "after_frames": 713,
+    "changed_frames_outside_sangeet": []
+  },
+  {
+    "variant": "desktop",
+    "before_frames": 721,
+    "after_frames": 721,
+    "changed_frames_outside_sangeet": []
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "source_size": [
+    720,
+    1280
+  ],
+  "photo": "assets/pastel-300/couple-wall.jpg",
+  "logo": "assets/official-wedding-logo.jpg",
+  "photo_rect": [
+    166,
+    321,
+    299,
+    522
+  ],
+  "logo_rect": [
+    418,
+    322,
+    551,
+    521
+  ],
+  "master_patch_start": 8.333333333333334,
+  "master_patch_frames": 88
+}

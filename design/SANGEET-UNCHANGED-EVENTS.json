@@ -1,0 +1,26 @@
+[
+  {
+    "path": "assets/illustrated-invite/mandva-mobile.mp4",
+    "sha256": "018383b18bd7d1d7e15dd6b5190d25a3053631907925af2b635c8fa2c16d5de2"
+  },
+  {
+    "path": "assets/illustrated-invite/carnival-mobile.mp4",
+    "sha256": "7ee62ce3b0a23bf53d737a2a9b5a8421446aad227269b37ad08eb6528a6360dd"
+  },
+  {
+    "path": "assets/illustrated-invite/wedding-mobile.mp4",
+    "sha256": "3cbe0b5739cfaaae778983734f2746f4fbd9628c8d49650915b59d1534e7429f"
+  },
+  {
+    "path": "assets/illustrated-invite/mandva-desktop.mp4",
+    "sha256": "3d7012ee669122bb78f39bb2107332476794d82716d19d2b65b58ac68c6ba94c"
+  },
+  {
+    "path": "assets/illustrated-invite/carnival-desktop.mp4",
+    "sha256": "4e224cf035227e23787982faee0a422586601d3b5d4b41477c2200c2b8c8b9b7"
+  },
+  {
+    "path": "assets/illustrated-invite/wedding-desktop.mp4",
+    "sha256": "857e46508185b564440efb5e7461d57e3e2a52962f1a19c39ae22d144e14409e"
+  }
+]
