@@ -1,0 +1,34 @@
+{
+  "before_assets_bytes": 805638790,
+  "after_assets_bytes": 97764102,
+  "before_build_bytes": 806161800,
+  "after_build_bytes": 97972283,
+  "public_files": 69,
+  "largest_file": "assets/illustrated-invite/master-mobile.mp4",
+  "largest_file_bytes": 24422939,
+  "removed_paths": 3392,
+  "retained_asset_bytes_changed": [],
+  "backup": "/tmp/moxali-pre-cleanup-20261224.tar",
+  "css": {
+    "source_stylesheets": [
+      "invitation.css",
+      "guest-atelier.css",
+      "wedding-experience.css",
+      "keepsake-collection.css",
+      "event-wardrobe.css",
+      "royal-palette.css",
+      "palace-invitation.css",
+      "house-journey.css",
+      "pastel-300.css",
+      "invite-refinements.css",
+      "illustrated-edition.css",
+      "garden-refinement.css",
+      "garden-cohesion.css",
+      "continuous-garden.css"
+    ],
+    "before_bytes": 202858,
+    "after_bytes": 85436,
+    "unused_selectors_removed": 1424,
+    "overridden_properties_removed": 413
+  }
+}

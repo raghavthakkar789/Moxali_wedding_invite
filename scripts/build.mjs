@@ -1,6 +1,18 @@
-import { mkdir, rm, copyFile, cp } from 'node:fs/promises';
-await rm('dist', { recursive: true, force: true });
-await mkdir('dist', { recursive: true });
-for (const file of ['continuous-garden.css','garden-cohesion.css','garden-refinement.css','illustrated-edition.css','invite-refinements.css','pastel-300.css','living-event-math.mjs','house-journey.mjs','house-journey.css','palace-invitation.mjs','palace-invitation.css','scroll-film-math.mjs','heritage-theme.css','wedding-film.mjs','wedding-film.css','royal-palette.css','wardrobe-plan.mjs','event-wardrobe.mjs','event-wardrobe.css','keepsake-design.mjs','keepsake-collection.css','wedding-art.mjs','wedding-experience.css','guest-atelier.css','guest-design.mjs','couple-photos.mjs','photo-booth.mjs','face-effects.mjs','index.html','card-projection.mjs','card-tracking.mjs','emerald-ivory.css','refinement.mjs','guest-features.mjs','event-config.mjs','invitation.css','editorial-story.mjs','directed-story.mjs','story-direction.mjs','directed-story.css','cinematic-invite.css','opening-sequence.mjs','opening-math.mjs','opening-sequence.css','cinematic-effects.mjs','app.mjs','english-invitation.mjs','scroll-frames.mjs','frame-sequences.mjs','translations.mjs','content.mjs','film-manifest.mjs']) await copyFile(file, `dist/${file}`);
-await cp('assets', 'dist/assets', { recursive: true });
-console.log('Built static invitation into dist/');
+import {mkdir,rm,copyFile,stat,readFile} from 'node:fs/promises';
+import {dirname,resolve,sep} from 'node:path';
+const root=resolve('.');
+const files=JSON.parse(await readFile('site-files.json','utf8'));
+const unique=new Set(files);
+if(unique.size!==files.length)throw Error('Duplicate paths in site-files.json');
+let bytes=0,largest={file:'',bytes:0};
+// Validate before replacing the existing build.
+for(const file of files){
+ const path=resolve(file);if(!path.startsWith(root+sep)||file.split('/').some(s=>s.startsWith('.')))throw Error(`Invalid public path: ${file}`);
+ const info=await stat(path);if(!info.isFile())throw Error(`Not a file: ${file}`);
+ if(info.size>25*1024*1024)throw Error(`${file} exceeds Cloudflare Pages' 25 MiB per-file limit.`);
+ bytes+=info.size;if(info.size>largest.bytes)largest={file,bytes:info.size};
+}
+await rm('dist',{recursive:true,force:true});
+for(const file of files){await mkdir(dirname(`dist/${file}`),{recursive:true});await copyFile(file,`dist/${file}`);}
+console.log(`Built ${files.length} files (${(bytes/1024/1024).toFixed(2)} MiB) into dist/.`);
+console.log(`Largest: ${largest.file} (${(largest.bytes/1024/1024).toFixed(2)} MiB; limit 25 MiB).`);

@@ -1,5 +1,4 @@
-const art=name=>`assets/wardrobe/${name}.svg`;
-const look=(id,label,en)=>({id,label,en,image:art(id)});
+const look=(id,label,en)=>({id,label,en});
 export const wardrobePlan={
  mandva:{title:'માંડવો / ગૃહશાંતિ',date:'25 January 2027',theme:'પરંપરાના રંગ',colors:['#D99083','#174C3C','#B88A3B'],her:'બાંધણી, સિલ્ક અથવા પટોળાની સાડી',him:'કુર્તા સાથે કોટી',women:[look('mandva-bandhani','બાંધણીની સાડી','Bandhani saree'),look('mandva-silk','સિલ્કની સાડી','Silk saree'),look('mandva-patola','પટોળાની સાડી','Patola saree')],men:[look('mandva-koti','કુર્તા સાથે કોટી','Kurta with koti')]},
  sangeet:{title:'સંગીત સંધ્યા',date:'25 January 2027',theme:'Glitz & Glam',colors:['#174C3C','#B88A3B','#D99083'],her:'ચમકદાર લહેંગો, ગાઉન અથવા સાડી',him:'ટક્સીડો',women:[look('sangeet-lehenga','ચમકદાર લહેંગો','Bling lehenga'),look('sangeet-gown','ચમકદાર ગાઉન','Embellished gown'),look('sangeet-saree','ચમકદાર સાડી','Shimmer saree')],men:[look('sangeet-tuxedo','ટક્સીડો','Tuxedo')]},

@@ -8,7 +8,6 @@ export const ceremonyIcons={
  classic:'<path d="M30 65q-17-34 6-40 14-3 14 18 0-21 14-18 23 6 6 40L50 83z"/><path d="M17 50q-12 20 8 32m58-32q12 20-8 32"/>'
 };
 export const ceremonyIcon=id=>`<svg viewBox="0 0 100 100" aria-hidden="true" class="ceremony-icon"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ceremonyIcons[id]||ceremonyIcons.wedding}</g></svg>`;
-export function toranMarkup(){return `<svg class="wedding-toran" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15Q150 95 300 15Q450 95 600 15Q750 95 900 15Q1050 95 1200 15" fill="none" stroke="#B88A3B" stroke-width="12"/>${Array.from({length:41},(_,i)=>{const x=i*30,y=15+35*Math.sin((i%10)/10*Math.PI);return `<g transform="translate(${x} ${y})">${flowers}<path d="M0 13q-15 18 0 38 15-20 0-38" fill="#174C3C" stroke="#B88A3B" stroke-width="1"/></g>`;}).join('')}<g stroke="#B88A3B" stroke-width="2" fill="#B88A3B">${[150,450,750,1050].map(x=>`<path d="M${x} 50v35m-12 15q0-22 12-22t12 22z"/><circle cx="${x}" cy="105" r="3"/>`).join('')}</g></svg>`;}
 export function drawWeddingFrame(ctx,{filter,color='#B88A3B',strength=.8}){
  const w=ctx.canvas.width,h=ctx.canvas.height,palettes={wedding:['#802D23','#B88A3B','#B88A3B'],mandva:['#D99083','#B88A3B','#B88A3B'],sangeet:['#174C3C','#B88A3B','#D99083'],haldi:['#B88A3B','#B88A3B','#B88A3B'],classic:['#174C3C','#B88A3B','#D99083']};const [base,petal,accent]=palettes[filter]||palettes.wedding;
  ctx.save();ctx.globalAlpha=.65+strength*.35;

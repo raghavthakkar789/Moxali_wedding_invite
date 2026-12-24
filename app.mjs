@@ -1,81 +1,12 @@
+import {createGuestControls} from './guest-controls.mjs';
 import {initHouseJourney} from './house-journey.mjs';
-import {setupEventWardrobe} from './event-wardrobe.mjs';
-import {refineKeepsakeDesign} from './keepsake-design.mjs';
-import {photoMarkup} from './couple-photos.mjs';
-import {designGuestExperience} from './guest-design.mjs';
-import {prepareInvitation} from './refinement.mjs';
 import {initGuestFeatures,initSelfie} from './guest-features.mjs';
-import { initEnglishInvitation } from './english-invitation.mjs';
-import { events, gallery, blessings } from './content.mjs';
-import { initPalaceInvitation } from './palace-invitation.mjs';
-import { posterFor } from './film-manifest.mjs';
+import {initEnglishInvitation} from './english-invitation.mjs';
+import {initPalaceInvitation} from './palace-invitation.mjs';
+import {photoMarkup} from './couple-photos.mjs';
+import {gallery} from './content.mjs';
 
-const asset = name => posterFor(name);
-const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-
-// These fixed details deliberately contain no guessed year, time or map destination.
-document.querySelector('#schedule').innerHTML = events.map((event, index) => `
-  <article class="schedule-item reveal"><span class="schedule-flower" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><h3>${event.title}</h3><p class="schedule-date" lang="en">${event.date}</p><p class="schedule-meta">${event.period} · <span lang="en">${event.venue}</span></p></article>`).join('');
-
-document.querySelector('#event-sections').innerHTML = events.map((event, index) => `
-  <section class="split event-section ${event.color}" id="${event.id}" data-scene="${String(index + 9).padStart(2, '0')}" aria-labelledby="${event.id}-title">
-    <div class="scene-art ${event.cropped ? 'clipped-art' : ''}" aria-hidden="true"><img src="${asset(event.image)}" loading="lazy" decoding="async" width="1536" height="1024" alt=""></div>
-    <div class="scene-copy reveal"><span class="eyebrow">ઉજવણી / ${['૦૧','૦૨','૦૩','૦૪'][index]}</span><h2 id="${event.id}-title">${event.title}</h2><p class="event-subtitle">${event.subtitle}</p><p class="event-description">${event.description}</p>
-      <div class="event-meta"><div><strong lang="en">${event.date}</strong><small>${event.period}</small></div><div><strong lang="en">${event.venue}</strong><small>ઉજવણીનું સ્થળ</small></div></div>
-      <details class="dress-code"><summary>પહેરવેશ માટે સૂચન</summary><p><b>સ્ત્રીઓ:</b> ${event.her}</p><p><b>પુરુષો:</b> ${event.him}</p></details>
-      <div class="event-actions"><button class="button primary" type="button" data-demo="map">સ્થળ જુઓ <span aria-hidden="true">↗</span></button><button class="button secondary" type="button" data-demo="calendar">કૅલેન્ડરમાં ઉમેરો <span aria-hidden="true">＋</span></button></div>
-    </div>
-  </section>`).join('');
-
-document.querySelector('#gallery-grid').innerHTML = gallery.map((image, index) => `
-  <button type="button" class="gallery-card reveal" data-gallery-index="${index}" aria-label="તસવીર ખોલો: ${image.title}"><span class="gallery-picture clipped-art">${photoMarkup(image)}<span class="gallery-open" aria-hidden="true">↗</span></span><span class="gallery-title">${image.title}</span><span class="gallery-caption">${image.caption}</span></button>`).join('');
-
-document.querySelector('#blessing-grid').innerHTML = blessings.map(blessing => `
-  <article class="blessing-card reveal"><span class="quote" aria-hidden="true">“</span><blockquote>${escapeHTML(blessing.text)}</blockquote><div class="blessing-author"><span class="blessing-initial" aria-hidden="true">${escapeHTML(blessing.initial)}</span><span>${escapeHTML(blessing.name)}</span></div></article>`).join('');
-
-prepareInvitation();
-designGuestExperience();
-refineKeepsakeDesign();
-// Share the approved, isolated wedding monogram across the invitation stationery.
-for (const mark of document.querySelectorAll('.seal-emblem,.holder-wax,.envelope-seal')) {
- const logo = document.createElement('img');
- logo.src = 'assets/wedding-emblem.png';
- logo.alt = '';
- logo.className = 'wedding-logo';
- logo.width = 1536; logo.height = 1024;
- mark.replaceChildren(logo);
-}
-const closingEmblem = document.createElement('img');
-closingEmblem.src = 'assets/wedding-emblem.png';
-closingEmblem.alt = 'Moxali and Meet wedding emblem with peacock, swing and traditional motifs';
-closingEmblem.className = 'closing-wedding-emblem';
-closingEmblem.width = 1536; closingEmblem.height = 1024;
-document.querySelector('#closing .scene-copy').prepend(closingEmblem);
-setupEventWardrobe();
-const invitationExperience = {openInvitation:()=>window.__palaceInvitation?.openInvitation()};
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-if ('IntersectionObserver' in window) {
-  document.documentElement.classList.add('enhanced');
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.08, rootMargin: '0px 0px 30px 0px' });
-  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
-}
-
-const openButton = document.querySelector('#open-invitation');
-openButton.addEventListener('click', async () => {
-  openButton.disabled = true;
-  // Start inside the opening tap so phone browsers retain the audio permission gesture.
-  const weddingSong=document.querySelector('#background-music');
-  weddingSong.play().catch(()=>setMusicUI(false));
-  try { await invitationExperience.openInvitation(); }
-  finally { openButton.disabled = false; }
-});
-
+createGuestControls();
 let toastTimer;
 const showToast = text => {
   const toast = document.querySelector('#toast');
@@ -152,5 +83,5 @@ document.addEventListener('invitation-language',()=>setMusicUI(!audio.paused));
 initGuestFeatures();
 initSelfie();
 initEnglishInvitation();
-initPalaceInvitation({continuousHouse:true});
+initPalaceInvitation();
 initHouseJourney();

@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,stat,readdir} from 'node:fs/promises';
+import {resolve,dirname} from 'node:path';
+const files=JSON.parse(await readFile('site-files.json','utf8'));
+test('deployment contains only current public files and meets free Pages upload limits',async()=>{assert.equal(new Set(files).size,files.length);assert.ok(files.length<=1000);assert.ok(files.includes('index.html'));for(const file of files){assert.doesNotMatch(file,/^(?:docs|design|scripts|tests|\.git)\//);const info=await stat(file);assert.ok(info.isFile());assert.ok(info.size<=25*1024*1024,`${file} exceeds 25 MiB`);}});
+test('all application imports and literal local assets are included in the public manifest',async()=>{const set=new Set(files.map(f=>resolve(f)));for(const file of files.filter(f=>/\.(?:html|css|mjs)$/.test(f)&&!f.startsWith('assets/'))){const text=await readFile(file,'utf8');for(const m of text.matchAll(/(?:from\s*|import\s*\(?)['"](\.[^'"]+\.mjs)['"]/g))assert.ok(set.has(resolve(dirname(file),m[1])),`${file}: missing import ${m[1]}`);for(const m of text.matchAll(/(?:\.\/)?assets\/[A-Za-z0-9_./${}?():-]+/g)){const asset=m[0].replace(/^\.\//,'');if(asset.includes('${')||asset.endsWith('/wasm'))continue;assert.ok(set.has(resolve(asset)),`${file}: unshipped ${asset}`);}}});
+test('every retained asset belongs to the public manifest',async()=>{async function walk(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=`${dir}/${e.name}`;out.push(...(e.isDirectory()?await walk(p):[p]));}return out;}const set=new Set(files);for(const file of await walk('assets'))assert.ok(set.has(file),`Orphan asset: ${file}`);});

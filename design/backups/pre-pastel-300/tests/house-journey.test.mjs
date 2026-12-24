@@ -1,4 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {livingJourneyFrame,livingEvents,livingHomes} from '../living-event-math.mjs';import {readFileSync} from 'node:fs';
-test('restored camera timeline is monotonic and ends in the garden',()=>{let last=-1;for(let i=0;i<=1000;i++){const f=livingJourneyFrame(i/1000);assert.ok(f.time>=last);last=f.time;}assert.equal(last,29.95);});
-test('each home and ceremony has its own viewing pause',()=>{for(const scene of [...livingEvents,...livingHomes]){const f=livingJourneyFrame((scene.from+scene.to)/2);assert.equal(f.time,scene.start);assert.equal(f.rest,true);}});
-test('cover, menu rooms and separate home media are restored',()=>{const s=readFileSync('house-journey.mjs','utf8');assert.match(s,/main.replaceChildren\(cover,tunnel\)/);assert.match(s,/house-room-dialog/);assert.match(s,/house-home-still/);assert.doesNotMatch(s,/garden.append|integrated-walk-/);});

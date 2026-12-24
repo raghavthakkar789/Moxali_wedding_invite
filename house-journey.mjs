@@ -1,4 +1,4 @@
-import {createScrollDecoder} from './wedding-film.mjs';
+import {createScrollDecoder} from './scroll-video.mjs';
 import {events} from './content.mjs';
 import {translations} from './translations.mjs';
 import {wardrobePlan} from './wardrobe-plan.mjs';
@@ -11,7 +11,6 @@ export function initHouseJourney(){
  const rooms=['our-story','families','gallery','selfie','blessings','venues'],features=[];
  for(const id of rooms){let content=main.querySelector('#'+id);if(!content)continue;if(id==='families'){const n=document.createElement('section');n.id=id;n.className='house-family-content';n.innerHTML=content.querySelector('.pc-family-paper').innerHTML;content=n;}content.classList.add('house-garden-pavilion');features.push(content);}
  const wordmark=document.querySelector('.pc-wordmark');if(wordmark){wordmark.href='#wedding-journey';wordmark.innerHTML='<img src="assets/official-wedding-logo.jpg" alt="Meet & Moxali">';}
- document.querySelector('.pc-menu-toggle')?.remove();document.querySelector('.pc-menu')?.remove();
  const tunnel=document.createElement('section');tunnel.id='wedding-journey';tunnel.className='house-film-journey';tunnel.setAttribute('aria-label','From our street, through our wedding home, to the garden');
  tunnel.innerHTML=`<div class="house-film-stage"><video class="house-film" muted playsinline preload="auto" poster="assets/illustrated-invite/poster-entrance-mobile.webp" aria-label="One continuous camera walk from the street through our furnished wedding home to the garden"></video><img class="house-home-still" alt="A quiet detail of our wedding home" hidden><button class="house-camera-toggle" type="button" aria-pressed="false">Pause motion</button><video class="house-event-film" muted playsinline loop preload="none" aria-label="The ceremony continues while the camera rests"></video><div class="house-film-shade"></div><div class="house-event-details" hidden></div><div class="house-film-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span class="house-film-loading" role="status">Preparing your wedding home…</span></div>`;
  const stage=tunnel.querySelector('.house-film-stage');
@@ -19,8 +18,6 @@ export function initHouseJourney(){
  const arrival=document.createElement('div');arrival.className='house-arrival';arrival.innerHTML=cover.innerHTML;arrival.querySelector('picture')?.remove();arrival.querySelector('.pc-cover-shade')?.remove();arrival.querySelector('.pc-enter')?.remove();arrival.querySelector('.pc-cover-copy').insertAdjacentHTML('beforeend','<p class="house-scroll-cue">Scroll gently to open the doors ↓</p>');stage.append(arrival);
  const walk=document.createElement('div');walk.className='house-walk-space';walk.setAttribute('aria-hidden','true');
  const garden=document.createElement('section');garden.id='garden';garden.className='house-garden';garden.setAttribute('aria-label','Our garden gathering');garden.innerHTML='<header class="house-garden-welcome"><span class="pc-index">OUR GARDEN GATHERING</span><h2>Stay a little.<br><em>Make a memory.</em></h2><p>Our story brings us here, together. Meet our families, wander through our photographs, leave a blessing and take a little memory home.</p><nav class="garden-directory" aria-label="Explore our garden"><a href="#our-story">Our story</a><a href="#families">Our families</a><a href="#gallery">Photographs</a><a href="#selfie">Photo studio</a><a href="#blessings">Leave a blessing</a><a href="#venues">Venues</a></nav><span class="house-garden-scroll">STAY, EXPLORE & CELEBRATE ↓</span></header><div class="house-garden-pavilions"></div><div class="house-garden-farewell"><p>With love, always.</p><span>Meet & Moxali</span><a href="#wedding-journey">Back to our front door ↑</a></div>';
- features.find(n=>n.id==='families')?.querySelector('a[href="#celebrations"]')?.remove();
- const skip=document.querySelector('.skip-link');if(skip){skip.href='#garden';skip.textContent='Explore the garden';}
  garden.querySelector('.house-garden-pavilions').append(...features);tunnel.append(walk,garden);main.replaceChildren(tunnel);
  const details=stage.querySelector('.house-event-details');
  const sentinel=document.createElement('span');sentinel.id='closing';sentinel.hidden=true;main.append(sentinel);
