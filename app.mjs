@@ -1,3 +1,4 @@
+import {initHouseJourney} from './house-journey.mjs';
 import {setupEventWardrobe} from './event-wardrobe.mjs';
 import {refineKeepsakeDesign} from './keepsake-design.mjs';
 import {photoMarkup} from './couple-photos.mjs';
@@ -6,7 +7,7 @@ import {prepareInvitation} from './refinement.mjs';
 import {initGuestFeatures,initSelfie} from './guest-features.mjs';
 import { initEnglishInvitation } from './english-invitation.mjs';
 import { events, gallery, blessings } from './content.mjs';
-import { initEditorialStory } from './editorial-story.mjs';
+import { initPalaceInvitation } from './palace-invitation.mjs';
 import { posterFor } from './film-manifest.mjs';
 
 const asset = name => posterFor(name);
@@ -51,7 +52,7 @@ closingEmblem.className = 'closing-wedding-emblem';
 closingEmblem.width = 1536; closingEmblem.height = 1024;
 document.querySelector('#closing .scene-copy').prepend(closingEmblem);
 setupEventWardrobe();
-const invitationExperience = initEditorialStory();
+const invitationExperience = {openInvitation:()=>window.__palaceInvitation?.openInvitation()};
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window) {
@@ -151,3 +152,5 @@ document.addEventListener('invitation-language',()=>setMusicUI(!audio.paused));
 initGuestFeatures();
 initSelfie();
 initEnglishInvitation();
+initPalaceInvitation({continuousHouse:true});
+initHouseJourney();

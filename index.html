@@ -1,30 +1,34 @@
 <!doctype html>
-<html lang="en" data-language="en" class="editorial-edition">
+<html lang="en" data-language="en" class="editorial-edition palace-boot">
 <head>
   <meta charset="utf-8">
   <script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#174C3C">
+  <meta name="theme-color" content="#f3ead9">
   <meta name="description" content="Moxali & Meet — A celebration of love, family and forever. 25–26 January 2027.">
   <meta property="og:title" content="Moxali & Meet | A story written in love">
   <meta property="og:description" content="25–26 January 2027 · SRK Resort & Fern · Join us as our forever begins.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/film/welcome.webp">
+  <meta property="og:image" content="assets/story-film/haveli.webp">
   <title>Moxali & Meet — A story written in love</title>
-  <link rel="icon" href="assets/wedding-emblem.png" type="image/png">
-  <link rel="preload" href="assets/fonts/gujarati-serif.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/opening/carved-doors.webp" as="image">
+  <link rel="icon" href="assets/official-wedding-logo.jpg" type="image/jpeg">
+  <link rel="preload" href="assets/fonts/english-serif.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/story-film/cover-mobile.webp" as="image" media="(max-width:760px)">
   <link rel="stylesheet" href="invitation.css">
-  <link rel="stylesheet" href="opening-sequence.css">
-  <link rel="stylesheet" href="directed-story.css">
-  <link rel="stylesheet" href="cinematic-invite.css">
-  <link rel="stylesheet" href="emerald-ivory.css">
-  <script type="module" src="app.mjs" onerror="document.documentElement.classList.remove('invitation-locked')"></script>
+
+
+
+
+  <script type="module" src="app.mjs" onerror="document.documentElement.classList.remove('invitation-locked','palace-boot')"></script>
 <link rel="stylesheet" href="guest-atelier.css">
 <link rel="stylesheet" href="wedding-experience.css">
 <link rel="stylesheet" href="keepsake-collection.css">
 <link rel="stylesheet" href="event-wardrobe.css">
 <link rel="stylesheet" href="royal-palette.css">
+
+
+<link rel="stylesheet" href="palace-invitation.css">
+<link rel="stylesheet" href="house-journey.css">
 </head>
 <body>
   <a class="skip-link" href="#mandva">Explore the celebrations</a>
@@ -36,7 +40,7 @@
   </header>
   <main>
     <section class="hero" id="invitation" aria-labelledby="hero-title" data-scene="01">
-      <div class="scene-art hero-art" aria-hidden="true"><img src="assets/film/welcome.webp" width="1672" height="941" fetchpriority="high" alt=""></div>
+      <div class="scene-art hero-art" aria-hidden="true"><img src="assets/film/welcome.webp" width="1672" height="941" fetchpriority="low" loading="lazy" alt=""></div>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-copy">
         <span class="eyebrow">A wedding invitation</span>
@@ -112,7 +116,7 @@
       <div class="scene-copy reveal"><span class="eyebrow">The next chapter includes you</span><h2 id="closing-title">In our next memory,<br><em>you will be there.</em></h2><p>Awaiting your love and blessings.</p><p class="signature" lang="en">Moxali & Meet</p><span class="little-flourish" aria-hidden="true"></span><a class="quiet-link" href="#invitation">Back to the beginning <span aria-hidden="true">↑</span></a></div>
     </section>
   </main>
-  <footer class="site-footer"><span class="footer-names" lang="en">Moxali <i>&</i> Meet</span><p>A demo invitation, made with love.</p><p>Your story. Your celebration.</p></footer>
+
 
   <dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-caption"><button class="dialog-close" type="button" data-close-dialog aria-label="Close photograph">×</button><div class="lightbox-art clipped-art"><img id="gallery-image" alt="" src="assets/film/meetup.webp" width="1586" height="992"></div><div class="lightbox-bottom"><button id="gallery-prev" type="button" aria-label="Previous photograph">←</button><div><h3 id="gallery-caption"></h3><p id="gallery-description"></p></div><button id="gallery-next" type="button" aria-label="Next photograph">→</button></div></dialog>
   <dialog id="blessing-dialog" class="blessing-dialog" aria-labelledby="blessing-dialog-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Close the blessings book">×</button><span class="little-flourish" aria-hidden="true"></span><h2 id="blessing-dialog-title">A few words of love.</h2><p class="dialog-note">This is a demo. Your information will not be saved or sent.</p><form id="blessing-form"><label for="guest-name">Your name</label><input id="guest-name" name="guest-name" type="text" maxlength="60" required autocomplete="off"><label for="guest-message">Your blessing</label><textarea id="guest-message" name="guest-message" rows="4" maxlength="280" required></textarea><button class="button primary" type="submit">Send your blessing <span aria-hidden="true">↗</span></button></form><div id="blessing-success" hidden role="status"><span class="success-flower" aria-hidden="true">❧</span><h3>Thank you for your love!</h3><p>Your blessing has not been saved in this demo.<br>In the finished invitation it will appear in the guestbook.</p><button class="button secondary" type="button" data-close-dialog>Go back</button></div></dialog>

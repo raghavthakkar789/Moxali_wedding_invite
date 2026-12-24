@@ -21,4 +21,10 @@ const server = http.createServer(async (request, response) => {
   const stream=createReadStream(path,range?{start:range.start,end:range.end}:{});stream.on('error',()=>response.destroy());stream.pipe(response);
  }catch{response.writeHead(404);response.end('Not found');}
 });
+server.on('error',error=>{
+ if(error.code==='EADDRINUSE'){
+  console.error(`Port ${port} is already in use. If the invitation is already running, open http://127.0.0.1:${port} .\nTo start another preview, run: PORT=${port+1} npm start`);
+ }else console.error(`Could not start preview: ${error.message}`);
+ process.exitCode=1;
+});
 server.listen(port,'127.0.0.1',()=>console.log(`Invitation preview: http://127.0.0.1:${port}`));

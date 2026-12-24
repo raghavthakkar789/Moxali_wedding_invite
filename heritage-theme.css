@@ -1,0 +1,68 @@
+/* One painterly material palette throughout; guest data, layouts and controls stay intact. */
+html.wedding-film-edition{--heritage-paper:#f3ead9;--heritage-sage:#76866a;--heritage-wine:#754637;--heritage-wood:#644a35;--heritage-gold:#a38653;--heritage-rose:#bf8c79;--royal-ivory:var(--heritage-paper);--antique-gold:var(--heritage-gold);--royal-emerald:var(--heritage-sage);--royal-maroon:var(--heritage-wine);--lotus-pink:var(--heritage-rose);--paper:var(--heritage-paper);--white:var(--heritage-paper);--ivory:var(--heritage-paper);--ink:var(--heritage-wood);--forest:var(--heritage-wine);--emerald:var(--heritage-sage);--gold:var(--heritage-gold);--muted:var(--heritage-wood)}
+.wedding-film-edition :is(.site-header,.site-header .countdown-digits,.music-toggle){color:var(--heritage-wood)}
+.wedding-film-edition :is(.section-heading,.atelier-heading,.keepsake-section-title) h2{color:var(--heritage-wood)}
+.wedding-film-edition :is(.section-heading,.atelier-heading,.keepsake-section-title) h2 em{color:var(--heritage-wine)}
+.wedding-film-edition :is(.section-heading,.atelier-heading,.keepsake-section-title)>p{color:var(--heritage-wood)}
+.wedding-film-edition :is(.eyebrow,.keepsake-kicker,.studio-index){color:var(--heritage-gold)}
+.wedding-film-edition .button.primary{background:var(--heritage-wine);border-color:var(--heritage-wine);color:var(--heritage-paper);box-shadow:none}
+.wedding-film-edition .button.secondary{border-color:var(--heritage-gold);color:var(--heritage-wood);background:var(--heritage-paper)}
+.wedding-film-edition .button:hover{box-shadow:0 4px 15px #644a3520}
+.wedding-film-edition :is(#selfie,#gallery,#venues,#event-details,#blessings){background-color:var(--heritage-paper);border-color:var(--heritage-gold);background-image:radial-gradient(ellipse at 0 0,#a3865311,transparent 65%),repeating-linear-gradient(100deg,transparent 0 12px,#a3865304 12px 13px)}
+.wedding-film-edition :is(#event-details,#venues){background-image:linear-gradient(#f3ead9f2,#f3ead9f5),url('assets/story-film/portraits.webp');background-size:cover;background-position:center}
+.wedding-film-edition :is(.event-detail-card,.venue-card){background:var(--heritage-paper);color:var(--heritage-wood);border:1px solid var(--heritage-gold);box-shadow:0 8px 28px #644a3518;outline:1px solid #a3865333;outline-offset:-8px;border-radius:65px 65px 3px 3px / 35px 35px 3px 3px}
+.wedding-film-edition :is(.event-detail-card,.venue-card) :is(h3,p,.detail-date,.text-button,.dress-code summary){color:var(--heritage-wood)!important}
+.wedding-film-edition .event-detail-card .event-emblem{background:var(--heritage-wine);border-color:var(--heritage-gold);color:var(--heritage-paper)}
+.wedding-film-edition .destination-illustration{background:#d9cbb1;border-color:var(--heritage-gold)}
+.wedding-film-edition .event-details-section :is(.detail-date,.eyebrow){color:var(--heritage-wine)}
+.wedding-film-edition .event-section .scene-copy{background:linear-gradient(140deg,#f3ead9,#e9dcc4);color:var(--heritage-wood);border-color:var(--heritage-gold)}
+.wedding-film-edition .event-section .scene-copy :is(h2,p,.story-line,.event-meta strong,.event-meta small){color:var(--heritage-wood)}
+.wedding-film-edition .event-section .scene-copy .signature{color:var(--heritage-wine)}
+.wedding-film-edition .event-section .scene-art{border-color:var(--heritage-gold)}
+.wedding-film-edition .event-section .event-meta{border-color:#a3865355}
+.wedding-film-edition :is(.wardrobe-trigger,.wardrobe-header,.wardrobe-dialog,.wardrobe-event-tabs,.wardrobe-intro,.wardrobe-looks){background:var(--heritage-paper);color:var(--heritage-wood);border-color:var(--heritage-gold)}
+.wedding-film-edition .wardrobe-dialog :is(h2,h3,p,.wardrobe-guidance,.wardrobe-theme,.wardrobe-look-caption){color:var(--heritage-wood)}
+.wedding-film-edition .wardrobe-event-tabs button{background:var(--heritage-paper);color:var(--heritage-wood);border-color:var(--heritage-gold)}
+.wedding-film-edition .wardrobe-event-tabs button[aria-pressed=true]{background:var(--heritage-wine);color:var(--heritage-paper)}
+.wedding-film-edition .wardrobe-look{background:#eee2ca;border-color:#a3865377}
+.wedding-film-edition #selfie .portrait-console{background:#e7dbc2;border-color:var(--heritage-gold);box-shadow:0 12px 35px #644a3520}
+.wedding-film-edition #selfie .portrait-console :is(h3,p,.keepsake-kicker,.portrait-caption,.keepsake-process p,.studio-help,.portrait-console>.eyebrow){color:var(--heritage-wood)}
+.wedding-film-edition #selfie .keepsake-process :is(p,span){color:var(--heritage-wood)}
+.wedding-film-edition #selfie .portrait-privacy{background:var(--heritage-paper);color:var(--heritage-wood);border-color:var(--heritage-gold)}
+.wedding-film-edition #selfie [data-studio-preset]{border-color:#a3865366}
+.wedding-film-edition #selfie [data-studio-preset][aria-pressed=true]{border-color:var(--heritage-wine);background:#75463712}
+.wedding-film-edition #blessings .wish-note{background:var(--heritage-paper);color:var(--heritage-wood);border-color:var(--heritage-gold);box-shadow:4px 8px 20px #644a3525}
+.wedding-film-edition #blessings .wish-note :is(blockquote,.note-author,.wish-card-header,.wish-card-footer small){color:var(--heritage-wood)!important}
+.wedding-film-edition #blessings .wish-note:before{background:var(--heritage-paper);color:var(--heritage-wine);border-color:var(--heritage-gold)}
+.wedding-film-edition #blessings :is(.board-caption,.keepsake-section-title>p){color:var(--heritage-wood)}
+.wedding-film-edition :is(.invitation-writing-desk,.invitation-letter-form){background:var(--heritage-paper);color:var(--heritage-wood);border-color:var(--heritage-gold)}
+.wedding-film-edition .correspondence-aside{background:#dfd3ba;color:var(--heritage-wood)}
+.wedding-film-edition .correspondence-aside :is(h3,p,.keepsake-kicker,.handwritten-signoff){color:var(--heritage-wood)}
+.wedding-film-edition #wishes-form :is(label,input,textarea,small,p){color:var(--heritage-wood)!important}
+.wedding-film-edition #wishes-form :is(input,textarea){background:#fff8ea;border-color:#a3865377}
+.wedding-film-edition #gallery .memory-cabinet{background:#987758;color:var(--heritage-paper);border-color:var(--heritage-gold);box-shadow:0 12px 35px #644a3520}
+.wedding-film-edition #gallery .album-shelf-label{color:var(--heritage-paper)}
+.wedding-film-edition #gallery .gallery-card{background:var(--heritage-paper);border-color:#a3865388;box-shadow:0 8px 20px #644a3530}
+.wedding-film-edition #gallery :is(.gallery-title,.gallery-caption){color:var(--heritage-wood)!important}
+.wedding-film-edition #gallery .photo-navigation button{background:var(--heritage-paper);color:var(--heritage-wood);border-color:var(--heritage-gold)}
+.wedding-film-edition #closing .scene-copy{background:linear-gradient(90deg,#f3ead9f5,#e8dcc5dd)!important;color:var(--heritage-wood)}
+.wedding-film-edition #closing .scene-copy :is(h2,h2 em,p,.signature,.quiet-link){color:var(--heritage-wood)}
+.wedding-film-edition .site-footer{background:var(--heritage-wine);border-color:var(--heritage-gold);color:var(--heritage-paper)}
+.wedding-film-edition .site-footer p{color:var(--heritage-paper)}
+.wedding-film-edition .heritage-arrival{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.wedding-film-edition .heritage-arrival.heritage-arrived{opacity:1;transform:none}
+.wedding-film-edition .ceremony-decoration{transform-origin:50% 0;animation:heritage-garland-sway 8s ease-in-out infinite alternate}
+@keyframes heritage-garland-sway{from{transform:rotate(-.25deg)}to{transform:rotate(.25deg)}}
+@media(prefers-reduced-motion:reduce){.wedding-film-edition .heritage-arrival{opacity:1;transform:none;transition:none}.wedding-film-edition .ceremony-decoration{animation:none}.wedding-film-edition .photo-track,.wedding-film-edition .notes-track{animation:none!important}}
+.wedding-film-edition .family-event-frame .event-scene-title{background:#f3ead9ed;border:1px solid var(--heritage-gold);color:var(--heritage-wood);box-shadow:0 4px 18px #644a3525}
+.wedding-film-edition .family-event-frame .event-scene-title :is(span,.event-scene-name,.event-scene-date){color:var(--heritage-wood)}
+.wedding-film-edition .family-event-frame .event-wardrobe-action :is(.wardrobe-trigger,.event-scene-action){background:var(--heritage-wine);color:var(--heritage-paper);border-color:var(--heritage-gold)}
+.wedding-film-edition :is(.booth-dialog,.booth-chrome,.booth-topbar,.booth-tabs,.calendar-dialog){background:var(--heritage-paper);color:var(--heritage-wood);border-color:var(--heritage-gold)}
+.wedding-film-edition .booth-dialog :is(h2,h3,p,.studio-status,.studio-label,.studio-help,.lens-heading,.booth-tabs button,.booth-topbar>div>span){color:var(--heritage-wood)}
+.wedding-film-edition .booth-dialog .booth-stage{background:#3c2e23;border-color:var(--heritage-gold);box-shadow:0 0 0 5px #a3865315}
+.wedding-film-edition .booth-dialog #selfie-filters button{background:#e4d5b9;color:var(--heritage-wood);border-color:var(--heritage-gold)}
+.wedding-film-edition .booth-dialog #selfie-filters button[aria-pressed=true]{background:var(--heritage-wine);color:var(--heritage-paper);outline-color:var(--heritage-gold)}
+.wedding-film-edition .booth-dialog #selfie-filters .ceremony-icon{color:var(--heritage-gold)}
+.wedding-film-edition :is(.gallery-dialog,.gallery-dialog .lightbox-bottom){background:var(--heritage-wine);color:var(--heritage-paper)}
+.wedding-film-edition .calendar-dialog :is(h2,p,label){color:var(--heritage-wood)}
+.wedding-film-edition :is(.wardrobe-header>button,.wardrobe-look-options button){color:var(--heritage-wood);border-color:var(--heritage-gold)}
